@@ -711,8 +711,8 @@ public final class MainActivity extends Activity {
         } else {
             showLesson();
         }
-        // The letter games already show the princess once in their instruction bubble.
-        if (!landscapeMode() && scene != FIND && scene != MATCH)
+        // LISTEN, FIND and MATCH use a compact top control; do not duplicate the princess below.
+        if (!landscapeMode() && scene != LISTEN && scene != FIND && scene != MATCH)
             showMentorDock(sidebar == null ? page : sidebar, sidebar != null);
 
     }
@@ -1366,23 +1366,23 @@ public final class MainActivity extends Activity {
                     "Sẵn sàng chưa nào? Mình cùng học chữ " + letter + " nhé!"
                 };
                 String[] directions = {
-                    "Con nhìn chữ, lắng nghe rồi đọc theo cô nhé.",
-                    "Tai lắng nghe, mắt nhìn chữ và mình đọc thật chậm nào.",
-                    "Cô đọc ba lần, sau đó con cùng gọi tên hình nhé.",
-                    "Con sẵn sàng chưa? Mình phát âm rõ từng tiếng nào.",
-                    "Nghe cô trước, rồi con sẽ mở khóa trò chơi nhé."
+                    "Cô sẽ đọc âm ba lần. Con nghe cùng cô nhé.",
+                    "Cô sẽ đọc âm ba lần. Con nghe cùng cô nhé.",
+                    "Cô sẽ đọc âm ba lần. Con nghe cùng cô nhé.",
+                    "Cô sẽ đọc âm ba lần. Con nghe cùng cô nhé.",
+                    "Cô sẽ đọc âm ba lần. Con nghe cùng cô nhé."
                 };
-                String heading = introState == 2 ? "Mình cùng ôn lại chữ " + letter + " cho thật nhớ nhé!"
+                String heading = introState == 2 ? "Mình cùng ôn lại chữ " + letter + " nhé!"
                     : introState == 0 ? "Chào con! Hôm nay mình bắt đầu với chữ " + letter + " nhé!"
                     : transitionVisit[promptVariant];
                 lessonHeading(heading, directions[promptVariant]);
                 page = board;
                 letterCard();
                 page = toolPane(page);
-                studyPlay = addButton(listenComplete ? "▶  Bắt đầu chơi" : "🔒  Nghe cô đọc trước", true, () -> {
+                studyPlay = addButton(listenComplete ? "▶  Bắt đầu chơi" : "🔒  Nghe đủ 3 lần để mở trò chơi", true, () -> {
                     if (listenComplete) enter(FIND);
                     else {
-                        if (sampleStatus != null) sampleStatus.setText("Con nghe đủ ba lượt trước nhé");
+                        if (sampleStatus != null) sampleStatus.setText("Cô đang đọc âm. Con chờ đủ 3 lần nhé.");
                         pulse(sampleGlyph);
                     }
                 });
@@ -1392,10 +1392,6 @@ public final class MainActivity extends Activity {
                 studyPlay.setContentDescription(listenComplete
                     ? "Bắt đầu hai trò chơi với chữ " + lesson().letter
                     : "Trò chơi sẽ mở sau khi con nghe xong bài mẫu");
-                gap(12);
-                TextView lockedNext = text("🔒  Bài tiếp theo mở sau khi con hoàn thành", 14, MUTED, true);
-                lockedNext.setGravity(Gravity.CENTER);
-                page.addView(lockedNext);
                 break;
             case FIND:
             case MATCH:
@@ -1420,7 +1416,16 @@ public final class MainActivity extends Activity {
             name.setText(rich);
             name.postDelayed(() -> pulse(name), 260);
         }
-        page.addView(name);
+        if (scene == LISTEN) {
+            LinearLayout headingRow = row();
+            headingRow.setGravity(Gravity.CENTER_VERTICAL);
+            headingRow.addView(name, new LinearLayout.LayoutParams(0, -2, 1));
+            TextView speaker = button("🔊", false, this::playListenIntro);
+            speaker.setTextSize(20);
+            speaker.setContentDescription("Nghe hướng dẫn và mẫu phát âm");
+            headingRow.addView(speaker, new LinearLayout.LayoutParams(dp(55), dp(52)));
+            page.addView(headingRow);
+        } else page.addView(name);
         TextView caption = text(direction, 16, MUTED, false);
         caption.setPadding(0, dp(4), 0, 0);
         page.addView(caption);
@@ -1509,17 +1514,16 @@ public final class MainActivity extends Activity {
         if (studyPlay != null) {
             studyPlay.setEnabled(false);
             studyPlay.setAlpha(.55f);
-            studyPlay.setText("🔒  Nghe cô đọc trước");
+            studyPlay.setText("🔒  Nghe đủ 3 lần để mở trò chơi");
         }
         int version = listenVersion;
         if (skipIntroOnce) {
             skipIntroOnce = false;
-            if (sampleStatus != null) sampleStatus.setText("Cùng nghe âm và xem hình nhé");
+            if (sampleStatus != null) sampleStatus.setText("Cô sẽ đọc âm 3 lần.");
             scheduleSample(version, 320, () -> playSample(version));
             return;
         }
-        if (sampleStatus != null) sampleStatus.setText(introState == 2
-            ? "Cùng ôn lại với cô" : introState == 0 ? "Bài đầu tiên hôm nay" : "Khám phá chữ tiếp theo");
+        if (sampleStatus != null) sampleStatus.setText("Cô sẽ đọc âm 3 lần.");
         String intro = introState == 2 ? lesson().key + "_review"
             : introState == 1 ? lesson().key + "_next" + promptVariant : lesson().key + "_intro";
         voice(intro, 1f, () -> scheduleSample(version, 260, () -> playSample(version)));
@@ -1533,14 +1537,20 @@ public final class MainActivity extends Activity {
 
     private void playSample(int version) {
         if (!active || scene != LISTEN || version != listenVersion) return;
-        if (sampleStatus != null) sampleStatus.setText("Nghe âm 3 lần rồi xem hình");
+        if (sampleStatus != null) sampleStatus.setText("Đang nghe 1/3 lần");
         if (sampleGlyph != null) pulse(sampleGlyph);
         int revision = pageRevision;
         handler.postDelayed(() -> {
-            if (active && scene == LISTEN && pageRevision == revision && sampleGlyph != null) pulse(sampleGlyph);
+            if (active && scene == LISTEN && pageRevision == revision && sampleGlyph != null) {
+                pulse(sampleGlyph);
+                if (sampleStatus != null) sampleStatus.setText("Đã nghe 2/3 lần");
+            }
         }, 1050);
         handler.postDelayed(() -> {
-            if (active && scene == LISTEN && pageRevision == revision && sampleGlyph != null) pulse(sampleGlyph);
+            if (active && scene == LISTEN && pageRevision == revision && sampleGlyph != null) {
+                pulse(sampleGlyph);
+                if (sampleStatus != null) sampleStatus.setText("Đã nghe 3/3 lần");
+            }
         }, 2100);
         handler.postDelayed(() -> {
             if (active && scene == LISTEN && pageRevision == revision && samplePicture != null) pulse(samplePicture);
@@ -1548,7 +1558,7 @@ public final class MainActivity extends Activity {
         voice(lesson().key + "_sample" + exampleIndex, 1f, () -> {
             if (version != listenVersion || scene != LISTEN) return;
             listenComplete = true;
-            if (sampleStatus != null) sampleStatus.setText("Đã mở khóa trò chơi!");
+            if (sampleStatus != null) sampleStatus.setText("Đã nghe đủ 3/3 · Trò chơi đã mở!");
             if (studyPlay != null) {
                 studyPlay.setEnabled(true);
                 studyPlay.setAlpha(1f);
@@ -1606,7 +1616,7 @@ public final class MainActivity extends Activity {
         gap(10);
         sampleGlyph = glyph;
         samplePicture = picture;
-        sampleStatus = text("Ba lượt đọc chữ, rồi đến tên hình", 14, MUTED, true);
+        sampleStatus = text("Cô sẽ đọc âm 3 lần", 14, MUTED, true);
         sampleStatus.setGravity(Gravity.CENTER);
         sampleStatus.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         page.addView(sampleStatus, new LinearLayout.LayoutParams(-1, -2));
@@ -1618,8 +1628,8 @@ public final class MainActivity extends Activity {
         makePressable(picture, readPicture);
         makePressable(phrase, readPicture);
         LinearLayout playback = row();
-        TextView letterButton = button("▶  Nghe lại mẫu", false, readLetter);
-        TextView exampleButton = button("▶  Nghe tên hình", false, readPicture);
+        TextView letterButton = button("▶  Nghe chữ " + lesson().letter.toUpperCase(Lesson.VI), false, readLetter);
+        TextView exampleButton = button("▶  Nghe “" + example.phrase() + "”", false, readPicture);
         playback.addView(letterButton, new LinearLayout.LayoutParams(0, -2, 1));
         LinearLayout.LayoutParams second = new LinearLayout.LayoutParams(0, -2, 1);
         second.leftMargin = dp(8);

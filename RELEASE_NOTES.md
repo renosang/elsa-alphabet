@@ -1,3 +1,11 @@
+# Vương quốc Tuyết v2.9.9
+
+- Tinh gọn Bước 1: tự phát bài mẫu khi vào bài, bộ đếm nghe 1/3–3/3 rõ ràng và khóa trò chơi diễn đạt nhất quán.
+- Bỏ thẻ Công chúa/nút hướng dẫn lặp ở cuối màn Nghe mẫu; thêm một nút loa nhỏ cạnh tiêu đề.
+- Hai nút phát âm đổi thành “Nghe chữ …” và “Nghe …”, trực quan cho trẻ chưa biết đọc.
+- Bỏ dòng khóa bài tiếp theo gây phân tâm; giữ trọng tâm ở thẻ chữ và nút Bắt đầu chơi.
+- Câu ôn tập rút gọn tự nhiên hơn: “Mình cùng ôn lại chữ … nhé!”.
+
 # Vương quốc Tuyết v2.9.8
 
 - Thiết kế lại màn nhận quà: sticker chữ cái kèm hình minh họa nằm giữa khung cảnh, có ba hạt pha lê bay quanh và Công chúa chúc mừng cạnh bên.

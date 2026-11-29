@@ -42,6 +42,7 @@ Không được rút ba lượt thành một clip, không bỏ bộ đếm 1/3�
 - Ví dụ đang học A với **quả táo** thì mọi điểm chạm phải đọc “quả táo”; không được đọc quả cam.
 - Phát âm phụ âm theo tiếng Việt (ví dụ B là “bờ”, K là “ca”), không dùng tên chữ tiếng Anh.
 - Với nguyên âm O, file thoại phải đọc **“âm o tròn”** để phân biệt rõ với Ô; không được dùng clip có âm Ô cho bài chữ O.
+- Bản ghi âm chữ O cần có mẫu âm thanh quen thuộc: `ò ó o`, rồi mới nhắc lại `âm o`, để bé nghe rõ O thay vì Ô.
 
 ### Bước 2 và 3 — Trò chơi
 
@@ -61,6 +62,7 @@ Không được rút ba lượt thành một clip, không bỏ bộ đếm 1/3�
 - Chỉ có một cụm hướng dẫn/loa cho mỗi nội dung để tránh lặp.
 - Nút loa toàn ứng dụng là `AudioPulseButton`: icon 3D game UI, không dùng emoji hoặc tam giác làm icon chính; sóng âm phải chuyển động khi đang phát.
 - Sau khi lời chúc mở trò chơi phát xong, nút `Bắt đầu chơi` nảy/zoom nhẹ để hướng sự chú ý của bé vào hành động tiếp theo.
+- Game Nối chữ hiển thị Cấp độ và số cặp của riêng bàn hiện tại. Chỉ khen chuỗi ba khi bàn ba cặp đã hoàn tất 3/3; khi chuyển bàn phải xóa hàng đợi âm thanh cũ.
 - Các ảnh cần nền trong suốt, nét sắc; không hạ chất lượng chỉ để giảm dung lượng.
 - Màn nhận thưởng dùng lời chúc/phần thưởng riêng, tuyệt đối không phát lại thoại ngọn đèn cũ. Sticker phải là vật phẩm minh họa thực tế để đặt vào Cảnh của bé; Tủ sticker hiển thị các thẻ hình, không hiển thị chuỗi chữ đơn điệu.
 - Thanh tới rương quà phải có chặng pha lê tương phản cao và hình rương băng minh họa rõ ràng, không dùng ô vuông ký tự thay thế.

@@ -100,7 +100,7 @@ final class WordPlay implements Serializable {
 
     WordPlay(Mode mode, int completed, long seed) {
         this.mode = mode;
-        level = completed == 0 ? 1 : 2;
+        level = completed < 7 ? 1 : completed < 18 ? 2 : completed < 29 ? 3 : 4;
         this.seed = seed;
     }
 
@@ -139,9 +139,14 @@ final class WordPlay implements Serializable {
             letters.add(3);
             return letters;
         }
-        List<Integer> order = shuffled(level == 1 ? 14 : Lesson.ALL.length, 29);
-        int start = round * 2;
-        return order.subList(start, start + pairCount());
+        int range = level == 1 ? 7 : level == 2 ? 18 : Lesson.ALL.length;
+        List<Integer> result = new ArrayList<>();
+        // Early levels follow alphabet order; only the advanced level mixes all letters.
+        List<Integer> order = level < 3 ? new ArrayList<Integer>() : shuffled(range, 29);
+        if (level < 3) for (int i = 0; i < range; i++) order.add(i);
+        int start = Math.floorMod(round * pairCount(), range);
+        for (int i = 0; i < pairCount(); i++) result.add(order.get((start + i) % range));
+        return result;
     }
 
     List<Card> pictures() {

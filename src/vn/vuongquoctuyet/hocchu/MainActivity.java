@@ -569,7 +569,9 @@ public final class MainActivity extends Activity {
     }
 
     void openWordGame(WordPlay.Mode mode) {
-        wordGame = new WordPlay(mode, progress.getInt("word_rounds_" + mode.name(), 0), System.nanoTime());
+        // Letter-game level follows the child's alphabet progress, not an old
+        // cumulative game counter.
+        wordGame = new WordPlay(mode, completedCount(), System.nanoTime());
         scene = WORD_GAME;
         render();
         wordScreen.speak(false);
@@ -717,7 +719,7 @@ public final class MainActivity extends Activity {
             showLesson();
         }
         // LISTEN, FIND and MATCH use a compact top control; do not duplicate the princess below.
-        if (!landscapeMode() && scene != LISTEN && scene != FIND && scene != MATCH)
+        if (!landscapeMode() && scene != LISTEN && scene != FIND && scene != MATCH && scene != WORD_GAME)
             showMentorDock(sidebar == null ? page : sidebar, sidebar != null);
 
     }

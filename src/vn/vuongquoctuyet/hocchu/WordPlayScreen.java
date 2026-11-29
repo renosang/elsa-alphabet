@@ -43,7 +43,7 @@ final class WordPlayScreen {
         heading.addView(host.text(play.mode.title, 27, MainActivity.INK, true),
             new LinearLayout.LayoutParams(0, -2, 1));
         heading.addView(host.text(play.round >= WordPlay.QUESTIONS ? "★" : play.tutorial()
-            ? "Làm mẫu" : (play.round + 1) + " / " + WordPlay.QUESTIONS,
+            ? "Cấp " + play.level + " · Làm mẫu" : "Cấp " + play.level + " · " + (play.round + 1) + " / " + WordPlay.QUESTIONS,
             14, MainActivity.PLUM, true));
         host.toolPane(content).addView(heading);
         space(8);
@@ -178,7 +178,7 @@ final class WordPlayScreen {
             Lesson lesson = Lesson.ALL[Lesson.atAlphabetPosition(play.letters().get(id))];
             String letter = lesson.letter;
             label = right ? letter : letter.toUpperCase(Lesson.VI);
-            audio = lesson.key + "_letter";
+            audio = lesson.key + "_phoneme";
             cell.addView(host.text(label, 33, MainActivity.INK, true));
         } else {
             card = play.pictures().get(id);
@@ -278,7 +278,9 @@ final class WordPlayScreen {
             host.magicBurst(target, play.streak);
             host.mentorPose(DaylightArt.Princess.CHEER, play.streak >= 3 ? 1500 : 850);
             String keyword = keywordAudio(id);
-            if (play.streak >= 3 && play.streak % 3 == 0)
+            // A three-pair celebration belongs to this board only. A historic
+            // streak from a previous board can never trigger it early.
+            if (play.solved && play.pairCount() >= 3 && Integer.bitCount(play.paired) == play.pairCount())
                 host.voiceChain("praise_streak3", keyword);
             else if (((play.round + play.streak) & 1) == 0)
                 host.voiceChain("praise_correct" + Math.floorMod(play.round + play.streak, 3), keyword);
@@ -304,7 +306,7 @@ final class WordPlayScreen {
         int safe = Math.max(0, id);
         if (play.mode == WordPlay.Mode.LETTERS) {
             Lesson lesson = Lesson.ALL[Lesson.atAlphabetPosition(play.letters().get(safe))];
-            return lesson.key + "_letter";
+            return lesson.key + "_phoneme";
         }
         return play.pictures().get(safe).audio();
     }
@@ -322,8 +324,8 @@ final class WordPlayScreen {
 
     private void update() {
         status.setText(instruction());
-        if (play.streak >= 2 && !play.solved)
-            status.setText("✦ Chuỗi " + play.streak + " tia sáng! Tiếp tục nhé!");
+        if (play.mode != WordPlay.Mode.FILL && !play.tutorial() && !play.solved)
+            status.setText("Cấp " + play.level + " · Đã nối " + Integer.bitCount(play.paired) + "/" + play.pairCount() + " cặp");
         next.setVisibility(play.solved || play.tutorial() ? View.VISIBLE : View.GONE);
         if (play.mode == WordPlay.Mode.FILL) {
             for (int i = 0; i < choices.length; i++) {

@@ -1,3 +1,9 @@
+# Vương quốc Tuyết v2.10.7
+
+- Chữ O dùng mẫu phát âm dễ nhận biết: `Âm o. Ò ó o. Âm o.`; các lời mời/nhắc sai của O cũng đồng bộ mẫu này.
+- Sửa game Nối chữ: tiến độ hiển thị theo số cặp của bàn hiện tại, chỉ kích hoạt khen ba cặp sau khi hoàn thành 3/3, không dùng streak tích lũy cũ.
+- Cấp 1–2 của Nối chữ đi theo thứ tự các chữ bé đã học; thẻ chữ phát âm bằng clip tiếng Việt `Âm …`; bỏ thẻ Công chúa lặp ở đáy.
+
 # Vương quốc Tuyết v2.10.6
 
 - Thiết kế lại màn nhận thưởng: sticker mới là vật phẩm trang trí thật, hiệu ứng mở khóa/nảy và lời chúc mừng mới cho Cảnh của bé.

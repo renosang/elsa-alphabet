@@ -334,7 +334,7 @@ public final class MainActivity extends Activity {
         if (scene == FIND || scene == MATCH) playChallenge();
         if (scene == DONE) {
             // Celebration is intentionally separate from navigation: no legacy lamp/chapter narration here.
-            voice("celebrate");
+            voice("gift_celebrate");
         }
         armHint();
     }
@@ -1253,7 +1253,7 @@ public final class MainActivity extends Activity {
         } else if (scene == FIND || scene == MATCH) {
             playChallenge();
         } else if (scene == DONE) {
-            voice("celebrate");
+            voice("gift_celebrate");
         } else if (scene == GAME && game != null) {
             voice(game.mode.audio);
         } else {
@@ -1876,6 +1876,20 @@ public final class MainActivity extends Activity {
         sticker.addView(word);
         FrameLayout.LayoutParams stickerSize = new FrameLayout.LayoutParams(dp(132), dp(143), Gravity.CENTER);
         scene.addView(sticker, stickerSize);
+        int prop = DaylightArt.propForLetter(lesson().key);
+        FrameLayout prizeBadge = new FrameLayout(this);
+        prizeBadge.setPadding(dp(5), dp(5), dp(5), dp(5));
+        prizeBadge.setBackground(background(0xFFFDF6FF, 20, 0xFFFFD56C));
+        prizeBadge.addView(new DaylightArt.PropIcon(this, prop), new FrameLayout.LayoutParams(dp(62), dp(62), Gravity.CENTER));
+        TextView newBadge = text("MỚI", 10, Color.WHITE, true);
+        newBadge.setGravity(Gravity.CENTER);
+        newBadge.setBackground(background(0xFFED6C91, 11, 0));
+        FrameLayout.LayoutParams newSize = new FrameLayout.LayoutParams(dp(34), dp(22), Gravity.TOP | Gravity.END);
+        prizeBadge.addView(newBadge, newSize);
+        FrameLayout.LayoutParams prizeSize = new FrameLayout.LayoutParams(dp(76), dp(76), Gravity.CENTER_HORIZONTAL | Gravity.BOTTOM);
+        prizeSize.bottomMargin = dp(8);
+        scene.addView(prizeBadge, prizeSize);
+        if (motionEnabled()) pulse(prizeBadge);
         sticker.setContentDescription("Sticker chữ " + lesson().letter.toUpperCase(Lesson.VI) + " và " + example.phrase());
         String[] sparkles = {"✦", "❄", "✦"};
         for (int i = 0; i < sparkles.length; i++) {
@@ -1892,7 +1906,7 @@ public final class MainActivity extends Activity {
         rewardTitle.setGravity(Gravity.CENTER_VERTICAL);
         TextView heading = text(pendingGift > 0 ? "Con có hộp quà!" : "Con nhận được sticker!", 31, INK, true);
         rewardTitle.addView(heading, new LinearLayout.LayoutParams(0, -2, 1));
-        AudioPulseButton speak = roundAudioButton(() -> voice("celebrate"), "Nghe lời chúc mừng");
+        AudioPulseButton speak = roundAudioButton(() -> voice("gift_celebrate"), "Nghe lời chúc mừng");
         speak.setContentDescription("Nghe lời chúc mừng");
         lessonSpeaker = speak;
         rewardTitle.addView(speak, new LinearLayout.LayoutParams(dp(58), dp(53)));
@@ -2030,32 +2044,46 @@ public final class MainActivity extends Activity {
 
     private void showGiftProgress(boolean animated) {
         LinearLayout panel = column();
-        panel.setPadding(dp(12), dp(9), dp(12), dp(9));
-        panel.setBackground(background(0xFFF0F8FF, 18, 0xFF9ED9E1));
+        panel.setPadding(dp(14), dp(12), dp(14), dp(12));
+        panel.setBackground(background(0xFFF8F4FF, 22, 0xFFB99AE4));
         int next = 0;
         for (int mark : GiftRewards.MILESTONES) if (!progress.getBoolean("gift_opened_" + mark, false)) { next = mark; break; }
         int left = next == 0 ? 0 : Math.max(0, next - completedCount());
-        String caption = next == 0 ? "Tất cả rương quà đã mở!" : "Còn " + left + " chữ tới một rương quà";
-        panel.addView(text("✦ " + GiftRewards.stars(progress) + " viên sao  ·  " + caption, 14, TEAL, true));
+        String caption = next == 0 ? "Tất cả rương quà đã mở!" : "Còn " + left + " chữ để mở rương băng";
+        LinearLayout status = row();
+        TextView stars = text("✦  " + GiftRewards.stars(progress) + " sao", 16, PLUM, true);
+        stars.setPadding(dp(10), dp(6), dp(10), dp(6));
+        stars.setBackground(background(0xFFFFE6A7, 15, 0xFFF2B93E));
+        status.addView(stars, new LinearLayout.LayoutParams(-2, -2));
+        TextView captionView = text(caption, 15, INK, true);
+        captionView.setGravity(Gravity.CENTER_VERTICAL | Gravity.RIGHT);
+        captionView.setPadding(dp(9), 0, 0, 0);
+        status.addView(captionView, new LinearLayout.LayoutParams(0, -2, 1));
+        panel.addView(status);
+        panel.addView(new View(this), new LinearLayout.LayoutParams(-1, dp(4)));
         LinearLayout path = row();
         path.setGravity(Gravity.CENTER_VERTICAL);
         int interval = next == 29 ? 4 : 5;
         int lit = next == 0 ? interval : Math.max(0, interval - left);
         for (int i = 0; i < interval; i++) {
-            TextView crystal = text("◆", 23, i < lit ? 0xFF5EDBD0 : 0xFFB9D5E5, true);
+            TextView crystal = text("◆", 30, i < lit ? 0xFF4FDFC9 : 0xFFB5C6E5, true);
             crystal.setGravity(Gravity.CENTER);
+            crystal.setBackground(background(i < lit ? 0xFFDCFDF8 : 0xFFE9EEFA, 15, i < lit ? 0xFF38BFAE : 0xFFB5C6E5));
             if (i < lit && animated) pulse(crystal);
-            path.addView(crystal, new LinearLayout.LayoutParams(0, dp(34), 1));
+            path.addView(crystal, new LinearLayout.LayoutParams(0, dp(44), 1));
             if (i + 1 < interval) {
                 View line = new View(this);
-                line.setBackgroundColor(i < lit ? 0xFF5EDBD0 : 0xFFB9D5E5);
-                path.addView(line, new LinearLayout.LayoutParams(dp(13), dp(3)));
+                line.setBackground(background(i < lit ? 0xFF49CEBD : 0xFFB5C6E5, 4, 0));
+                LinearLayout.LayoutParams connector = new LinearLayout.LayoutParams(dp(12), dp(7));
+                connector.setMargins(dp(2), 0, dp(2), 0);
+                path.addView(line, connector);
             }
         }
-        TextView chest = text("▣", 27, next == 0 ? AMBER : PLUM, true);
-        chest.setGravity(Gravity.CENTER);
+        RewardChestView chest = new RewardChestView(next == 0, animated);
         chest.setContentDescription(next == 0 ? "Rương quà đã mở" : "Rương quà đang chờ");
-        path.addView(chest, new LinearLayout.LayoutParams(dp(42), dp(38)));
+        LinearLayout.LayoutParams chestSize = new LinearLayout.LayoutParams(dp(57), dp(50));
+        chestSize.leftMargin = dp(5);
+        path.addView(chest, chestSize);
         panel.addView(path);
         page.addView(panel);
     }
@@ -2090,15 +2118,43 @@ public final class MainActivity extends Activity {
             });
             gap(8);
         }
-        page.addView(text("Sticker chữ cái", 20, INK, true));
-        LinearLayout stickers = row();
-        stickers.setGravity(Gravity.CENTER_VERTICAL);
-        java.util.List<String> earned = GiftRewards.stickers(progress);
-        String stickerText = earned.isEmpty() ? "Chưa có sticker nào. Mình học chữ đầu tiên nhé!" : "✨ " + android.text.TextUtils.join("   ", earned);
-        stickers.addView(text(stickerText, earned.isEmpty() ? 16 : 27, earned.isEmpty() ? MUTED : TEAL, true));
-        stickers.setPadding(dp(11), dp(10), dp(11), dp(10));
-        stickers.setBackground(background(SURFACE, 18, STROKE));
-        page.addView(stickers);
+        page.addView(text("Tủ sticker trang trí", 20, INK, true));
+        TextView collectionHint = text("Chạm sticker để mang vào Cảnh của bé", 14, MUTED, false);
+        collectionHint.setPadding(0, dp(2), 0, dp(7));
+        page.addView(collectionHint);
+        boolean hasSticker = false;
+        LinearLayout stickerRow = null;
+        int inRow = 3;
+        for (Lesson item : Lesson.ALL) {
+            if (!progress.getBoolean("sticker_" + item.key, false)) continue;
+            if (!hasSticker || inRow == 3) {
+                stickerRow = row();
+                page.addView(stickerRow, new LinearLayout.LayoutParams(-1, dp(118)));
+                inRow = 0;
+            }
+            hasSticker = true;
+            int prop = DaylightArt.propForLetter(item.key);
+            FrameLayout card = new FrameLayout(this);
+            card.setPadding(dp(5), dp(5), dp(5), dp(5));
+            card.setBackground(background(0xFFFDFBFF, 20, 0xFFAEDFD7));
+            card.addView(new DaylightArt.PropIcon(this, prop), new FrameLayout.LayoutParams(dp(58), dp(57), Gravity.CENTER_HORIZONTAL | Gravity.TOP));
+            TextView letter = text(item.letter.toUpperCase(Lesson.VI) + " " + item.letter, 15, PLUM, true);
+            letter.setGravity(Gravity.CENTER);
+            card.addView(letter, new FrameLayout.LayoutParams(-1, dp(25), Gravity.BOTTOM));
+            card.setContentDescription("Sticker " + DaylightArt.PROPS[prop] + " của chữ " + item.letter.toUpperCase(Lesson.VI));
+            makePressable(card, () -> { scene = SCENE_MENU; render(); });
+            LinearLayout.LayoutParams cardSize = new LinearLayout.LayoutParams(0, -1, 1);
+            if (inRow > 0) cardSize.leftMargin = dp(7);
+            stickerRow.addView(card, cardSize);
+            inRow++;
+        }
+        if (!hasSticker) {
+            TextView empty = text("Chưa có sticker nào. Mình học chữ đầu tiên nhé!", 16, MUTED, true);
+            empty.setGravity(Gravity.CENTER);
+            empty.setPadding(dp(11), dp(18), dp(11), dp(18));
+            empty.setBackground(background(SURFACE, 18, STROKE));
+            page.addView(empty);
+        }
         gap(12);
         page.addView(text("Hộp quà bất ngờ", 20, INK, true));
         for (int i = 0; i < GiftRewards.MILESTONES.length; i++) {
@@ -2429,6 +2485,33 @@ public final class MainActivity extends Activity {
         speaker.setMinimumHeight(dp(48));
         makePressable(speaker, action);
         return speaker;
+    }
+
+    /** Crisp illustrated ice chest, used instead of an ambiguous text glyph. */
+    private final class RewardChestView extends View {
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final boolean opened, animate;
+        RewardChestView(boolean opened, boolean animate) { super(MainActivity.this); this.opened = opened; this.animate = animate; setWillNotDraw(false); }
+        @Override protected void onDraw(Canvas canvas) {
+            float w = getWidth(), h = getHeight(), u = Math.min(w, h);
+            paint.setStyle(Paint.Style.FILL); paint.setColor(0x33425B93);
+            canvas.drawOval(w*.14f, h*.78f, w*.86f, h*.93f, paint);
+            paint.setColor(0xFF6B55B1);
+            canvas.drawRoundRect(w*.12f, h*.40f, w*.88f, h*.80f, u*.12f, u*.12f, paint);
+            paint.setColor(0xFFA68BEB);
+            canvas.drawRoundRect(w*.12f, h*.25f, w*.88f, h*.51f, u*.12f, u*.12f, paint);
+            paint.setColor(0xFFE8DDFF);
+            canvas.drawRoundRect(w*.18f, h*.30f, w*.82f, h*.39f, u*.05f, u*.05f, paint);
+            paint.setColor(0xFFFFD563);
+            canvas.drawRoundRect(w*.43f, h*.42f, w*.57f, h*.63f, u*.04f, u*.04f, paint);
+            paint.setColor(0xFFFFFFFF);
+            canvas.drawCircle(w*.28f, h*.18f, u*.06f, paint);
+            if (opened || animate) {
+                paint.setColor(0xFF78F1DD);
+                canvas.drawCircle(w*.73f, h*.16f, u*.055f, paint);
+                canvas.drawCircle(w*.86f, h*.34f, u*.035f, paint);
+            }
+        }
     }
 
     /** Cute 3D game-style speaker: raised cone, glossy highlight and animated sound waves. */

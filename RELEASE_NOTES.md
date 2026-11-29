@@ -1,3 +1,10 @@
+# Vương quốc Tuyết v2.10.6
+
+- Thiết kế lại màn nhận thưởng: sticker mới là vật phẩm trang trí thật, hiệu ứng mở khóa/nảy và lời chúc mừng mới cho Cảnh của bé.
+- Thay thanh tiến trình rương quà bằng pha lê lớn tương phản cao cùng rương băng vẽ riêng.
+- Tủ sticker trở thành lưới thẻ hình minh họa; chạm vào sticker để đi đến Cảnh của bé.
+- Bỏ hoàn toàn audio “ngọn đèn đã sáng” cũ khỏi màn quà.
+
 # Vương quốc Tuyết v2.10.5
 
 - Thu lại toàn bộ lời thoại của bài chữ O bằng cách phát âm `âm o tròn`, gồm nghe mẫu, lời mời tìm chữ, chuyển bài, lời ôn và phản hồi khi chọn sai; không còn đọc nhầm thành âm Ô.

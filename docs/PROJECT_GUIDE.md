@@ -62,6 +62,8 @@ Không được rút ba lượt thành một clip, không bỏ bộ đếm 1/3�
 - Nút loa toàn ứng dụng là `AudioPulseButton`: icon 3D game UI, không dùng emoji hoặc tam giác làm icon chính; sóng âm phải chuyển động khi đang phát.
 - Sau khi lời chúc mở trò chơi phát xong, nút `Bắt đầu chơi` nảy/zoom nhẹ để hướng sự chú ý của bé vào hành động tiếp theo.
 - Các ảnh cần nền trong suốt, nét sắc; không hạ chất lượng chỉ để giảm dung lượng.
+- Màn nhận thưởng dùng lời chúc/phần thưởng riêng, tuyệt đối không phát lại thoại ngọn đèn cũ. Sticker phải là vật phẩm minh họa thực tế để đặt vào Cảnh của bé; Tủ sticker hiển thị các thẻ hình, không hiển thị chuỗi chữ đơn điệu.
+- Thanh tới rương quà phải có chặng pha lê tương phản cao và hình rương băng minh họa rõ ràng, không dùng ô vuông ký tự thay thế.
 
 ## 5. Quy tắc thay đổi và kiểm thử
 

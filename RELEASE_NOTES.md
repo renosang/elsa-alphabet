@@ -1,3 +1,9 @@
+# Vương quốc Tuyết v2.10.1
+
+- Khôi phục bài mẫu theo đúng nhịp: đọc rõ “Âm A” (và từng âm tương ứng) ba lần; chỉ đọc lượt tiếp theo sau khi lượt trước kết thúc và nghỉ 2 giây. Sau lượt ba, ứng dụng cũng nghỉ 2 giây rồi mới đọc tên hình.
+- Khi đang nghe 0/3–2/3, câu hướng dẫn giữ nguyên; hoàn tất bài mẫu sẽ phát file thoại mới: “Giỏi quá! Con bấm Bắt đầu chơi để tìm chữ nhé!” và mở nút chơi.
+- Thay nút tam giác bằng nút loa vẽ riêng, vùng chạm 58dp; sóng âm chuyển động khi cô đang đọc để bé dễ nhận biết.
+
 # Vương quốc Tuyết v2.10.0
 
 - Bài mẫu phát âm tách thành ba lượt riêng biệt: chỉ phát lượt kế tiếp sau khi lượt trước kết thúc và nghỉ đúng 2 giây; sau lượt ba cũng nghỉ 2 giây rồi mới đọc tên hình.

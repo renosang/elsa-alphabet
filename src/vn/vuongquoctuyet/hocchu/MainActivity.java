@@ -135,6 +135,7 @@ public final class MainActivity extends Activity {
     private int listenVersion;
     private TextView sampleStatus;
     private View sampleGlyph, samplePicture;
+    private AudioPulseButton lessonSpeaker;
     private TextView message;
     private int chapterIndex;
     private boolean sceneMenuFromWordGame;
@@ -348,6 +349,7 @@ public final class MainActivity extends Activity {
         nextCountdown = null;
         nextPauseButton = null;
         sampleStatus = null;
+        lessonSpeaker = null;
         studyPlay = null;
         sampleGlyph = null;
         samplePicture = null;
@@ -1420,8 +1422,8 @@ public final class MainActivity extends Activity {
             LinearLayout headingRow = row();
             headingRow.setGravity(Gravity.CENTER_VERTICAL);
             headingRow.addView(name, new LinearLayout.LayoutParams(0, -2, 1));
-            TextView speaker = roundAudioButton(this::playListenIntro, "Nghe hướng dẫn và mẫu phát âm");
-            headingRow.addView(speaker, new LinearLayout.LayoutParams(dp(55), dp(52)));
+            lessonSpeaker = roundAudioButton(this::playListenIntro, "Nghe hướng dẫn và mẫu phát âm");
+            headingRow.addView(lessonSpeaker, new LinearLayout.LayoutParams(dp(58), dp(58)));
             page.addView(headingRow);
         } else page.addView(name);
         TextView caption = text(direction, 16, MUTED, false);
@@ -1517,11 +1519,11 @@ public final class MainActivity extends Activity {
         int version = listenVersion;
         if (skipIntroOnce) {
             skipIntroOnce = false;
-            if (sampleStatus != null) sampleStatus.setText("Cô sẽ đọc âm 3 lần.");
+            if (sampleStatus != null) sampleStatus.setText("Cô sẽ đọc âm ba lần. Con nghe cùng cô nhé.");
             scheduleSample(version, 320, () -> playSample(version));
             return;
         }
-        if (sampleStatus != null) sampleStatus.setText("Cô sẽ đọc âm 3 lần.");
+        if (sampleStatus != null) sampleStatus.setText("Cô sẽ đọc âm ba lần. Con nghe cùng cô nhé.");
         String intro = introState == 2 ? lesson().key + "_review"
             : introState == 1 ? lesson().key + "_next" + promptVariant : lesson().key + "_intro";
         voice(intro, 1f, () -> scheduleSample(version, 260, () -> playSample(version)));
@@ -1541,9 +1543,9 @@ public final class MainActivity extends Activity {
 
     private void playLetterCount(int version, int turn) {
         if (!active || scene != LISTEN || version != listenVersion) return;
-        if (sampleStatus != null) sampleStatus.setText("Đang nghe " + turn + "/3 lần");
+        if (sampleStatus != null) sampleStatus.setText("Cô sẽ đọc âm ba lần. Con nghe cùng cô nhé.");
         if (sampleGlyph != null) pulse(sampleGlyph);
-        voice(lesson().key + "_letter", 1f, () -> {
+        voice(lesson().key + "_phoneme", 1f, () -> {
             if (version != listenVersion || scene != LISTEN) return;
             if (turn < 3) scheduleSample(version, 2000, () -> playLetterCount(version, turn + 1));
             else scheduleSample(version, 2000, () -> playExampleAfterCount(version));
@@ -1552,19 +1554,19 @@ public final class MainActivity extends Activity {
 
     private void playExampleAfterCount(int version) {
         if (!active || scene != LISTEN || version != listenVersion) return;
-        if (sampleStatus != null) sampleStatus.setText("Đã nghe 3/3 · Cùng nghe tên hình nhé");
+        if (sampleStatus != null) sampleStatus.setText("Cô sẽ đọc âm ba lần. Con nghe cùng cô nhé.");
         if (samplePicture != null) pulse(samplePicture);
         voice(wordAudio(), 1f, () -> {
             if (version != listenVersion || scene != LISTEN) return;
             listenComplete = true;
-            if (sampleStatus != null) sampleStatus.setText("Đã nghe đủ 3/3 · Trò chơi đã mở!");
+            if (sampleStatus != null) sampleStatus.setText("Giỏi quá! Con bấm Bắt đầu chơi để tìm chữ nhé!");
             if (studyPlay != null) {
                 studyPlay.setEnabled(true);
                 studyPlay.setAlpha(1f);
                 studyPlay.setText("▶  Bắt đầu chơi");
                 studyPlay.setContentDescription("Bắt đầu hai trò chơi với chữ " + lesson().letter);
             }
-            voice("study_play");
+            voice("study_ready");
             if (studyPlay != null) pulse(studyPlay);
             mentorPose(DaylightArt.Princess.POINT, 2200);
         });
@@ -1615,7 +1617,7 @@ public final class MainActivity extends Activity {
         gap(10);
         sampleGlyph = glyph;
         samplePicture = picture;
-        sampleStatus = text("Cô sẽ đọc âm 3 lần", 14, MUTED, true);
+        sampleStatus = text("Cô sẽ đọc âm ba lần. Con nghe cùng cô nhé.", 14, MUTED, true);
         sampleStatus.setGravity(Gravity.CENTER);
         sampleStatus.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         page.addView(sampleStatus, new LinearLayout.LayoutParams(-1, -2));
@@ -2168,6 +2170,7 @@ public final class MainActivity extends Activity {
                 try {
                     ready.start();
                     if (princess != null) princess.speaking();
+                    if (lessonSpeaker != null && scene == LISTEN) lessonSpeaker.setPlaying(true);
                 } catch (RuntimeException playbackFailure) {
                     voiceEnded(ready, complete);
                 }
@@ -2198,6 +2201,7 @@ public final class MainActivity extends Activity {
             } catch (RuntimeException ignored) { }
             mentorPose(DaylightArt.Princess.IDLE, 0);
         }
+        if (lessonSpeaker != null) lessonSpeaker.setPlaying(false);
     }
 
     private void title(String headline, String instruction) {
@@ -2357,17 +2361,48 @@ public final class MainActivity extends Activity {
         return view;
     }
 
-    private TextView roundAudioButton(Runnable action, String description) {
-        TextView speaker = text("▶", 19, Color.WHITE, true);
-        speaker.setGravity(Gravity.CENTER);
+    private AudioPulseButton roundAudioButton(Runnable action, String description) {
+        AudioPulseButton speaker = new AudioPulseButton();
         speaker.setContentDescription(description);
         GradientDrawable face = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
             new int[]{0xFF2A8F8B, 0xFF6654A7});
-        face.setCornerRadius(dp(26));
+        face.setCornerRadius(dp(29));
         face.setStroke(dp(2), 0xFF9DEFE3);
         speaker.setBackground(face);
+        speaker.setMinimumWidth(dp(48));
+        speaker.setMinimumHeight(dp(48));
         makePressable(speaker, action);
         return speaker;
+    }
+
+    /** Drawn speaker button: no platform emoji; wave arcs pulse only while speech is playing. */
+    private final class AudioPulseButton extends View {
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Path cone = new Path();
+        private boolean playing;
+        AudioPulseButton() { super(MainActivity.this); setWillNotDraw(false); }
+        void setPlaying(boolean value) { if (playing != value) { playing = value; invalidate(); } }
+        @Override protected void onDraw(Canvas canvas) {
+            super.onDraw(canvas);
+            float w = getWidth(), h = getHeight(), unit = Math.min(w, h);
+            float cx = w * .45f, cy = h * .5f;
+            paint.setStyle(Paint.Style.FILL); paint.setColor(Color.WHITE);
+            canvas.drawRoundRect(cx - unit*.27f, cy-unit*.11f, cx-unit*.13f, cy+unit*.11f, unit*.035f, unit*.035f, paint);
+            cone.reset();
+            cone.moveTo(cx-unit*.13f, cy-unit*.12f); cone.lineTo(cx+unit*.07f, cy-unit*.27f);
+            cone.lineTo(cx+unit*.07f, cy+unit*.27f); cone.lineTo(cx-unit*.13f, cy+unit*.12f); cone.close();
+            canvas.drawPath(cone, paint);
+            paint.setStyle(Paint.Style.STROKE); paint.setStrokeWidth(unit*.055f); paint.setStrokeCap(Paint.Cap.ROUND);
+            float wave = playing ? (float)((Math.sin(SystemClock.uptimeMillis() / 135d) + 1d) / 2d) : .25f;
+            paint.setColor(0xFFDAFFFA); paint.setAlpha((int)(125 + wave * 130));
+            android.graphics.RectF arc = new android.graphics.RectF(cx-unit*.02f, cy-unit*.20f, cx+unit*.34f, cy+unit*.20f);
+            canvas.drawArc(arc, -58, 116, false, paint);
+            arc.inset(-unit*.075f, -unit*.075f);
+            paint.setAlpha((int)(55 + wave * 150));
+            canvas.drawArc(arc, -53, 106, false, paint);
+            paint.setAlpha(255);
+            if (playing) postInvalidateDelayed(70);
+        }
     }
 
     boolean dragLocally(View view, Object token) {

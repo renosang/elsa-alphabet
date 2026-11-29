@@ -45,7 +45,7 @@ struct LessonView: View {
 
     private var controls: some View {
         VStack(spacing: 14) {
-            Text(listened ? "Giỏi lắm! Con sẵn sàng chơi rồi." : "Cùng nghe Âm \(lesson.upper) ba lần nhé!")
+            Text(listened ? "Giỏi lắm! Con sẵn sàng chơi rồi." : "Cùng nghe âm \(lesson.sound) ba lần nhé!")
                 .font(.system(size: 21, weight: .bold, design: .rounded)).multilineTextAlignment(.center)
             Button { playSample() } label: { Label("Nghe lại mẫu", systemImage: "speaker.wave.2.fill").frame(maxWidth: .infinity) }
                 .buttonStyle(KidButtonStyle(color: .white))
@@ -71,7 +71,8 @@ struct LessonView: View {
 
     private func playSample() {
         listened = false
-        audio.play("\(lesson.id)_sample\(Int.random(in: 0...1))") {
+        // The list and detail view use the same canonical example: sample #0.
+        audio.play("\(lesson.id)_sample0") {
             listened = true
             withAnimation(.spring(response: 0.4, dampingFraction: 0.55)) { sparkle = true }
             DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { sparkle = false }

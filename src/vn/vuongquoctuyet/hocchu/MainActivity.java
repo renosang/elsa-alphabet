@@ -299,7 +299,11 @@ public final class MainActivity extends Activity {
             skipIntroOnce = announcedNextIndex == index;
             announcedNextIndex = -1;
         }
-        exampleIndex = example < 0 ? (progress.getBoolean(lesson().key + "_done", false) ? 1 : 0) : example;
+        // A lesson has one canonical example.  The alphabet grid, lesson card,
+        // spoken sample and games must all show the same picture and word.
+        // Previously a completed lesson silently selected example #2, while the
+        // grid still showed example #1 (for example táo outside but cam inside).
+        exampleIndex = 0;
         enter(stage);
     }
 
@@ -1758,7 +1762,7 @@ public final class MainActivity extends Activity {
         page = toolPane(page);
         showNextSuggestion(true);
         gap(8);
-        addButton("↻  Ôn chữ " + lesson().letter, false, () -> startLesson(lessonIndex, LISTEN, 1 - exampleIndex));
+        addButton("↻  Ôn chữ " + lesson().letter, false, () -> startLesson(lessonIndex, LISTEN, 0));
     }
 
     private void showNextSuggestion(boolean completed) {

@@ -24,7 +24,7 @@ final class Lesson {
         new Lesson("h", "h", "hờ", ex("bông |hoa|", "🌼", 13), ex("cái |hộp|", "📦"), "n"),
 
         new Lesson("i", "i", "i", ex("cái |kim|", "🪡", 31), ex("bút |chì|", "✏️"), "y"),
-        new Lesson("k", "k", "cờ", ex("thước |kẻ|", "📏", 14), ex("cái |kéo|", "✂️"), "h"),
+        new Lesson("k", "k", "ka", ex("thước |kẻ|", "📏", 14), ex("cái |kéo|", "✂️"), "h"),
         new Lesson("l", "l", "lờ", ex("quả |lê|", "🍐", 15), ex("con |lợn|", "🐷", 17), "i"),
         new Lesson("n", "n", "nờ", ex("cái |nón|", "👒", 16), ex("quả |na|", "🍈"), "m"),
         new Lesson("ow", "ơ", "ơ", ex("quả |mơ|", "🍑", 18), ex("quả |bơ|", "🥑"), "oo"),

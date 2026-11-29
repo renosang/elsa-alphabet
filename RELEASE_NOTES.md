@@ -1,4 +1,9 @@
-# Vương quốc Tuyết v2.9.3
+# Vương quốc Tuyết v2.9.4
+
+- Đồng bộ một ví dụ chuẩn duy nhất cho mỗi chữ trên bảng chữ, màn bài học, trò chơi và thoại; không còn trường hợp ngoài là quả táo nhưng trong bài là quả cam.
+- Sửa phát âm chữ K thành “âm ka” ở toàn bộ câu dẫn, nút phát lại và trò chơi.
+- Đọc mẫu được định nhịp chính xác: “Âm …” ba lần, cách nhau 2 giây; sau lượt thứ ba nghỉ 2 giây rồi mới hỏi về hình.
+- Đồng bộ dữ liệu iOS với Android và tiếp tục dùng Bundle ID ESign `A4.alexd.ios.beta`.
 
 - Tạo lại 377 đoạn thoại bằng một giọng nữ miền Nam thống nhất và đọc trọn câu, không còn ghép các mảnh âm thanh gây khựng.
 - Dùng bảng âm vị tiếng Việt độc lập với ký tự hiển thị: B đọc “bờ”, Ă đọc “á”; không còn nguy cơ TTS đọc B theo tiếng Anh.
@@ -25,4 +30,4 @@
 - Thêm hiệu ứng phép thuật, gợi ý thông minh và chuỗi trả lời đúng.
 - Cải thiện giao diện responsive, góc phụ huynh và các module trò chơi.
 
-SHA-256 APK: `3fb061237614bd87b236c1cc80c3318a60f0901ca9bb58747c87aed68cc797f5`
+SHA-256 APK: `8bed30756788f4e75e96ae491c49734ceb43b614cff01f0231ab1d3827865481`

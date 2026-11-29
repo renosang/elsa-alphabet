@@ -1,3 +1,9 @@
+# Vương quốc Tuyết v2.10.0
+
+- Bài mẫu phát âm tách thành ba lượt riêng biệt: chỉ phát lượt kế tiếp sau khi lượt trước kết thúc và nghỉ đúng 2 giây; sau lượt ba cũng nghỉ 2 giây rồi mới đọc tên hình.
+- Sửa ánh xạ audio của chữ A: mọi điểm chạm ở nút, hình và nhãn “quả táo” đều đọc quả táo; quả cam ở ví dụ thứ hai dùng clip riêng.
+- Thiết kế lại nút loa ở tiêu đề thành nút tròn gradient xanh ngọc–tím, biểu tượng trắng tối giản và vùng bấm rõ ràng.
+
 # Vương quốc Tuyết v2.9.9
 
 - Tinh gọn Bước 1: tự phát bài mẫu khi vào bài, bộ đếm nghe 1/3–3/3 rõ ràng và khóa trò chơi diễn đạt nhất quán.

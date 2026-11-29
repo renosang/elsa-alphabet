@@ -1420,9 +1420,7 @@ public final class MainActivity extends Activity {
             LinearLayout headingRow = row();
             headingRow.setGravity(Gravity.CENTER_VERTICAL);
             headingRow.addView(name, new LinearLayout.LayoutParams(0, -2, 1));
-            TextView speaker = button("🔊", false, this::playListenIntro);
-            speaker.setTextSize(20);
-            speaker.setContentDescription("Nghe hướng dẫn và mẫu phát âm");
+            TextView speaker = roundAudioButton(this::playListenIntro, "Nghe hướng dẫn và mẫu phát âm");
             headingRow.addView(speaker, new LinearLayout.LayoutParams(dp(55), dp(52)));
             page.addView(headingRow);
         } else page.addView(name);
@@ -1536,26 +1534,27 @@ public final class MainActivity extends Activity {
     }
 
     private void playSample(int version) {
+        // Speak one phoneme at a time. Each new count begins only after the previous
+        // clip has finished and a full two-second breathing pause has passed.
+        playLetterCount(version, 1);
+    }
+
+    private void playLetterCount(int version, int turn) {
         if (!active || scene != LISTEN || version != listenVersion) return;
-        if (sampleStatus != null) sampleStatus.setText("Đang nghe 1/3 lần");
+        if (sampleStatus != null) sampleStatus.setText("Đang nghe " + turn + "/3 lần");
         if (sampleGlyph != null) pulse(sampleGlyph);
-        int revision = pageRevision;
-        handler.postDelayed(() -> {
-            if (active && scene == LISTEN && pageRevision == revision && sampleGlyph != null) {
-                pulse(sampleGlyph);
-                if (sampleStatus != null) sampleStatus.setText("Đã nghe 2/3 lần");
-            }
-        }, 1050);
-        handler.postDelayed(() -> {
-            if (active && scene == LISTEN && pageRevision == revision && sampleGlyph != null) {
-                pulse(sampleGlyph);
-                if (sampleStatus != null) sampleStatus.setText("Đã nghe 3/3 lần");
-            }
-        }, 2100);
-        handler.postDelayed(() -> {
-            if (active && scene == LISTEN && pageRevision == revision && samplePicture != null) pulse(samplePicture);
-        }, 3150);
-        voice(lesson().key + "_sample" + exampleIndex, 1f, () -> {
+        voice(lesson().key + "_letter", 1f, () -> {
+            if (version != listenVersion || scene != LISTEN) return;
+            if (turn < 3) scheduleSample(version, 2000, () -> playLetterCount(version, turn + 1));
+            else scheduleSample(version, 2000, () -> playExampleAfterCount(version));
+        });
+    }
+
+    private void playExampleAfterCount(int version) {
+        if (!active || scene != LISTEN || version != listenVersion) return;
+        if (sampleStatus != null) sampleStatus.setText("Đã nghe 3/3 · Cùng nghe tên hình nhé");
+        if (samplePicture != null) pulse(samplePicture);
+        voice(wordAudio(), 1f, () -> {
             if (version != listenVersion || scene != LISTEN) return;
             listenComplete = true;
             if (sampleStatus != null) sampleStatus.setText("Đã nghe đủ 3/3 · Trò chơi đã mở!");
@@ -2356,6 +2355,19 @@ public final class MainActivity extends Activity {
         view.setBackground(face);
         makePressable(view, action);
         return view;
+    }
+
+    private TextView roundAudioButton(Runnable action, String description) {
+        TextView speaker = text("▶", 19, Color.WHITE, true);
+        speaker.setGravity(Gravity.CENTER);
+        speaker.setContentDescription(description);
+        GradientDrawable face = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+            new int[]{0xFF2A8F8B, 0xFF6654A7});
+        face.setCornerRadius(dp(26));
+        face.setStroke(dp(2), 0xFF9DEFE3);
+        speaker.setBackground(face);
+        makePressable(speaker, action);
+        return speaker;
     }
 
     boolean dragLocally(View view, Object token) {

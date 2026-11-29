@@ -57,7 +57,17 @@ final class GiftRewards {
 
     static void open(SharedPreferences prefs, int milestone) {
         if (milestone <= 0) return;
-        prefs.edit().remove("gift_pending_" + milestone).putBoolean("gift_opened_" + milestone, true).apply();
+        int prop = propForMilestone(milestone);
+        SharedPreferences.Editor edit = prefs.edit().remove("gift_pending_" + milestone)
+            .putBoolean("gift_opened_" + milestone, true);
+        if (prop >= 0) edit.putBoolean("gift_prop_" + prop, true);
+        edit.apply();
+    }
+
+    static int propForMilestone(int milestone) {
+        for (int i = 0; i < MILESTONES.length; i++) if (MILESTONES[i] == milestone)
+            return DaylightArt.BASIC_PROPS + i;
+        return -1;
     }
 
     static boolean opened(SharedPreferences prefs, int index) {
@@ -73,7 +83,7 @@ final class GiftRewards {
     static List<String> stickers(SharedPreferences prefs) {
         ArrayList<String> result = new ArrayList<>();
         for (Lesson item : Lesson.ALL) if (prefs.getBoolean("sticker_" + item.key, false))
-            result.add(item.letter.toUpperCase(Lesson.VI));
+            result.add(item.letter.toUpperCase(Lesson.VI) + " · " + DaylightArt.PROPS[DaylightArt.propForLetter(item.key)]);
         return result;
     }
 }

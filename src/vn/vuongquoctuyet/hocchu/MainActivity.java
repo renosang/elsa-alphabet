@@ -1416,6 +1416,17 @@ public final class MainActivity extends Activity {
 
     private void lessonHeading(String heading, String direction) {
         TextView name = text(heading, landscapeMode() ? 21 : 27, INK, true);
+        String target = lesson().letter.toUpperCase(Lesson.VI);
+        int mark = heading.indexOf(target);
+        if (mark >= 0) {
+            android.text.SpannableString rich = new android.text.SpannableString(heading);
+            rich.setSpan(new android.text.style.RelativeSizeSpan(1.48f), mark, mark + target.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            rich.setSpan(new android.text.style.ForegroundColorSpan(PLUM), mark, mark + target.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            rich.setSpan(new android.text.style.StyleSpan(Typeface.BOLD), mark, mark + target.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            rich.setSpan(new android.text.style.UnderlineSpan(), mark, mark + target.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            name.setText(rich);
+            name.postDelayed(() -> pulse(name), 260);
+        }
         page.addView(name);
         TextView caption = text(direction, 16, MUTED, false);
         caption.setPadding(0, dp(4), 0, 0);
@@ -1460,6 +1471,21 @@ public final class MainActivity extends Activity {
         bubble.addView(words, new LinearLayout.LayoutParams(0, -2, 1));
         page.addView(bubble);
         gap(11);
+    }
+
+    private void findLetterGuide() {
+        guide("Tìm chữ cái", "Con tìm chữ đang sáng này nhé.");
+        TextView focus = text(lesson().letter.toUpperCase(Lesson.VI), landscapeMode() ? 50 : 66, Color.WHITE, true);
+        focus.setGravity(Gravity.CENTER);
+        focus.setPadding(dp(22), dp(3), dp(22), dp(3));
+        focus.setBackground(background(PLUM, 22, 0xFFFFD66B));
+        focus.setContentDescription("Chữ cần tìm: " + lesson().letter.toUpperCase(Lesson.VI));
+        LinearLayout holder = row();
+        holder.setGravity(Gravity.CENTER);
+        holder.addView(focus);
+        page.addView(holder);
+        focus.postDelayed(() -> pulse(focus), 240);
+        gap(8);
     }
 
     private void playListenIntro() {
@@ -1624,7 +1650,7 @@ public final class MainActivity extends Activity {
     private void showChallenge() {
         LinearLayout board = page;
         page = toolPane(page);
-        if (scene == FIND) guide("Tìm chữ cái", "Con chọn chữ " + lesson().letter + " nhé.");
+        if (scene == FIND) findLetterGuide();
         else guide("Nghe rồi chọn", "Chạm vào chữ con vừa nghe.");
         page = board;
         LinearLayout answers = null;
@@ -1918,7 +1944,13 @@ public final class MainActivity extends Activity {
             final int giftIndex = index;
             addButton(GiftRewards.ICONS[giftIndex] + "  Mở hộp quà mốc " + pending + " chữ", true, () -> {
                 GiftRewards.open(progress, pending);
+                studioIndex = Math.floorMod(pending / 5 - 1, DaylightArt.SCENES.length);
+                int prop = GiftRewards.propForMilestone(pending);
+                if (prop >= 0) progress.edit().putInt("studio_pending_prop_" + studioIndex, prop).apply();
+                studioUndo = null;
+                scene = STUDIO;
                 render();
+                voice("world_scene_placed");
             });
             gap(8);
         }

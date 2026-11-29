@@ -1,6 +1,7 @@
 package vn.vuongquoctuyet.hocchu;
 
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
@@ -9,18 +10,48 @@ import android.graphics.RectF;
 import android.graphics.Paint;
 import android.os.SystemClock;
 import android.view.View;
+import java.util.ArrayList;
 
 final class DaylightArt {
-    static final int[] SCENES = {R.drawable.daylight_village, R.drawable.daylight_forest, R.drawable.daylight_park};
-    static final int[] SCENE_COLORS = {0xFFD5EEFE, 0xFFDAF0BA, 0xFFFFE7AB};
-    static final String[] SCENE_NAMES = {"Làng Tuyết", "Rừng Cầu Vồng", "Công viên"};
+    static final int[] SCENES = {R.drawable.daylight_village, R.drawable.daylight_forest, R.drawable.daylight_park,
+        R.drawable.daylight_village, R.drawable.daylight_park, R.drawable.daylight_forest};
+    static final int[] SCENE_COLORS = {0xFFD5EEFE, 0xFFDAF0BA, 0xFFFFE7AB, 0xFFDDEEFF, 0xFFFFE6B5, 0xFFE8D9FF};
+    static final String[] SCENE_NAMES = {"Làng Tuyết", "Rừng Cầu Vồng", "Công viên", "Lâu đài Băng", "Bãi biển Kẹo", "Vườn Ngôi Sao"};
     static final String[] PROPS = {"Cây thông", "Người tuyết", "Bông hoa", "Ghế dài", "Thỏ con", "Đèn lồng",
         "Ngôi sao", "Hộp quà", "Cầu vồng", "Vương miện", "Chong chóng", "Lâu đài nhỏ"};
     static final int BASIC_PROPS = 6;
+    // Each new scene begins with a small, different set so children can start decorating right away.
+    static final int[][] STARTER_PROPS = {{0, 1, 2}, {2, 4, 6}, {3, 5, 7}, {0, 1, 9}, {2, 7, 8}, {4, 6, 10}};
 
     interface Motion { boolean enabled(); }
 
     private static Bitmap princessAtlas, propAtlas;
+
+    static boolean isStarter(int scene, int prop) {
+        for (int item : STARTER_PROPS[Math.max(0, Math.min(scene, STARTER_PROPS.length - 1))]) if (item == prop) return true;
+        return false;
+    }
+
+    static int propForLetter(String key) {
+        for (int i = 0; i < Lesson.ALL.length; i++) if (Lesson.ALL[i].key.equals(key)) return i % PROPS.length;
+        return 0;
+    }
+
+    static boolean isUnlocked(SharedPreferences store, int scene, int prop) {
+        if (isStarter(scene, prop)) return true;
+        if (store.getBoolean("gift_prop_" + prop, false)) return true;
+        // Existing mini-game prizes remain usable as decoration too.
+        if (prop >= BASIC_PROPS && store.getInt("studio_rewards", 0) >= prop - BASIC_PROPS + 1) return true;
+        for (Lesson lesson : Lesson.ALL)
+            if (store.getBoolean("sticker_" + lesson.key, false) && propForLetter(lesson.key) == prop) return true;
+        return false;
+    }
+
+    static ArrayList<Integer> availableProps(SharedPreferences store, int scene) {
+        ArrayList<Integer> result = new ArrayList<>();
+        for (int prop = 0; prop < PROPS.length; prop++) if (isUnlocked(store, scene, prop)) result.add(prop);
+        return result;
+    }
 
     private static Bitmap readAtlas(Context context, int id) {
         Bitmap image = BitmapFactory.decodeResource(context.getResources(), id);
@@ -120,6 +151,43 @@ final class DaylightArt {
             target.set(x, y, x + size, y + size);
             paint.setColor(android.graphics.Color.WHITE);
             canvas.drawBitmap(propAtlas, source, target, paint);
+        }
+    }
+
+    /** Vector scenery for the three extra worlds; keeps the app crisp at every screen size. */
+    static final class SceneBackdrop extends View {
+        private final int scene;
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        SceneBackdrop(Context context, int scene) { super(context); this.scene = scene; setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO); }
+
+        @Override protected void onDraw(Canvas canvas) {
+            float w = getWidth(), h = getHeight();
+            paint.setStyle(Paint.Style.FILL);
+            if (scene == 3) { // ice castle
+                canvas.drawColor(0xFFDDEEFF);
+                paint.setColor(0xFFFFFFFF); canvas.drawCircle(w * .18f, h * .18f, h * .08f, paint);
+                paint.setColor(0xFFB7E4FF); canvas.drawRect(0, h * .73f, w, h, paint);
+                paint.setColor(0xFF89C9F4);
+                for (int i = 0; i < 4; i++) {
+                    float x = w * (.22f + i * .16f), tower = h * (.28f + (i % 2) * .12f);
+                    canvas.drawRoundRect(x, tower, x + w * .13f, h * .75f, w * .03f, w * .03f, paint);
+                    canvas.drawCircle(x + w * .065f, tower, w * .075f, paint);
+                }
+            } else if (scene == 4) { // candy beach
+                canvas.drawColor(0xFF9BE8FF);
+                paint.setColor(0xFF43CDE9); canvas.drawRect(0, h * .48f, w, h * .7f, paint);
+                paint.setColor(0xFFFFD791); canvas.drawRect(0, h * .7f, w, h, paint);
+                paint.setColor(0xFFFF8EBB); canvas.drawCircle(w * .14f, h * .17f, h * .09f, paint);
+                paint.setColor(0xFFFFFFFF); canvas.drawRoundRect(w * .66f, h * .35f, w * .7f, h * .73f, 8, 8, paint);
+                paint.setColor(0xFFFF80B5); canvas.drawCircle(w * .61f, h * .38f, w * .12f, paint);
+            } else { // star garden
+                canvas.drawColor(0xFFE8D9FF);
+                paint.setColor(0xFF8770D4); canvas.drawRect(0, h * .6f, w, h, paint);
+                paint.setColor(0xFFFFE467);
+                for (int i = 0; i < 8; i++) canvas.drawCircle(w * (.08f + (i % 4) * .26f), h * (.13f + (i / 4) * .23f), w * .025f, paint);
+                paint.setColor(0xFF72C676); canvas.drawCircle(w * .72f, h * .55f, w * .14f, paint);
+                paint.setColor(0xFF6C4EAA); canvas.drawRect(w * .695f, h * .55f, w * .745f, h * .76f, paint);
+            }
         }
     }
 }

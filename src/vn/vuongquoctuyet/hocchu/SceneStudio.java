@@ -29,7 +29,7 @@ final class SceneStudio {
     private int palette = -1;
     private boolean moving;
     private Stage stage;
-    private TextView status, undo, delete, place, move;
+    private TextView status, undo, delete, place, move, shrink, grow;
     private LinearLayout arrows;
 
     SceneStudio(MainActivity host, SharedPreferences store, int scene, LinearLayout outer, String previous) {
@@ -39,6 +39,8 @@ final class SceneStudio {
         this.outer = outer;
         this.previous = previous;
         pieces = decode(store.getString(key(), "[]"));
+        seedStarterPieces();
+        revealGiftProp();
     }
 
     String undoState() { return previous; }
@@ -57,8 +59,9 @@ final class SceneStudio {
                 if (entry == null) continue;
                 int prop = entry.optInt(0, -1);
                 double x = entry.optDouble(1, Double.NaN), y = entry.optDouble(2, Double.NaN);
+                double scale = entry.optDouble(3, 1d);
                 if (prop >= 0 && prop < DaylightArt.PROPS.length && x >= 0 && x <= 1 && y >= 0 && y <= 1)
-                    result.add(new Piece(prop, (float) x, (float) y));
+                    result.add(new Piece(prop, (float) x, (float) y, (float) Math.max(.55d, Math.min(1.75d, scale))));
             }
         } catch (org.json.JSONException ignored) {
             // A damaged local draft opens as an empty scene.
@@ -74,6 +77,7 @@ final class SceneStudio {
             try {
                 entry.put((double) piece.x);
                 entry.put((double) piece.y);
+                entry.put((double) piece.scale);
             } catch (org.json.JSONException invalidPosition) {
                 throw new IllegalStateException(invalidPosition);
             }
@@ -85,7 +89,7 @@ final class SceneStudio {
     void show() {
         TextView heading = host.text(DaylightArt.SCENE_NAMES[scene], 29, MainActivity.INK, true);
         host.toolPane(outer).addView(heading);
-        status = host.text("Chọn một món đồ rồi đặt vào cảnh.", 15, MainActivity.MUTED, true);
+        status = host.text("Chọn sticker rồi đặt vào cảnh. Chạm món đã đặt để phóng to hoặc thu nhỏ.", 15, MainActivity.MUTED, true);
         status.setMinHeight(host.dp(40));
         status.setGravity(Gravity.CENTER_VERTICAL);
         status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
@@ -127,6 +131,10 @@ final class SceneStudio {
             save("Đã xóa món đồ.");
         });
         outer.addView(row);
+        LinearLayout sizing = host.row();
+        shrink = tool(sizing, "− Thu nhỏ", () -> resizeSelected(-.15f));
+        grow = tool(sizing, "Lớn hơn +", () -> resizeSelected(.15f));
+        outer.addView(sizing);
         LinearLayout movement = host.row();
         place = tool(movement, "Đặt ở giữa", () -> applyAt(.5f, .72f));
         outer.addView(movement);
@@ -172,9 +180,8 @@ final class SceneStudio {
         scroll.setHorizontalScrollBarEnabled(false);
         LinearLayout props = host.row();
         props.setPadding(0, host.dp(6), host.dp(4), host.dp(4));
-        int rewards = Math.min(store.getInt("studio_rewards", 0),
-            DaylightArt.PROPS.length - DaylightArt.BASIC_PROPS);
-        for (int prop = 0; prop < DaylightArt.BASIC_PROPS + rewards; prop++) {
+        ArrayList<Integer> unlocked = DaylightArt.availableProps(store, scene);
+        for (int prop : unlocked) {
             int id = prop;
             LinearLayout tile = host.column();
             tile.setGravity(Gravity.CENTER);
@@ -193,7 +200,7 @@ final class SceneStudio {
             });
             enableDrag(tile, new DragPiece(id, false));
             LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(host.dp(85), host.dp(86));
-            if (prop > 0) size.leftMargin = host.dp(7);
+            if (props.getChildCount() > 0) size.leftMargin = host.dp(7);
             props.addView(tile, size);
             paletteTiles.add(tile);
         }
@@ -207,6 +214,8 @@ final class SceneStudio {
         undo.setAlpha(previous == null ? .55f : 1f);
         move.setVisibility(selected < 0 ? View.GONE : View.VISIBLE);
         delete.setVisibility(selected < 0 ? View.GONE : View.VISIBLE);
+        shrink.setVisibility(selected < 0 ? View.GONE : View.VISIBLE);
+        grow.setVisibility(selected < 0 ? View.GONE : View.VISIBLE);
         move.setText(moving ? "Xong" : "Di chuyển");
         arrows.setVisibility(moving ? View.VISIBLE : View.GONE);
         place.setVisibility(palette >= 0 || moving ? View.VISIBLE : View.GONE);
@@ -243,7 +252,7 @@ final class SceneStudio {
             return;
         }
         previous = encode();
-        pieces.add(new Piece(prop, x, y));
+        pieces.add(new Piece(prop, x, y, 1f));
         selected = pieces.size() - 1;
         palette = -1;
         moving = false;
@@ -258,11 +267,38 @@ final class SceneStudio {
         if (index < 0 || index >= pieces.size()) return;
         previous = encode();
         Piece current = pieces.get(index);
-        pieces.set(index, new Piece(current.prop, x, y));
+        pieces.set(index, new Piece(current.prop, x, y, current.scale));
         selected = index;
         palette = -1;
         moving = false;
         save("Đã di chuyển " + DaylightArt.PROPS[current.prop] + ".");
+    }
+
+    private void resizeSelected(float delta) {
+        if (selected < 0) return;
+        Piece current = pieces.get(selected);
+        float scale = Math.max(.55f, Math.min(1.75f, current.scale + delta));
+        if (scale == current.scale) return;
+        previous = encode();
+        pieces.set(selected, new Piece(current.prop, current.x, current.y, scale));
+        save(scale > current.scale ? "Sticker lớn hơn rồi!" : "Sticker nhỏ hơn rồi!");
+    }
+
+    private void seedStarterPieces() {
+        if (!pieces.isEmpty() || store.getBoolean(key() + "_seeded", false)) return;
+        int[] starters = DaylightArt.STARTER_PROPS[Math.max(0, Math.min(scene, DaylightArt.STARTER_PROPS.length - 1))];
+        float[][] spots = {{.19f, .62f}, {.50f, .57f}, {.78f, .65f}};
+        for (int i = 0; i < starters.length; i++) pieces.add(new Piece(starters[i], spots[i][0], spots[i][1], .92f));
+        store.edit().putString(key(), encode()).putBoolean(key() + "_seeded", true).apply();
+    }
+
+    private void revealGiftProp() {
+        int prop = store.getInt("studio_pending_prop_" + scene, -1);
+        if (prop < 0 || prop >= DaylightArt.PROPS.length) return;
+        boolean alreadyThere = false;
+        for (Piece piece : pieces) if (piece.prop == prop) alreadyThere = true;
+        if (!alreadyThere && pieces.size() < CAPACITY) pieces.add(new Piece(prop, .50f, .43f, 1.16f));
+        store.edit().remove("studio_pending_prop_" + scene).putString(key(), encode()).apply();
     }
 
     private String pieceName(int index) { return DaylightArt.PROPS[pieces.get(index).prop]; }
@@ -304,11 +340,14 @@ final class SceneStudio {
             super(host);
             setBackground(host.background(DaylightArt.SCENE_COLORS[scene], 22, MainActivity.STROKE));
             setClipToOutline(true);
-            ImageView art = new ImageView(host);
-            art.setScaleType(ImageView.ScaleType.CENTER_CROP);
-            art.setImageResource(DaylightArt.SCENES[scene]);
-            art.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
-            addView(art, new LayoutParams(-1, -1));
+            if (scene >= 3) addView(new DaylightArt.SceneBackdrop(host, scene), new LayoutParams(-1, -1));
+            else {
+                ImageView art = new ImageView(host);
+                art.setScaleType(ImageView.ScaleType.CENTER_CROP);
+                art.setImageResource(DaylightArt.SCENES[scene]);
+                art.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+                addView(art, new LayoutParams(-1, -1));
+            }
             setOnDragListener((view, event) -> {
                 Object state = event.getLocalState();
                 if (!(state instanceof DragPiece)) return false;
@@ -343,7 +382,6 @@ final class SceneStudio {
         void drawPieces() {
             if (getWidth() == 0 || getHeight() == 0) return;
             while (getChildCount() > 1) removeViewAt(getChildCount() - 1);
-            int size = host.dp(TOKEN_DP);
             for (int i = 0; i < pieces.size(); i++) {
                 int index = i;
                 Piece piece = pieces.get(i);
@@ -360,6 +398,7 @@ final class SceneStudio {
                     refresh(selected < 0 ? "Chọn món đồ hoặc đặt thêm đồ." : "Đã chọn " + pieceName(index) + ".");
                 });
                 enableDrag(item, new DragPiece(i, true));
+                int size = Math.round(host.dp(TOKEN_DP) * piece.scale);
                 LayoutParams bounds = new LayoutParams(size, size);
                 bounds.leftMargin = Math.round(piece.x * Math.max(0, getWidth() - size));
                 bounds.topMargin = Math.round(piece.y * Math.max(0, getHeight() - size));
@@ -377,8 +416,8 @@ final class SceneStudio {
 
     private static final class Piece {
         final int prop;
-        final float x, y;
-        Piece(int prop, float x, float y) { this.prop = prop; this.x = x; this.y = y; }
+        final float x, y, scale;
+        Piece(int prop, float x, float y, float scale) { this.prop = prop; this.x = x; this.y = y; this.scale = scale; }
     }
 
     private static final class DragPiece {

@@ -1,3 +1,12 @@
+# Vương quốc Tuyết v2.9.6
+
+- Làm nổi bật chữ đang học/đang ôn ngay trong câu dẫn; chữ có kích thước lớn, màu riêng và hiệu ứng nảy nhẹ để bé dễ đối chiếu.
+- Mini-game Tìm chữ hiển thị một thẻ chữ mục tiêu thật lớn trước các đáp án.
+- Sticker chữ cái đã biến thành đồ trang trí thật: học chữ sẽ mở khóa vật phẩm để đặt trong Cảnh của bé.
+- Thêm ba cảnh mới: Lâu đài Băng, Bãi biển Kẹo và Vườn Ngôi Sao. Mỗi cảnh có bộ sticker khởi đầu khác nhau.
+- Sticker trong cảnh có thể được chọn, kéo thả, di chuyển, thu nhỏ hoặc phóng to; bố cục và kích thước được lưu lại.
+- Mở hộp quà đưa bé trực tiếp đến một cảnh có vật phẩm quà mới.
+
 # Vương quốc Tuyết v2.9.5
 
 - Thay cơ chế “thắp sáng ngọn đèn” bằng **Kho báu của bé**: hoàn thành chữ mới nhận 3 sao và sticker chữ cái.

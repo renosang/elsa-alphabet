@@ -41,6 +41,7 @@ Không được rút ba lượt thành một clip, không bỏ bộ đếm 1/3�
 - Chạm vào hình, nhãn từ hoặc nút “Nghe tên hình” phải dùng cùng `wordAudio()`.
 - Ví dụ đang học A với **quả táo** thì mọi điểm chạm phải đọc “quả táo”; không được đọc quả cam.
 - Phát âm phụ âm theo tiếng Việt (ví dụ B là “bờ”, K là “ca”), không dùng tên chữ tiếng Anh.
+- Với nguyên âm O, file thoại phải đọc **“âm o tròn”** để phân biệt rõ với Ô; không được dùng clip có âm Ô cho bài chữ O.
 
 ### Bước 2 và 3 — Trò chơi
 

@@ -1,3 +1,7 @@
+# Vương quốc Tuyết v2.10.5
+
+- Thu lại toàn bộ lời thoại của bài chữ O bằng cách phát âm `âm o tròn`, gồm nghe mẫu, lời mời tìm chữ, chuyển bài, lời ôn và phản hồi khi chọn sai; không còn đọc nhầm thành âm Ô.
+
 # Vương quốc Tuyết v2.10.4
 
 - Thiết kế lại biểu tượng loa theo phong cách game 3D cute: thân loa nổi, bóng mềm, điểm sáng và sóng âm hoạt ảnh.

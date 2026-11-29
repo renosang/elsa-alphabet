@@ -26,7 +26,6 @@ import android.os.Looper;
 import android.os.SystemClock;
 import android.view.Gravity;
 import android.view.View;
-import android.view.animation.DecelerateInterpolator;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -329,7 +328,10 @@ public final class MainActivity extends Activity {
             playListenIntro();
         }
         if (scene == FIND || scene == MATCH) playChallenge();
-        if (scene == DONE) announceNext(true);
+        if (scene == DONE) {
+            // Celebration is intentionally separate from navigation: no legacy lamp/chapter narration here.
+            voice("celebrate");
+        }
         armHint();
     }
 
@@ -1246,8 +1248,7 @@ public final class MainActivity extends Activity {
         } else if (scene == FIND || scene == MATCH) {
             playChallenge();
         } else if (scene == DONE) {
-            // The reward screen speaks about the reward, never the old chapter name.
-            voice("world_reward");
+            voice("celebrate");
         } else if (scene == GAME && game != null) {
             voice(game.mode.audio);
         } else {
@@ -1798,39 +1799,64 @@ public final class MainActivity extends Activity {
         page.addView(backControl("Bảng chữ", () -> home(false)),
             new LinearLayout.LayoutParams(-2, -2));
         gap(10);
-        int count = completedCount();
         if (landscapeMode()) landscapePanes(5.7f);
         FrameLayout scene = sceneCard(landscapeMode() ? landscapeHeight(105,.45f,205) : 205);
         addCharacter(scene, dp(144), dp(186), Gravity.END | Gravity.BOTTOM, 5);
         int pendingGift = GiftRewards.pending(progress);
-        TextView star = text(pendingGift > 0 ? "🎁" : "⭐", 82, pendingGift > 0 ? PLUM : AMBER, true);
-        star.setGravity(Gravity.CENTER);
-        scene.addView(star, new FrameLayout.LayoutParams(dp(125), -1, Gravity.START));
-        star.setContentDescription(pendingGift > 0 ? "Hộp quà bất ngờ" : "Ngôi sao bé đã nhận");
-        if (motionEnabled()) {
-            AnimatorSet dance = new AnimatorSet();
-            dance.playTogether(ObjectAnimator.ofFloat(star, View.ROTATION, -35, 12, 0),
-                ObjectAnimator.ofFloat(star, View.SCALE_X, .5f, 1.2f, 1f),
-                ObjectAnimator.ofFloat(star, View.SCALE_Y, .5f, 1.2f, 1f),
-                ObjectAnimator.ofFloat(star, View.ALPHA, .25f, 1f));
-            dance.setDuration(900);
-            dance.setInterpolator(new DecelerateInterpolator());
-            dance.start();
+        Lesson.Example example = lesson().examples[0];
+        LinearLayout sticker = column();
+        sticker.setGravity(Gravity.CENTER);
+        sticker.setPadding(dp(14), dp(6), dp(14), dp(7));
+        sticker.setBackground(background(0xEDE9F7FF, 28, 0xFF75DCD5));
+        TextView glyph = text(lesson().letter.toUpperCase(Lesson.VI) + "  " + lesson().letter, 37, PLUM, true);
+        glyph.setGravity(Gravity.CENTER);
+        sticker.addView(glyph);
+        View picture = examplePicture(example, 37);
+        sticker.addView(picture, new LinearLayout.LayoutParams(-1, dp(44)));
+        TextView word = text("", 14, INK, true);
+        word.setText(highlightedExample(example));
+        word.setGravity(Gravity.CENTER);
+        sticker.addView(word);
+        FrameLayout.LayoutParams stickerSize = new FrameLayout.LayoutParams(dp(132), dp(143), Gravity.CENTER);
+        scene.addView(sticker, stickerSize);
+        sticker.setContentDescription("Sticker chữ " + lesson().letter.toUpperCase(Lesson.VI) + " và " + example.phrase());
+        String[] sparkles = {"✦", "❄", "✦"};
+        for (int i = 0; i < sparkles.length; i++) {
+            TextView sparkle = text(sparkles[i], 29, i == 1 ? 0xFF67DCD3 : 0xFFFFD66B, true);
+            FrameLayout.LayoutParams spot = new FrameLayout.LayoutParams(dp(36), dp(38));
+            spot.leftMargin = dp(landscapeMode() ? 96 + i * 66 : 52 + i * 72);
+            spot.topMargin = dp(i == 1 ? 13 : 36);
+            scene.addView(sparkle, spot);
+            if (motionEnabled()) pulse(sparkle);
         }
+        if (motionEnabled()) magicBurst(sticker, 3);
         gap(12);
-        title(pendingGift > 0 ? "Con có hộp quà!" : "Con nhận được sticker!",
-            pendingGift > 0 ? "Con đã hoàn thành " + count + " chữ. Chạm để mở quà nhé!"
-                : "Con nhận 3 ngôi sao và sticker chữ " + lesson().letter.toUpperCase(Lesson.VI) + ".");
+        LinearLayout rewardTitle = row();
+        rewardTitle.setGravity(Gravity.CENTER_VERTICAL);
+        TextView heading = text(pendingGift > 0 ? "Con có hộp quà!" : "Con nhận được sticker!", 31, INK, true);
+        rewardTitle.addView(heading, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView speak = button("🔊", false, () -> voice("celebrate"));
+        speak.setTextSize(20);
+        speak.setContentDescription("Nghe lời chúc mừng");
+        rewardTitle.addView(speak, new LinearLayout.LayoutParams(dp(58), dp(53)));
+        page.addView(rewardTitle);
+        TextView copy = text(pendingGift > 0 ? "Con vừa hoàn thành một chặng học thật giỏi. Mở quà nhé!"
+            : "Con nhận 3 viên sao và sticker chữ " + lesson().letter.toUpperCase(Lesson.VI) + " - " + lesson().letter + ".", 16, MUTED, false);
+        copy.setGravity(Gravity.CENTER);
+        page.addView(copy);
         showGiftProgress(true);
         gap(11);
         page = toolPane(page);
+        addButton("✦  Tủ sticker của bé", false, () -> { MainActivity.this.scene = GIFT_COLLECTION; render(); });
+        gap(8);
         if (pendingGift > 0) {
-            addButton("🎁  Mở hộp quà", true, () -> { MainActivity.this.scene = GIFT_COLLECTION; render(); });
+            addButton("✦  Mở rương quà", true, () -> { MainActivity.this.scene = GIFT_COLLECTION; render(); });
             gap(8);
         }
         showNextSuggestion(true);
         gap(8);
-        addButton("↻  Ôn chữ " + lesson().letter, false, () -> startLesson(lessonIndex, LISTEN, 0));
+        addButton("↻  Ôn lại chữ " + lesson().letter.toUpperCase(Lesson.VI) + " - " + lesson().letter, false,
+            () -> startLesson(lessonIndex, LISTEN, 0));
     }
 
     private void showNextSuggestion(boolean completed) {
@@ -1840,17 +1866,21 @@ public final class MainActivity extends Activity {
         Lesson.Example example = item.examples[0];
         LinearLayout suggestion = row();
         suggestion.setPadding(dp(9), dp(5), dp(12), dp(5));
-        suggestion.setBackground(background(0xFFFFF1DC, 20, 0xFFE3C996));
+        GradientDrawable nextFace = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+            new int[]{0xFF247D7A, 0xFF5A5EAC});
+        nextFace.setCornerRadius(dp(20));
+        nextFace.setStroke(dp(2), 0xFF91E9DA);
+        suggestion.setBackground(nextFace);
         View image = examplePicture(example, 43);
         image.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         suggestion.addView(image, new LinearLayout.LayoutParams(dp(66), dp(62)));
         LinearLayout label = column();
         label.setPadding(dp(7), 0, dp(6), 0);
-        label.addView(text("Bài tiếp theo · " + item.letter.toUpperCase(Lesson.VI), 16, PLUM, true));
-        label.addView(text(example.phrase(), 15, MUTED, false));
+        label.addView(text("Bài tiếp theo · " + item.letter.toUpperCase(Lesson.VI) + " - " + item.letter, 16, Color.WHITE, true));
+        label.addView(text(example.phrase(), 15, 0xFFE8FFFB, false));
         suggestion.addView(label, new LinearLayout.LayoutParams(0, -2, 1));
-        suggestion.addView(text("▶", 25, PLUM, true));
-        suggestion.setContentDescription("Học tiếp chữ " + item.letter.toUpperCase(Lesson.VI) + ", " + example.phrase());
+        suggestion.addView(text("▶", 25, Color.WHITE, true));
+        suggestion.setContentDescription("Học tiếp chữ " + item.letter.toUpperCase(Lesson.VI) + " và " + item.letter + ", " + example.phrase());
         makePressable(suggestion, () -> startLesson(next, LISTEN, 0));
         page.addView(suggestion);
 
@@ -1944,15 +1974,32 @@ public final class MainActivity extends Activity {
     private void showGiftProgress(boolean animated) {
         LinearLayout panel = column();
         panel.setPadding(dp(12), dp(9), dp(12), dp(9));
-        panel.setBackground(background(0xFFFFF4DD, 18, STROKE));
+        panel.setBackground(background(0xFFF0F8FF, 18, 0xFF9ED9E1));
         int next = 0;
         for (int mark : GiftRewards.MILESTONES) if (!progress.getBoolean("gift_opened_" + mark, false)) { next = mark; break; }
-        String caption = next == 0 ? "Kho báu đã mở đủ!" : "Còn " + Math.max(0, next - completedCount()) + " chữ nữa mở hộp quà";
-        panel.addView(text("⭐ " + GiftRewards.stars(progress) + " sao  ·  " + caption, 14, AMBER, true));
-        TextView boxes = text("🎁  🎁  🎁  🎁  🎁  🏆", 28, PLUM, true);
-        boxes.setGravity(Gravity.CENTER);
-        panel.addView(boxes);
-        if (animated) pulse(boxes);
+        int left = next == 0 ? 0 : Math.max(0, next - completedCount());
+        String caption = next == 0 ? "Tất cả rương quà đã mở!" : "Còn " + left + " chữ tới một rương quà";
+        panel.addView(text("✦ " + GiftRewards.stars(progress) + " viên sao  ·  " + caption, 14, TEAL, true));
+        LinearLayout path = row();
+        path.setGravity(Gravity.CENTER_VERTICAL);
+        int interval = next == 29 ? 4 : 5;
+        int lit = next == 0 ? interval : Math.max(0, interval - left);
+        for (int i = 0; i < interval; i++) {
+            TextView crystal = text("◆", 23, i < lit ? 0xFF5EDBD0 : 0xFFB9D5E5, true);
+            crystal.setGravity(Gravity.CENTER);
+            if (i < lit && animated) pulse(crystal);
+            path.addView(crystal, new LinearLayout.LayoutParams(0, dp(34), 1));
+            if (i + 1 < interval) {
+                View line = new View(this);
+                line.setBackgroundColor(i < lit ? 0xFF5EDBD0 : 0xFFB9D5E5);
+                path.addView(line, new LinearLayout.LayoutParams(dp(13), dp(3)));
+            }
+        }
+        TextView chest = text("▣", 27, next == 0 ? AMBER : PLUM, true);
+        chest.setGravity(Gravity.CENTER);
+        chest.setContentDescription(next == 0 ? "Rương quà đã mở" : "Rương quà đang chờ");
+        path.addView(chest, new LinearLayout.LayoutParams(dp(42), dp(38)));
+        panel.addView(path);
         page.addView(panel);
     }
 

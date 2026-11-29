@@ -1,3 +1,12 @@
+# Vương quốc Tuyết v2.9.8
+
+- Thiết kế lại màn nhận quà: sticker chữ cái kèm hình minh họa nằm giữa khung cảnh, có ba hạt pha lê bay quanh và Công chúa chúc mừng cạnh bên.
+- Bỏ hoàn toàn lời thoại phần thưởng/ngọn đèn cũ; màn này chỉ phát âm thanh chúc mừng.
+- Thêm nút loa chúc mừng và nút Tủ sticker của bé.
+- Đổi dãy emoji quà/cúp thành thanh pha lê tiến tới một rương duy nhất, diễn đạt rõ “còn bao nhiêu chữ tới rương quà”.
+- Thống nhất cách viết chữ hoa–thường trên màn quà: A - a, Ă - ă.
+- Nút Bài tiếp theo dùng nền xanh ngọc–tím nổi bật hơn.
+
 # Vương quốc Tuyết v2.9.7
 
 - Tối ưu lại màn Tìm chữ: chỉ còn một Công chúa Tuyết và một nút loa duy nhất; bỏ thẻ hướng dẫn lặp ở đáy và khoảng trống dư thừa.

@@ -361,18 +361,12 @@ public final class MainActivity extends Activity {
         if (landscapeMode() && (scene == THINK_MENU || scene == WORD_MENU || scene == SCENE_MENU)) showLandscapeMenu();
         else if (scene == HUB) showHub();
         else if (scene == THINK_MENU) showThinkMenu();
-        else if (scene == GAME_DONE) {
-            showGameDone();
-            if (!landscapeMode()) showMentorDock(page, false);
-        }
+        else if (scene == GAME_DONE) showGameDone();
         else if (scene == WORD_MENU) showWordMenu();
         else if (scene == SCENE_MENU) showSceneMenu();
         else if (scene == GIFT_COLLECTION) showGiftCollection();
         else if (scene == 0) showHome();
-        else if (scene == DONE) {
-            showDone();
-            if (!landscapeMode()) showMentorDock(page, false);
-        }
+        else if (scene == DONE) showDone();
         else showWithMentor();
     }
 
@@ -715,7 +709,9 @@ public final class MainActivity extends Activity {
         } else {
             showLesson();
         }
-        if (!landscapeMode()) showMentorDock(sidebar == null ? page : sidebar, sidebar != null);
+        // The letter games already show the princess once in their instruction bubble.
+        if (!landscapeMode() && scene != FIND && scene != MATCH)
+            showMentorDock(sidebar == null ? page : sidebar, sidebar != null);
 
     }
 
@@ -1250,9 +1246,8 @@ public final class MainActivity extends Activity {
         } else if (scene == FIND || scene == MATCH) {
             playChallenge();
         } else if (scene == DONE) {
-            cancelStudyAdvance();
-            if (nextPaused) voice("study_stay");
-            else announceNext(false);
+            // The reward screen speaks about the reward, never the old chapter name.
+            voice("world_reward");
         } else if (scene == GAME && game != null) {
             voice(game.mode.audio);
         } else {
@@ -1344,11 +1339,8 @@ public final class MainActivity extends Activity {
     private void lessonNavigation() {
         LinearLayout top = row();
         top.addView(backControl("Bảng chữ", () -> home(false)), new LinearLayout.LayoutParams(-2, -2));
-        TextView chapter = text(CHAPTERS[chapterIndex], 16, CHAPTER_ACCENT[chapterIndex], true);
-        chapter.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
-        top.addView(chapter, new LinearLayout.LayoutParams(0, -2, 1));
         if (landscapeMode()) {
-            chapter.setPadding(0, 0, dp(12), 0);
+            top.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
             addLandscapeGuide(top);
         }
         page.addView(top);
@@ -1474,17 +1466,38 @@ public final class MainActivity extends Activity {
     }
 
     private void findLetterGuide() {
-        guide("Tìm chữ cái", "Con tìm chữ đang sáng này nhé.");
+        LinearLayout bubble = row();
+        bubble.setPadding(dp(8), dp(7), dp(9), dp(7));
+        bubble.setGravity(Gravity.CENTER_VERTICAL);
+        bubble.setBackground(background(0xFFE6F5ED, 19, STROKE));
+        bubble.addView(character(), new LinearLayout.LayoutParams(dp(58), dp(60)));
+        LinearLayout words = column();
+        words.setPadding(dp(10), 0, dp(4), 0);
+        words.addView(text("Tìm chữ cái", 22, INK, true));
+        TextView detail = text("Con tìm chữ giống viên pha lê này nhé.", 14, MUTED, false);
+        detail.setPadding(0, dp(3), 0, 0);
+        words.addView(detail);
+        bubble.addView(words, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView speaker = button("🔊", false, () -> { playChallenge(); armHint(); });
+        speaker.setTextSize(22);
+        speaker.setContentDescription("Nghe lại câu lệnh và âm chữ mẫu");
+        bubble.addView(speaker, new LinearLayout.LayoutParams(dp(58), dp(54)));
+        page.addView(bubble);
+        gap(10);
         TextView focus = text(lesson().letter.toUpperCase(Lesson.VI), landscapeMode() ? 50 : 66, Color.WHITE, true);
         focus.setGravity(Gravity.CENTER);
-        focus.setPadding(dp(22), dp(3), dp(22), dp(3));
-        focus.setBackground(background(PLUM, 22, 0xFFFFD66B));
+        focus.setPadding(dp(25), dp(7), dp(25), dp(7));
+        GradientDrawable crystal = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+            new int[]{0xFF246E84, 0xFF7150A0, 0xFFAEDFF4});
+        crystal.setCornerRadius(dp(27));
+        crystal.setStroke(dp(3), 0xFF72E7DC);
+        focus.setBackground(crystal);
         focus.setContentDescription("Chữ cần tìm: " + lesson().letter.toUpperCase(Lesson.VI));
         LinearLayout holder = row();
         holder.setGravity(Gravity.CENTER);
         holder.addView(focus);
         page.addView(holder);
-        focus.postDelayed(() -> pulse(focus), 240);
+        focus.postDelayed(() -> { pulse(focus); magicBurst(focus, 1); }, 240);
         gap(8);
     }
 
@@ -1666,8 +1679,18 @@ public final class MainActivity extends Activity {
                 if (challengeFound) continueAnswer();
                 else voiceSequence(wordAudio(), lesson().key + "_pick");
             });
-            if (answers == null) page.addView(picture, new LinearLayout.LayoutParams(-1, dp(90)));
-            else answers.addView(picture, new LinearLayout.LayoutParams(0, dp(96), 1));
+            LinearLayout sampleCard = column();
+            sampleCard.setGravity(Gravity.CENTER);
+            sampleCard.addView(picture, new LinearLayout.LayoutParams(-1, dp(67)));
+            TextView word = text("", 17, INK, true);
+            word.setText(highlightedExample(sample));
+            word.setGravity(Gravity.CENTER);
+            word.setPadding(0, dp(2), 0, 0);
+            word.setContentDescription(sample.phrase());
+            makePressable(word, () -> voice(wordAudio()));
+            sampleCard.addView(word, new LinearLayout.LayoutParams(-1, dp(27)));
+            if (answers == null) page.addView(sampleCard, new LinearLayout.LayoutParams(-1, dp(98)));
+            else answers.addView(sampleCard, new LinearLayout.LayoutParams(0, dp(102), 1));
 
         }
         if (choices == null) {
@@ -1687,9 +1710,11 @@ public final class MainActivity extends Activity {
         else answers.addView(challengeRow, new LinearLayout.LayoutParams(0, -2, 3));
         paintChoices();
         page = toolPane(page);
-        gap(12);
-        addButton("▶  Nghe lại", false, () -> { playChallenge(); armHint(); });
-        gap(8);
+        if (scene != FIND) {
+            gap(12);
+            addButton("▶  Nghe lại", false, () -> { playChallenge(); armHint(); });
+            gap(8);
+        }
         challengeNext = scene == FIND
             ? addButton("Ghép âm  ›", true, () -> enter(MATCH))
             : addButton("🎁  Nhận quà", true, this::finishLesson);
@@ -1702,7 +1727,7 @@ public final class MainActivity extends Activity {
             continueAnswer();
             return;
         }
-        if (scene == FIND) voice(lesson().key + "_pick");
+        if (scene == FIND) voiceSequence(lesson().key + "_pick", lesson().key + "_letter");
         else voiceSequence("study_listen_choose", lesson().key + "_letter");
     }
 
@@ -1719,8 +1744,11 @@ public final class MainActivity extends Activity {
         challengeRow.removeAllViews();
         for (int candidate : choices) {
             boolean target = candidate == lessonIndex;
-            String glyph = Lesson.ALL[candidate].letter;
-            if (exampleIndex == 1) glyph = glyph.toUpperCase(Lesson.VI);
+            Lesson choice = Lesson.ALL[candidate];
+            String glyph = scene == FIND ? choice.letter.toUpperCase(Lesson.VI) + "  " + choice.letter
+                : choice.letter;
+            if (scene != FIND && exampleIndex == 1) glyph = glyph.toUpperCase(Lesson.VI);
+            final TextView[] answerTile = new TextView[1];
             TextView tile = button(glyph, target && (reveal || challengeFound), () -> {
                 if (challengeFound) return;
                 if (target) {
@@ -1731,18 +1759,22 @@ public final class MainActivity extends Activity {
                     result.apply();
                     challengeNext.setVisibility(View.VISIBLE);
                     voice("found", 1f, this::continueAnswer);
-                    setFeedback("Con tìm thấy chữ " + lesson().letter + " rồi!");
+                    setFeedback("Đúng rồi! Chữ " + lesson().letter.toUpperCase(Lesson.VI) + " giống chữ mẫu. Một viên pha lê đã bay lên!");
+                    magicBurst(answerTile[0], 3);
                     cancelHint();
                 } else {
                     errors++;
                     reveal = true;
                     voice("again");
-                    setFeedback("Con thử chữ đang sáng nhé.");
+                    setFeedback("Chữ này là " + choice.letter.toUpperCase(Lesson.VI) + " rồi, con thử tìm chữ "
+                        + lesson().letter.toUpperCase(Lesson.VI) + " nhé!");
+                    gentleShake(answerTile[0]);
                     if (errors >= 2 && choices.size() > 2) choices.remove(Integer.valueOf(candidate));
                     armHint();
                 }
                 paintChoices();
             });
+            answerTile[0] = tile;
             tile.setTextSize(38);
             tile.setContentDescription("Chữ " + glyph);
             LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(0, dp(landscapeMode() ? landscapeHeight(74,.34f,155) : 137), 1);

@@ -1,3 +1,12 @@
+# Vương quốc Tuyết v2.9.7
+
+- Tối ưu lại màn Tìm chữ: chỉ còn một Công chúa Tuyết và một nút loa duy nhất; bỏ thẻ hướng dẫn lặp ở đáy và khoảng trống dư thừa.
+- Bỏ tên khu vực “Hồ Băng” khỏi góc phải trong bài học.
+- Chữ mẫu là viên pha lê băng phát sáng viền xanh ngọc–tím; lựa chọn hiển thị cả cặp chữ hoa/chữ thường, ví dụ “A a”.
+- Bổ sung tên hình minh họa dưới ảnh; ký tự mục tiêu trong từ được tô màu và gạch chân.
+- Đáp án đúng bật nảy, bung hoa tuyết/ngôi sao; đáp án sai rung nhẹ và nêu rõ chữ vừa chọn để bé thử lại.
+- Nút loa phát trọn câu lệnh rồi phát âm chữ mẫu. Màn phần thưởng dùng thoại phần thưởng thay cho câu của Hồ Băng.
+
 # Vương quốc Tuyết v2.9.6
 
 - Làm nổi bật chữ đang học/đang ôn ngay trong câu dẫn; chữ có kích thước lớn, màu riêng và hiệu ứng nảy nhẹ để bé dễ đối chiếu.

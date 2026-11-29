@@ -6,6 +6,7 @@ struct LessonView: View {
     @StateObject private var audio = AudioGuide()
     @State private var listened = false
     @State private var sparkle = false
+    @State private var giftIndex: Int?
     let lesson: Lesson
 
     var body: some View {
@@ -27,6 +28,18 @@ struct LessonView: View {
         .toolbar { ToolbarItem(placement: .topBarLeading) { Button { audio.stop(); dismiss() } label: { Label("Bảng chữ", systemImage: "chevron.left") } } }
         .onAppear { playIntroduction() }
         .onDisappear { audio.stop() }
+        .alert("🎁 Hộp quà bất ngờ!", isPresented: Binding(
+            get: { giftIndex != nil }, set: { if !$0 { giftIndex = nil } }
+        )) {
+            Button("Mở kho báu") {
+                if let index = giftIndex { model.openGift(index) }
+                giftIndex = nil
+                dismiss()
+            }
+            Button("Để sau", role: .cancel) { giftIndex = nil; dismiss() }
+        } message: {
+            Text(giftIndex.map { "Con đã hoàn thành \(AppModel.giftMilestones[$0]) chữ và nhận: \(AppModel.gifts[$0])" } ?? "Con nhận được một món quà mới!")
+        }
     }
 
     private var lessonCard: some View {
@@ -80,11 +93,15 @@ struct LessonView: View {
     }
 
     private func completeAndNext() {
-        model.complete(lesson)
+        let earnedGift = model.complete(lesson)
         model.moveNext()
         let next = model.currentLesson
         audio.play("\(next.id)_bridge")
-        DispatchQueue.main.asyncAfter(deadline: .now() + model.autoNextSeconds) { dismiss() }
+        if let earnedGift {
+            giftIndex = earnedGift
+        } else {
+            DispatchQueue.main.asyncAfter(deadline: .now() + model.autoNextSeconds) { dismiss() }
+        }
     }
 
     private var sparkleOverlay: some View {

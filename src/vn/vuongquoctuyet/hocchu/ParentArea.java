@@ -202,11 +202,9 @@ public final class ParentArea extends Activity {
                         .put("count", prefs.getInt("academy_" + mode.name().toLowerCase(Locale.ROOT) + "_complete", 0)));
                 games.put(new JSONObject().put("label","Đếm khối màu").put("group","Toán & tư duy")
                     .put("count",prefs.getInt("blocks_complete",0)));
-                int unlocks = Math.min(DaylightArt.PROPS.length - DaylightArt.BASIC_PROPS,
-                    prefs.getInt("studio_rewards", 0));
-                for (int i = DaylightArt.BASIC_PROPS; i < DaylightArt.PROPS.length; i++)
-                    rewards.put(new JSONObject().put("label", DaylightArt.PROPS[i]).put("index", i)
-                        .put("done", i < unlocks + DaylightArt.BASIC_PROPS));
+                for (int i = 0; i < GiftRewards.MILESTONES.length; i++)
+                    rewards.put(new JSONObject().put("label", GiftRewards.TITLES[i]).put("icon", GiftRewards.ICONS[i])
+                        .put("milestone", GiftRewards.MILESTONES[i]).put("done", GiftRewards.opened(prefs, i)));
                 JSONObject dates = new JSONObject();
                 for (Map.Entry<String, ?> entry : prefs.getAll().entrySet()) {
                     if (!(entry.getValue() instanceof Integer)) continue;
@@ -219,7 +217,10 @@ public final class ParentArea extends Activity {
                     .put("days", dates).put("letters", letters).put("games", games).put("rewards", rewards)
                     .put("orientation", family.orientation()).put("studyDelay", family.studyDelay(selected)).put("goal", family.goal(selected)).put("reduceMotion", family.reduceMotion())
                     .put("letterTotal", FamilyProfiles.completedLetters(prefs))
-                    .put("gameTotal", FamilyProfiles.completedGames(prefs)).toString();
+                    .put("gameTotal", FamilyProfiles.completedGames(prefs))
+                    .put("stars", GiftRewards.stars(prefs)).put("pendingGift", GiftRewards.pending(prefs))
+                    .put("stickers", new JSONArray(GiftRewards.stickers(prefs)))
+                    .put("parentReward", family.parentReward(selected)).toString();
             } catch (JSONException error) {
                 return "{}";
             }
@@ -242,6 +243,10 @@ public final class ParentArea extends Activity {
 
         @JavascriptInterface public void setGoal(String id, int goal) {
             if (allowed() && family.profiles().contains(id) && goal >= 1 && goal <= 12) family.goal(id, goal);
+        }
+
+        @JavascriptInterface public void setParentReward(String id, String reward) {
+            if (allowed() && family.profiles().contains(id) && reward != null) family.parentReward(id, reward);
         }
 
         @JavascriptInterface public void setOrientation(String mode) {

@@ -1,4 +1,11 @@
-# Vương quốc Tuyết v2.9.4
+# Vương quốc Tuyết v2.9.5
+
+- Thay cơ chế “thắp sáng ngọn đèn” bằng **Kho báu của bé**: hoàn thành chữ mới nhận 3 sao và sticker chữ cái.
+- Thêm hộp quà bất ngờ tại mốc 5, 10, 15, 20, 25 và đủ 29 chữ: sticker, vương miện, bạn Thỏ Tuyết, hình nền, truyện ngắn và huy hiệu.
+- Thêm kho lưu sticker/quà trong khu vực của bé; không có mua sắm hay phần thưởng trả phí.
+- Góc phụ huynh hiển thị sao, quà đã mở và cho phép chọn gợi ý quà ngoài đời phù hợp.
+- iOS có màn Kho báu, hộp quà ngay sau khi hoàn thành mốc và lưu tiến độ ngoại tuyến.
+
 
 - Đồng bộ một ví dụ chuẩn duy nhất cho mỗi chữ trên bảng chữ, màn bài học, trò chơi và thoại; không còn trường hợp ngoài là quả táo nhưng trong bài là quả cam.
 - Sửa phát âm chữ K thành “âm ka” ở toàn bộ câu dẫn, nút phát lại và trò chơi.

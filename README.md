@@ -2,7 +2,7 @@
 
 Ứng dụng Android giáo dục tương tác dành cho trẻ nhỏ học bảng chữ cái tiếng Việt, từ vựng và các mini-game trực quan.
 
-APK Android mới nhất: `vuong-quoc-tuyet-v2.9.4.apk`.
+APK Android mới nhất: `vuong-quoc-tuyet-v2.9.5.apk`.
 
 ## Tính năng chính
 
@@ -10,6 +10,7 @@ APK Android mới nhất: `vuong-quoc-tuyet-v2.9.4.apk`.
 - Giọng đọc nữ miền Nam và câu dẫn thay đổi theo tiến độ học.
 - Hình minh họa, hoạt ảnh và nhân vật Công chúa Tuyết.
 - Mini-game chọn từ, nối từ, đếm hình và sáng tạo tô màu.
+- Kho báu của bé: sao, sticker và hộp quà bất ngờ hoàn toàn miễn phí trong ứng dụng.
 - Góc phụ huynh, nhiều hồ sơ trẻ và theo dõi tiến độ.
 - Giao diện responsive cho màn hình dọc và ngang.
 
@@ -29,7 +30,7 @@ APK cài đặt sẵn có trong mục [Releases](../../releases).
 ## iOS
 
 Mã nguồn SwiftUI nằm trong thư mục `ios/`. GitHub Actions tạo file
-`vuong-quoc-tuyet-ios-v2.9.3-esign-A4-unsigned.ipa` chưa ký, đã đặt sẵn Bundle ID
+`vuong-quoc-tuyet-ios-v2.9.5-esign-A4-unsigned.ipa` chưa ký, đã đặt sẵn Bundle ID
 `A4.alexd.ios.beta` để chủ sở hữu ký bằng provisioning profile ESign `44` và
 certificate tương ứng.
 

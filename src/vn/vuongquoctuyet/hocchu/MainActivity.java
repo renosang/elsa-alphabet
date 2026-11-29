@@ -60,7 +60,8 @@ public final class MainActivity extends Activity {
     private static final String[] CHAPTER_ICONS = {"❄", "🌲", "★", "♜"};
     private static final int[] CHAPTER_START = {0, 6, 14, 22, 29};
     private static final int[] CHAPTER_ACCENT = {0xFF176881, TEAL, PLUM, AMBER};
-    private static final int WORD_MENU = 11, WORD_GAME = 12, SCENE_MENU = 13, STUDIO = 14, THINK_MENU = 15;
+    private static final int WORD_MENU = 11, WORD_GAME = 12, SCENE_MENU = 13, STUDIO = 14, THINK_MENU = 15,
+        GIFT_COLLECTION = 16;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private SharedPreferences progress;
@@ -366,6 +367,7 @@ public final class MainActivity extends Activity {
         }
         else if (scene == WORD_MENU) showWordMenu();
         else if (scene == SCENE_MENU) showSceneMenu();
+        else if (scene == GIFT_COLLECTION) showGiftCollection();
         else if (scene == 0) showHome();
         else if (scene == DONE) {
             showDone();
@@ -590,6 +592,7 @@ public final class MainActivity extends Activity {
         wordGame.reward = DaylightArt.BASIC_PROPS + (count % possible);
         FamilyProfiles.record(progress, progress.edit().putInt(key, progress.getInt(key, 0) + 1)
             .putInt("studio_rewards", count + 1), false).apply();
+        GiftRewards.completeGame(progress);
     }
 
     private void openSceneMenu(boolean speak) {
@@ -994,6 +997,7 @@ public final class MainActivity extends Activity {
         String key = gameKey(game.mode);
         int completed = progress.getInt(key + "_complete", 0);
         FamilyProfiles.record(progress, progress.edit().putInt(key + "_complete", completed + 1), false).apply();
+        GiftRewards.completeGame(progress);
         scene = GAME_DONE;
         render();
         voice("game_complete");
@@ -1076,6 +1080,12 @@ public final class MainActivity extends Activity {
             else addButton("↻  Ôn lại từ chữ A", true, this::startReview);
         }
 
+        gap(10);
+        int pendingGift = GiftRewards.pending(progress);
+        addButton((pendingGift > 0 ? "🎁  Mở hộp quà" : "🎒  Kho báu của bé")
+            + "  ·  " + GiftRewards.stars(progress) + " sao", pendingGift > 0,
+            () -> { scene = GIFT_COLLECTION; render(); });
+
         gap(17);
         if (!landscapeMode()) showAlphabet();
         gap(12);
@@ -1089,7 +1099,7 @@ public final class MainActivity extends Activity {
     private void chapterMap(int currentChapter) {
         LinearLayout chapterHeading = row();
         chapterHeading.addView(text("Bản đồ", 22, INK, true), new LinearLayout.LayoutParams(0, -2, 1));
-        chapterHeading.addView(text(completedCount() + " / " + Lesson.ALL.length + " đèn", 13, AMBER, true));
+        chapterHeading.addView(text(completedCount() + " / " + Lesson.ALL.length + " chữ", 13, AMBER, true));
         page.addView(chapterHeading);
         gap(8);
         for (int first = 0; first < CHAPTERS.length; first += 2) {
@@ -1114,7 +1124,7 @@ public final class MainActivity extends Activity {
         }
 
         gap(4);
-        showTrail(currentChapter, false);
+        showGiftProgress(false);
     }
 
     private void showAlphabet() {
@@ -1290,7 +1300,7 @@ public final class MainActivity extends Activity {
         panel.setPadding(dp(12), dp(9), dp(12), dp(8));
         panel.setBackground(background(0xFFFFF4DD, 18, STROKE));
         int lit = chapterCompleted(chapter);
-        TextView tally = text(CHAPTERS[chapter] + "   ·   " + lit + " / " + chapterLength(chapter) + " đèn", 13,
+        TextView tally = text(CHAPTERS[chapter] + "   ·   " + lit + " / " + chapterLength(chapter) + " chữ", 13,
             CHAPTER_ACCENT[chapter], true);
         panel.addView(tally);
         panel.addView(new LampTrail(lit, chapterLength(chapter), CHAPTER_ACCENT[chapter], animated),
@@ -1656,7 +1666,7 @@ public final class MainActivity extends Activity {
         gap(8);
         challengeNext = scene == FIND
             ? addButton("Ghép âm  ›", true, () -> enter(MATCH))
-            : addButton("Thắp đèn  ✦", true, this::finishLesson);
+            : addButton("🎁  Nhận quà", true, this::finishLesson);
         challengeNext.setVisibility(challengeFound ? View.VISIBLE : View.GONE);
         feedback();
     }
@@ -1717,9 +1727,12 @@ public final class MainActivity extends Activity {
     }
 
     private void finishLesson() {
+        boolean wasDone = progress.getBoolean(lesson().key + "_done", false);
+        int before = completedCount();
         FamilyProfiles.record(progress, progress.edit().putBoolean(lesson().key + "_done", true)
             .putLong(lesson().key + "_practiced", System.currentTimeMillis())
             .putInt("last_lesson", lessonIndex).remove("resume_lesson"), true).apply();
+        if (!wasDone) GiftRewards.completeLetter(progress, lesson().key, before);
         enter(DONE);
     }
 
@@ -1731,19 +1744,11 @@ public final class MainActivity extends Activity {
         if (landscapeMode()) landscapePanes(5.7f);
         FrameLayout scene = sceneCard(landscapeMode() ? landscapeHeight(105,.45f,205) : 205);
         addCharacter(scene, dp(144), dp(186), Gravity.END | Gravity.BOTTOM, 5);
-        boolean umbrella = lesson().key.equals("oo");
-        TextView star = text(umbrella ? "☂" : "✦", 92, umbrella ? TEAL : AMBER, true);
+        int pendingGift = GiftRewards.pending(progress);
+        TextView star = text(pendingGift > 0 ? "🎁" : "⭐", 82, pendingGift > 0 ? PLUM : AMBER, true);
         star.setGravity(Gravity.CENTER);
         scene.addView(star, new FrameLayout.LayoutParams(dp(125), -1, Gravity.START));
-        star.setContentDescription(umbrella ? "Chiếc ô che ngọn đèn" : "Đèn sao phát sáng");
-        if (umbrella) {
-            TextView lantern = text("✦", 33, AMBER, true);
-            lantern.setGravity(Gravity.CENTER);
-            FrameLayout.LayoutParams position = new FrameLayout.LayoutParams(dp(125), dp(66),
-                Gravity.START | Gravity.BOTTOM);
-            scene.addView(lantern, position);
-            pulse(lantern);
-        }
+        star.setContentDescription(pendingGift > 0 ? "Hộp quà bất ngờ" : "Ngôi sao bé đã nhận");
         if (motionEnabled()) {
             AnimatorSet dance = new AnimatorSet();
             dance.playTogether(ObjectAnimator.ofFloat(star, View.ROTATION, -35, 12, 0),
@@ -1755,11 +1760,16 @@ public final class MainActivity extends Activity {
             dance.start();
         }
         gap(12);
-        title(count == Lesson.ALL.length ? "Vương quốc đã sáng!" : "Đèn đã sáng!",
-            "Con đã thắp sáng " + count + " / " + Lesson.ALL.length + " ngọn đèn.");
-        showTrail(chapterIndex, true);
+        title(pendingGift > 0 ? "Con có hộp quà!" : "Con nhận được sticker!",
+            pendingGift > 0 ? "Con đã hoàn thành " + count + " chữ. Chạm để mở quà nhé!"
+                : "Con nhận 3 ngôi sao và sticker chữ " + lesson().letter.toUpperCase(Lesson.VI) + ".");
+        showGiftProgress(true);
         gap(11);
         page = toolPane(page);
+        if (pendingGift > 0) {
+            addButton("🎁  Mở hộp quà", true, () -> { MainActivity.this.scene = GIFT_COLLECTION; render(); });
+            gap(8);
+        }
         showNextSuggestion(true);
         gap(8);
         addButton("↻  Ôn chữ " + lesson().letter, false, () -> startLesson(lessonIndex, LISTEN, 0));
@@ -1871,6 +1881,70 @@ public final class MainActivity extends Activity {
         int count = 0;
         for (Lesson item : Lesson.ALL) if (progress.getBoolean(item.key + "_done", false)) count++;
         return count;
+    }
+
+    private void showGiftProgress(boolean animated) {
+        LinearLayout panel = column();
+        panel.setPadding(dp(12), dp(9), dp(12), dp(9));
+        panel.setBackground(background(0xFFFFF4DD, 18, STROKE));
+        int next = 0;
+        for (int mark : GiftRewards.MILESTONES) if (!progress.getBoolean("gift_opened_" + mark, false)) { next = mark; break; }
+        String caption = next == 0 ? "Kho báu đã mở đủ!" : "Còn " + Math.max(0, next - completedCount()) + " chữ nữa mở hộp quà";
+        panel.addView(text("⭐ " + GiftRewards.stars(progress) + " sao  ·  " + caption, 14, AMBER, true));
+        TextView boxes = text("🎁  🎁  🎁  🎁  🎁  🏆", 28, PLUM, true);
+        boxes.setGravity(Gravity.CENTER);
+        panel.addView(boxes);
+        if (animated) pulse(boxes);
+        page.addView(panel);
+    }
+
+    private void showGiftCollection() {
+        page.addView(backControl("Học & Chơi", this::openHub), new LinearLayout.LayoutParams(-2, -2));
+        gap(10);
+        title("Kho báu của bé", "Mỗi bài chữ hoàn thành tặng 3 ngôi sao và một sticker.");
+        LinearLayout stars = row();
+        stars.setPadding(dp(14), dp(12), dp(14), dp(12));
+        stars.setBackground(background(0xFFFFF4DD, 22, 0xFFE9C479));
+        stars.addView(text("⭐", 38, AMBER, true));
+        TextView count = text(GiftRewards.stars(progress) + " ngôi sao", 23, INK, true);
+        count.setPadding(dp(10), 0, 0, 0);
+        stars.addView(count);
+        page.addView(stars);
+        gap(10);
+        int pending = GiftRewards.pending(progress);
+        if (pending > 0) {
+            int index = 0;
+            while (index < GiftRewards.MILESTONES.length && GiftRewards.MILESTONES[index] != pending) index++;
+            final int giftIndex = index;
+            addButton(GiftRewards.ICONS[giftIndex] + "  Mở hộp quà mốc " + pending + " chữ", true, () -> {
+                GiftRewards.open(progress, pending);
+                render();
+            });
+            gap(8);
+        }
+        page.addView(text("Sticker chữ cái", 20, INK, true));
+        LinearLayout stickers = row();
+        stickers.setGravity(Gravity.CENTER_VERTICAL);
+        java.util.List<String> earned = GiftRewards.stickers(progress);
+        String stickerText = earned.isEmpty() ? "Chưa có sticker nào. Mình học chữ đầu tiên nhé!" : "✨ " + android.text.TextUtils.join("   ", earned);
+        stickers.addView(text(stickerText, earned.isEmpty() ? 16 : 27, earned.isEmpty() ? MUTED : TEAL, true));
+        stickers.setPadding(dp(11), dp(10), dp(11), dp(10));
+        stickers.setBackground(background(SURFACE, 18, STROKE));
+        page.addView(stickers);
+        gap(12);
+        page.addView(text("Hộp quà bất ngờ", 20, INK, true));
+        for (int i = 0; i < GiftRewards.MILESTONES.length; i++) {
+            boolean opened = GiftRewards.opened(progress, i);
+            String label = (opened ? GiftRewards.ICONS[i] + "  " + GiftRewards.TITLES[i]
+                : "🔒  Mốc " + GiftRewards.MILESTONES[i] + " chữ") + (opened ? " · Đã mở" : "");
+            TextView card = text(label, 17, opened ? PLUM : MUTED, true);
+            card.setPadding(dp(13), dp(12), dp(13), dp(12));
+            card.setBackground(background(opened ? 0xFFF3E8FF : SURFACE, 18, opened ? 0xFFCCB8EB : STROKE));
+            page.addView(card, new LinearLayout.LayoutParams(-1, -2));
+            gap(7);
+        }
+        gap(8);
+        page.addView(text("Gợi ý cho phụ huynh: " + GiftRewards.PARENT_IDEAS[GiftRewards.openedCount(progress) % GiftRewards.PARENT_IDEAS.length], 15, MUTED, false));
     }
 
     private void showParents() {

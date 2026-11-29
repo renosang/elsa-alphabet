@@ -10,6 +10,21 @@ struct AlphabetHomeView: View {
             ScrollView {
                 VStack(spacing: 20) {
                     hero
+                    NavigationLink { GiftCollectionView() } label: {
+                        HStack(spacing: 12) {
+                            Text("🎁").font(.system(size: 32))
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text("Kho báu của bé").font(.headline)
+                                Text("⭐ \(model.stars) sao · sticker và hộp quà bất ngờ")
+                                    .font(.caption).foregroundStyle(SnowTheme.ink.opacity(0.7))
+                            }
+                            Spacer()
+                            Image(systemName: "chevron.right").fontWeight(.bold)
+                        }
+                        .padding(14)
+                        .background(.white.opacity(0.95), in: RoundedRectangle(cornerRadius: 22))
+                        .shadow(color: SnowTheme.amber.opacity(0.22), radius: 8, y: 4)
+                    }.buttonStyle(.plain)
                     HStack {
                         Text("Bảng chữ cái").font(.system(size: 30, weight: .bold, design: .rounded))
                         Spacer()

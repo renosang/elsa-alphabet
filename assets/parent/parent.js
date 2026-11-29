@@ -321,14 +321,17 @@ function renderSkills(panel) {
 function renderRewards(panel) {
   const card = element('section', 'card');
   const rewards = profileState.rewards;
-  card.append(element('h2', null, 'Quà trang trí của ' + profile().name),
-    element('p', null, rewards.filter(item => item.done).length + '/' + rewards.length
-      + ' món đã mở. Hoàn thành các lượt Chơi cùng chữ để nhận quà.'));
+  card.append(element('h2', null, 'Kho báu của ' + profile().name),
+    element('p', null, '⭐ ' + (profileState.stars || 0) + ' sao · ' + rewards.filter(item => item.done).length + '/' + rewards.length
+      + ' hộp quà đã mở. Mỗi bài chữ hoàn thành tặng sticker và 3 sao.'));
+  if (profileState.pendingGift) card.append(element('p', 'legend', '🎁 Bé đang có hộp quà chờ mở ở mốc ' + profileState.pendingGift + ' chữ.'));
+  if (profileState.stickers && profileState.stickers.length)
+    card.append(element('p', null, 'Sticker đã nhận: ✨ ' + profileState.stickers.join('   ')));
   const grid = element('div', 'reward-grid');
   for (const item of rewards) {
     const token = element('div', item.done ? 'reward' : 'reward locked');
-    token.append(image('prop' + item.index), element('h3', null, item.label),
-      element('small', null, item.done ? 'Đã mở' : 'Chưa mở'));
+    token.append(element('div', 'reward-emoji', item.done ? item.icon : '🔒'), element('h3', null, item.label),
+      element('small', null, item.done ? 'Đã mở' : 'Mốc ' + item.milestone + ' chữ'));
     grid.append(token);
   }
   card.append(grid);
@@ -415,7 +418,23 @@ function renderSettings(panel) {
   advanceLabel.append(delay);
   advance.append(autoLabel, advanceLabel,
     element('p', null, 'Bài tiếp theo chỉ mở sau khi bé nghe đủ bài mẫu và hoàn thành hai trò chơi. Khi ôn tập, chữ sẽ đi đúng thứ tự A → Ă → Â…'), saved);
-  panel.append(advance, card, access);
+  const rewards = element('section', 'card');
+  rewards.append(element('h2', null, 'Quà khích lệ ngoài đời'));
+  const rewardChoice = element('label', 'field', 'Khi bé mở hộp quà, phụ huynh có thể tặng');
+  const rewardSelect = element('select');
+  for (const idea of ['Chọn truyện trước khi ngủ', 'Cùng làm sticker giấy', 'Thêm 10 phút ở công viên', 'Được chọn bài hát cả nhà cùng nghe']) {
+    const option = element('option', null, idea); option.value = idea; rewardSelect.append(option);
+  }
+  rewardSelect.value = profileState.parentReward || rewardSelect.value;
+  const rewardSaved = element('p'); rewardSaved.setAttribute('role', 'status');
+  rewardSelect.addEventListener('change', () => {
+    api.setParentReward(profileState.selected, rewardSelect.value);
+    profileState.parentReward = rewardSelect.value;
+    rewardSaved.textContent = 'Đã lưu gợi ý quà cho ' + profile().name + '.';
+  });
+  rewardChoice.append(rewardSelect);
+  rewards.append(rewardChoice, element('p', null, 'Ứng dụng không bán quà. Phần thưởng nhỏ từ gia đình giúp bé vui và duy trì thói quen học.'), rewardSaved);
+  panel.append(advance, rewards, card, access);
 }
 
 function editProfile(child) {

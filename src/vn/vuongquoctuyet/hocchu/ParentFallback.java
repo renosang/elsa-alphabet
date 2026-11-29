@@ -77,6 +77,8 @@ final class ParentFallback {
             if (!selected.equals(state.getString("active")))
                 content.addView(control("Cho " + name + " học", () -> bridge.activate(selected)));
             label(state.getInt("letterTotal") + "/29 chữ đã học · " + state.getInt("gameTotal") + " lượt chơi", 18);
+            label("⭐ " + state.optInt("stars") + " sao · " + state.optInt("pendingGift")
+                + (state.optInt("pendingGift") > 0 ? " chữ: có hộp quà chờ bé mở" : " hộp quà đang chờ"), 17);
             JSONArray letters = state.getJSONArray("letters");
             StringBuilder known = new StringBuilder();
             for (int i = 0; i < letters.length(); i++) {
@@ -123,6 +125,13 @@ final class ParentFallback {
                     dashboard(selected);
                 }).show();
             }));
+            label("Quà khích lệ: " + state.optString("parentReward", GiftRewards.PARENT_IDEAS[0]), 17);
+            content.addView(control("Đổi gợi ý quà", () ->
+                new AlertDialog.Builder(host).setTitle("Quà khích lệ ngoài đời")
+                    .setItems(GiftRewards.PARENT_IDEAS, (dialog, index) -> {
+                        bridge.setParentReward(selected, GiftRewards.PARENT_IDEAS[index]);
+                        dashboard(selected);
+                    }).show()));
         } catch (JSONException error) {
             label("Chưa đọc được tiến độ. Mời mở lại Góc phụ huynh.", 16);
         }

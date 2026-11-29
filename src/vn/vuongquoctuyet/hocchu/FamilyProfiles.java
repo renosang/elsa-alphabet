@@ -106,6 +106,13 @@ final class FamilyProfiles {
 
     int goal(String id) { return store.getInt("goal_" + id, 3); }
     void goal(String id, int value) { store.edit().putInt("goal_" + id, value).apply(); }
+    String parentReward(String id) { return store.getString("parent_reward_" + id, GiftRewards.PARENT_IDEAS[0]); }
+    void parentReward(String id, String value) {
+        for (String option : GiftRewards.PARENT_IDEAS) if (option.equals(value)) {
+            store.edit().putString("parent_reward_" + id, value).apply();
+            return;
+        }
+    }
 
     static String dayKey(Date date) { return new SimpleDateFormat("yyyyMMdd", Locale.US).format(date); }
 

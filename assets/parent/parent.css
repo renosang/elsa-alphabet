@@ -145,6 +145,8 @@ img { display: block; width: 100%; object-fit: contain; }
 .reward { background: #f3edfa; border-radius: 15px; padding: .45rem; text-align: center; font-size: .83rem; }
 .reward.locked img { opacity: .56; filter: grayscale(.74); }
 .reward img { height: 68px; }
+.reward-emoji { min-height: 68px; display: grid; place-items: center; font-size: 3rem; }
+.reward.locked .reward-emoji { filter: grayscale(.75); opacity: .62; }
 .list { display: grid; gap: .55rem; }
 .list-row { display: flex; gap: .8rem; justify-content: space-between; background: var(--canvas); border-radius: 13px; padding: .75rem; }
 .list-row strong { text-align: end; }

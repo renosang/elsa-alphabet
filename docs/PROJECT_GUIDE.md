@@ -43,6 +43,7 @@ Không được rút ba lượt thành một clip, không bỏ bộ đếm 1/3�
 - Phát âm phụ âm theo tiếng Việt (ví dụ B là “bờ”, K là “ca”), không dùng tên chữ tiếng Anh.
 - Với nguyên âm O, file thoại phải đọc **“âm o tròn”** để phân biệt rõ với Ô; không được dùng clip có âm Ô cho bài chữ O.
 - Bản ghi âm chữ O cần có mẫu âm thanh quen thuộc: `ò ó o`, rồi mới nhắc lại `âm o`, để bé nghe rõ O thay vì Ô.
+- Khi phụ huynh/chuyên gia cung cấp file phát âm chuẩn, file đó là nguồn ưu tiên cao nhất: chuyển trực tiếp thành `<key>_phoneme.mp3`, không thay thế bằng TTS.
 
 ### Bước 2 và 3 — Trò chơi
 

@@ -1,3 +1,7 @@
+# Vương quốc Tuyết v2.10.8
+
+- Thay clip phát âm chữ O bằng bản ghi mẫu do phụ huynh cung cấp; không dùng TTS cho `Âm O` trong bài học và game.
+
 # Vương quốc Tuyết v2.10.7
 
 - Chữ O dùng mẫu phát âm dễ nhận biết: `Âm o. Ò ó o. Âm o.`; các lời mời/nhắc sai của O cũng đồng bộ mẫu này.

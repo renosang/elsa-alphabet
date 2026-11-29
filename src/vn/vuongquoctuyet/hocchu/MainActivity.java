@@ -1480,13 +1480,15 @@ public final class MainActivity extends Activity {
         LinearLayout words = column();
         words.setPadding(dp(10), 0, dp(4), 0);
         words.addView(text("Tìm chữ cái", 22, INK, true));
-        TextView detail = text("Con tìm chữ giống viên pha lê này nhé.", 14, MUTED, false);
+        String pair = lesson().letter.toUpperCase(Lesson.VI) + " " + lesson().letter;
+        TextView detail = text("Con tìm cặp chữ " + pair + " giống viên pha lê này nhé.", 14, MUTED, false);
         detail.setPadding(0, dp(3), 0, 0);
         words.addView(detail);
         bubble.addView(words, new LinearLayout.LayoutParams(0, -2, 1));
-        TextView speaker = button("🔊", false, () -> { playChallenge(); armHint(); });
-        speaker.setTextSize(22);
+        AudioPulseButton speaker = roundAudioButton(() -> { playChallenge(); armHint(); },
+            "Nghe lại câu lệnh và âm chữ mẫu");
         speaker.setContentDescription("Nghe lại câu lệnh và âm chữ mẫu");
+        lessonSpeaker = speaker;
         bubble.addView(speaker, new LinearLayout.LayoutParams(dp(58), dp(54)));
         page.addView(bubble);
         gap(10);
@@ -1657,7 +1659,14 @@ public final class MainActivity extends Activity {
         for (int start = 0; start < example.word.length();) {
             int end = example.word.offsetByCodePoints(start, 1);
             if (lesson().isTarget(example.word.substring(start, end))) {
-                phrase.setSpan(new android.text.style.ForegroundColorSpan(AMBER), offset + start, offset + end,
+                // The target sound must be unmistakable inside its vocabulary word.
+                phrase.setSpan(new android.text.style.ForegroundColorSpan(0xFFC46C00), offset + start, offset + end,
+                    android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                phrase.setSpan(new android.text.style.BackgroundColorSpan(0xFFFFE5A6), offset + start, offset + end,
+                    android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                phrase.setSpan(new android.text.style.RelativeSizeSpan(1.14f), offset + start, offset + end,
+                    android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                phrase.setSpan(new android.text.style.StyleSpan(Typeface.BOLD), offset + start, offset + end,
                     android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                 phrase.setSpan(new android.text.style.UnderlineSpan(), offset + start, offset + end,
                     android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
@@ -1739,11 +1748,14 @@ public final class MainActivity extends Activity {
             addButton("▶  Nghe lại", false, () -> { playChallenge(); armHint(); });
             gap(8);
         }
+        // Feedback belongs immediately above the next action: the child reads/hears
+        // the result first, then sees the one clear way forward.
+        feedback();
         challengeNext = scene == FIND
             ? addButton("Ghép âm  ›", true, () -> enter(MATCH))
             : addButton("🎁  Nhận quà", true, this::finishLesson);
+        styleChallengeAction(challengeNext);
         challengeNext.setVisibility(challengeFound ? View.VISIBLE : View.GONE);
-        feedback();
     }
 
     private void playChallenge() {
@@ -1751,7 +1763,8 @@ public final class MainActivity extends Activity {
             continueAnswer();
             return;
         }
-        if (scene == FIND) voiceSequence(lesson().key + "_pick", lesson().key + "_letter");
+        // Use the explicit Vietnamese phoneme clip, never the raw glyph/name clip.
+        if (scene == FIND) voiceSequence(lesson().key + "_pick", lesson().key + "_phoneme");
         else voiceSequence("study_listen_choose", lesson().key + "_letter");
     }
 
@@ -1773,7 +1786,9 @@ public final class MainActivity extends Activity {
                 : choice.letter;
             if (scene != FIND && exampleIndex == 1) glyph = glyph.toUpperCase(Lesson.VI);
             final TextView[] answerTile = new TextView[1];
-            TextView tile = button(glyph, target && (reveal || challengeFound), () -> {
+            // Do not pre-colour the correct answer. It becomes highlighted only after
+            // a correct tap, or as a gentle hint after two misses.
+            TextView tile = button(glyph, target && (challengeFound || (reveal && errors >= 2)), () -> {
                 if (challengeFound) return;
                 if (target) {
                     challengeFound = true;
@@ -1783,13 +1798,14 @@ public final class MainActivity extends Activity {
                     result.apply();
                     challengeNext.setVisibility(View.VISIBLE);
                     voice("found", 1f, this::continueAnswer);
-                    setFeedback("Đúng rồi! Chữ " + lesson().letter.toUpperCase(Lesson.VI) + " giống chữ mẫu. Một viên pha lê đã bay lên!");
+                    String pair = lesson().letter.toUpperCase(Lesson.VI) + " " + lesson().letter;
+                    setFeedback("Giỏi quá! Con đã tìm đúng chữ " + pair + " rồi!");
                     magicBurst(answerTile[0], 3);
                     cancelHint();
                 } else {
                     errors++;
                     reveal = true;
-                    voice("again");
+                    voice("find_try_again");
                     setFeedback("Chữ này là " + choice.letter.toUpperCase(Lesson.VI) + " rồi, con thử tìm chữ "
                         + lesson().letter.toUpperCase(Lesson.VI) + " nhé!");
                     gentleShake(answerTile[0]);
@@ -1858,9 +1874,9 @@ public final class MainActivity extends Activity {
         rewardTitle.setGravity(Gravity.CENTER_VERTICAL);
         TextView heading = text(pendingGift > 0 ? "Con có hộp quà!" : "Con nhận được sticker!", 31, INK, true);
         rewardTitle.addView(heading, new LinearLayout.LayoutParams(0, -2, 1));
-        TextView speak = button("🔊", false, () -> voice("celebrate"));
-        speak.setTextSize(20);
+        AudioPulseButton speak = roundAudioButton(() -> voice("celebrate"), "Nghe lời chúc mừng");
         speak.setContentDescription("Nghe lời chúc mừng");
+        lessonSpeaker = speak;
         rewardTitle.addView(speak, new LinearLayout.LayoutParams(dp(58), dp(53)));
         page.addView(rewardTitle);
         TextView copy = text(pendingGift > 0 ? "Con vừa hoàn thành một chặng học thật giỏi. Mở quà nhé!"
@@ -2182,7 +2198,7 @@ public final class MainActivity extends Activity {
                 try {
                     ready.start();
                     if (princess != null) princess.speaking();
-                    if (lessonSpeaker != null && scene == LISTEN) lessonSpeaker.setPlaying(true);
+                    if (lessonSpeaker != null) lessonSpeaker.setPlaying(true);
                 } catch (RuntimeException playbackFailure) {
                     voiceEnded(ready, complete);
                 }
@@ -2371,6 +2387,16 @@ public final class MainActivity extends Activity {
         view.setBackground(face);
         makePressable(view, action);
         return view;
+    }
+
+    /** Higher-contrast continuation action for the end of a mini-game. */
+    private void styleChallengeAction(TextView action) {
+        action.setTextColor(Color.WHITE);
+        GradientDrawable face = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+            new int[]{0xFF168A8A, 0xFF6551A4});
+        face.setCornerRadius(dp(17));
+        face.setStroke(dp(2), 0xFF9DEFE3);
+        action.setBackground(face);
     }
 
     private AudioPulseButton roundAudioButton(Runnable action, String description) {

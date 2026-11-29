@@ -1,3 +1,10 @@
+# Vương quốc Tuyết v2.10.3
+
+- Màn Tìm chữ bắt đầu với các đáp án trung tính; chỉ tô xanh đáp án đúng sau khi bé chọn, hoặc gợi ý sau hai lần thử.
+- Lời khen nay khớp hành động (`Giỏi quá! Con đã tìm đúng chữ A a rồi!`), đặt ngay trên nút Ghép âm tương phản cao.
+- Làm nổi bật ký tự mục tiêu trong nhãn từ vựng; màn Tìm chữ dùng clip phát âm tiếng Việt rõ ràng `Âm …`.
+- Thêm lời thoại khích lệ khi chọn sai; thống nhất nút loa có sóng âm ở màn Nghe mẫu, Tìm chữ và Nhận quà.
+
 # Vương quốc Tuyết v2.10.2
 
 - Khôi phục bộ đếm nghe trực quan trong Bước 1: sau từng lượt hiện lần lượt `Đã nghe 1/3 lần`, `Đã nghe 2/3 lần` và `Đã nghe đủ 3/3 lần`.

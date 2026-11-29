@@ -1543,10 +1543,22 @@ public final class MainActivity extends Activity {
 
     private void playLetterCount(int version, int turn) {
         if (!active || scene != LISTEN || version != listenVersion) return;
-        if (sampleStatus != null) sampleStatus.setText("Cô sẽ đọc âm ba lần. Con nghe cùng cô nhé.");
+        // Keep the child-oriented guidance visible while also showing the exact
+        // completed count. This must not be replaced by a generic "opened" state:
+        // preschoolers need a visible 1/3 -> 2/3 -> 3/3 rhythm.
+        if (sampleStatus != null) {
+            sampleStatus.setText(turn == 1
+                ? "Cô sẽ đọc âm ba lần. Con nghe cùng cô nhé."
+                : "Đã nghe " + (turn - 1) + "/3 lần · Cô đọc tiếp nhé!");
+        }
         if (sampleGlyph != null) pulse(sampleGlyph);
         voice(lesson().key + "_phoneme", 1f, () -> {
             if (version != listenVersion || scene != LISTEN) return;
+            if (sampleStatus != null) {
+                sampleStatus.setText(turn < 3
+                    ? "Đã nghe " + turn + "/3 lần · Cô đọc tiếp nhé!"
+                    : "Đã nghe đủ 3/3 lần · Cô đọc tên hình nhé!");
+            }
             if (turn < 3) scheduleSample(version, 2000, () -> playLetterCount(version, turn + 1));
             else scheduleSample(version, 2000, () -> playExampleAfterCount(version));
         });
@@ -1554,7 +1566,7 @@ public final class MainActivity extends Activity {
 
     private void playExampleAfterCount(int version) {
         if (!active || scene != LISTEN || version != listenVersion) return;
-        if (sampleStatus != null) sampleStatus.setText("Cô sẽ đọc âm ba lần. Con nghe cùng cô nhé.");
+        if (sampleStatus != null) sampleStatus.setText("Đã nghe đủ 3/3 lần · Cô đọc tên hình nhé!");
         if (samplePicture != null) pulse(samplePicture);
         voice(wordAudio(), 1f, () -> {
             if (version != listenVersion || scene != LISTEN) return;

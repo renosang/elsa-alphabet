@@ -1,3 +1,8 @@
+# Vương quốc Tuyết v2.10.2
+
+- Khôi phục bộ đếm nghe trực quan trong Bước 1: sau từng lượt hiện lần lượt `Đã nghe 1/3 lần`, `Đã nghe 2/3 lần` và `Đã nghe đủ 3/3 lần`.
+- Thêm `docs/PROJECT_GUIDE.md` làm quy ước chuẩn cho luồng nghe mẫu, ánh xạ chữ–hình–âm thanh, UX trẻ mầm non, kiểm thử và phát hành.
+
 # Vương quốc Tuyết v2.10.1
 
 - Khôi phục bài mẫu theo đúng nhịp: đọc rõ “Âm A” (và từng âm tương ứng) ba lần; chỉ đọc lượt tiếp theo sau khi lượt trước kết thúc và nghỉ 2 giây. Sau lượt ba, ứng dụng cũng nghỉ 2 giây rồi mới đọc tên hình.

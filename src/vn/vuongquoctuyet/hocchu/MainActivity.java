@@ -148,7 +148,7 @@ public final class MainActivity extends Activity {
     private DaylightArt.Princess princess;
     private LearningGame game;
     private int scene, lessonIndex, exampleIndex, errors;
-    private boolean reveal, challengeFound;
+    private boolean reveal, challengeFound, challengeReady;
     private int pageRevision;
     private ArrayList<Integer> choices;
     private boolean active;
@@ -190,6 +190,7 @@ public final class MainActivity extends Activity {
             choices = saved.getIntegerArrayList("choices");
             reveal = saved.getBoolean("reveal");
             challengeFound = saved.getBoolean("challenge_found");
+            challengeReady = saved.getBoolean("challenge_ready", scene != FIND);
             nextPaused = saved.getBoolean("next_paused");
             reviewSequence = saved.getBoolean("review_sequence");
             listenComplete = saved.getBoolean("listen_complete");
@@ -254,6 +255,7 @@ public final class MainActivity extends Activity {
         state.putIntegerArrayList("choices", choices);
         state.putBoolean("reveal", reveal);
         state.putBoolean("challenge_found", challengeFound);
+        state.putBoolean("challenge_ready", challengeReady);
         state.putBoolean("next_paused", nextPaused);
         state.putBoolean("review_sequence", reviewSequence);
         state.putBoolean("listen_complete", listenComplete);
@@ -319,6 +321,7 @@ public final class MainActivity extends Activity {
         reveal = false;
         nextPaused = false;
         challengeFound = false;
+        challengeReady = scene != FIND;
         choices = null;
         if (scene != DONE) {
             progress.edit().putInt("resume_lesson", lessonIndex).putInt("resume_scene", scene)
@@ -1580,8 +1583,9 @@ public final class MainActivity extends Activity {
                 studyPlay.setText("▶  Bắt đầu chơi");
                 studyPlay.setContentDescription("Bắt đầu hai trò chơi với chữ " + lesson().letter);
             }
-            voice("study_ready");
-            if (studyPlay != null) pulse(studyPlay);
+            voice("study_ready", 1f, () -> {
+                if (studyPlay != null && listenComplete && scene == LISTEN) pulse(studyPlay);
+            });
             mentorPose(DaylightArt.Princess.POINT, 2200);
         });
     }
@@ -1763,9 +1767,20 @@ public final class MainActivity extends Activity {
             continueAnswer();
             return;
         }
-        // Use the explicit Vietnamese phoneme clip, never the raw glyph/name clip.
-        if (scene == FIND) voiceSequence(lesson().key + "_pick", lesson().key + "_phoneme");
-        else voiceSequence("study_listen_choose", lesson().key + "_letter");
+        // The Find-letter answers stay locked until the complete prompt and the
+        // clear Vietnamese phoneme have finished playing.
+        if (scene == FIND) {
+            int revision = pageRevision;
+            voice(lesson().key + "_pick", 1f, () -> {
+                if (!active || revision != pageRevision || scene != FIND) return;
+                voice(lesson().key + "_phoneme", 1f, () -> {
+                    if (!active || revision != pageRevision || scene != FIND) return;
+                    challengeReady = true;
+                    paintChoices();
+                    armHint();
+                });
+            });
+        } else voiceSequence("study_listen_choose", lesson().key + "_letter");
     }
 
     private void continueAnswer() {
@@ -1789,7 +1804,7 @@ public final class MainActivity extends Activity {
             // Do not pre-colour the correct answer. It becomes highlighted only after
             // a correct tap, or as a gentle hint after two misses.
             TextView tile = button(glyph, target && (challengeFound || (reveal && errors >= 2)), () -> {
-                if (challengeFound) return;
+                if (challengeFound || (scene == FIND && !challengeReady)) return;
                 if (target) {
                     challengeFound = true;
                     SharedPreferences.Editor result = progress.edit();
@@ -1805,7 +1820,7 @@ public final class MainActivity extends Activity {
                 } else {
                     errors++;
                     reveal = true;
-                    voice("find_try_again");
+                    voice("wrong_" + choice.key);
                     setFeedback("Chữ này là " + choice.letter.toUpperCase(Lesson.VI) + " rồi, con thử tìm chữ "
                         + lesson().letter.toUpperCase(Lesson.VI) + " nhé!");
                     gentleShake(answerTile[0]);
@@ -1817,6 +1832,9 @@ public final class MainActivity extends Activity {
             answerTile[0] = tile;
             tile.setTextSize(38);
             tile.setContentDescription("Chữ " + glyph);
+            boolean answerEnabled = scene != FIND || challengeReady || challengeFound;
+            tile.setEnabled(answerEnabled);
+            tile.setAlpha(answerEnabled ? 1f : .58f);
             LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(0, dp(landscapeMode() ? landscapeHeight(74,.34f,155) : 137), 1);
             if (challengeRow.getChildCount() > 0) size.leftMargin = dp(8);
             challengeRow.addView(tile, size);
@@ -2413,7 +2431,7 @@ public final class MainActivity extends Activity {
         return speaker;
     }
 
-    /** Drawn speaker button: no platform emoji; wave arcs pulse only while speech is playing. */
+    /** Cute 3D game-style speaker: raised cone, glossy highlight and animated sound waves. */
     private final class AudioPulseButton extends View {
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Path cone = new Path();
@@ -2424,7 +2442,22 @@ public final class MainActivity extends Activity {
             super.onDraw(canvas);
             float w = getWidth(), h = getHeight(), unit = Math.min(w, h);
             float cx = w * .45f, cy = h * .5f;
-            paint.setStyle(Paint.Style.FILL); paint.setColor(Color.WHITE);
+            // Gloss and little floating dots make the control read as a game object,
+            // rather than a flat system icon.
+            paint.setStyle(Paint.Style.FILL); paint.setColor(0x55FFFFFF);
+            canvas.drawCircle(unit*.30f, unit*.25f, unit*.12f, paint);
+            paint.setColor(0xAAE5F9FF);
+            canvas.drawCircle(unit*.74f, unit*.24f, unit*.035f, paint);
+            canvas.drawCircle(unit*.77f, unit*.72f, unit*.025f, paint);
+            // Soft offset shadow behind the raised speaker body.
+            paint.setColor(0xFFB7D5F0);
+            canvas.drawRoundRect(cx - unit*.27f + unit*.035f, cy-unit*.11f + unit*.04f,
+                cx-unit*.13f + unit*.035f, cy+unit*.11f + unit*.04f, unit*.035f, unit*.035f, paint);
+            cone.reset();
+            cone.moveTo(cx-unit*.13f + unit*.035f, cy-unit*.12f + unit*.04f); cone.lineTo(cx+unit*.07f + unit*.035f, cy-unit*.27f + unit*.04f);
+            cone.lineTo(cx+unit*.07f + unit*.035f, cy+unit*.27f + unit*.04f); cone.lineTo(cx-unit*.13f + unit*.035f, cy+unit*.12f + unit*.04f); cone.close();
+            canvas.drawPath(cone, paint);
+            paint.setColor(Color.WHITE);
             canvas.drawRoundRect(cx - unit*.27f, cy-unit*.11f, cx-unit*.13f, cy+unit*.11f, unit*.035f, unit*.035f, paint);
             cone.reset();
             cone.moveTo(cx-unit*.13f, cy-unit*.12f); cone.lineTo(cx+unit*.07f, cy-unit*.27f);
@@ -2432,11 +2465,11 @@ public final class MainActivity extends Activity {
             canvas.drawPath(cone, paint);
             paint.setStyle(Paint.Style.STROKE); paint.setStrokeWidth(unit*.055f); paint.setStrokeCap(Paint.Cap.ROUND);
             float wave = playing ? (float)((Math.sin(SystemClock.uptimeMillis() / 135d) + 1d) / 2d) : .25f;
-            paint.setColor(0xFFDAFFFA); paint.setAlpha((int)(125 + wave * 130));
+            paint.setColor(0xFFE8FEFF); paint.setAlpha((int)(145 + wave * 110));
             android.graphics.RectF arc = new android.graphics.RectF(cx-unit*.02f, cy-unit*.20f, cx+unit*.34f, cy+unit*.20f);
             canvas.drawArc(arc, -58, 116, false, paint);
             arc.inset(-unit*.075f, -unit*.075f);
-            paint.setAlpha((int)(55 + wave * 150));
+            paint.setColor(0xFF8CFFF1); paint.setAlpha((int)(65 + wave * 160));
             canvas.drawArc(arc, -53, 106, false, paint);
             paint.setAlpha(255);
             if (playing) postInvalidateDelayed(70);

@@ -1,3 +1,10 @@
+# Vương quốc Tuyết v2.10.4
+
+- Thiết kế lại biểu tượng loa theo phong cách game 3D cute: thân loa nổi, bóng mềm, điểm sáng và sóng âm hoạt ảnh.
+- Sau khi đọc xong câu mời Bắt đầu chơi, nút Bắt đầu chơi mới nảy nhẹ để hướng bé tới thao tác tiếp theo.
+- Khóa đáp án ở Tìm chữ cho đến khi lời mời và phát âm tiếng Việt hoàn tất; thu lại toàn bộ clip “Con tìm âm … nào!” rõ ràng hơn.
+- Thêm 29 lời thoại phản hồi sai theo âm đã chọn, ví dụ: `Chữ này là âm O rồi. Suýt đúng rồi, con thử lại nhé!`.
+
 # Vương quốc Tuyết v2.10.3
 
 - Màn Tìm chữ bắt đầu với các đáp án trung tính; chỉ tô xanh đáp án đúng sau khi bé chọn, hoặc gợi ý sau hai lần thử.

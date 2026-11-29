@@ -45,9 +45,11 @@ Không được rút ba lượt thành một clip, không bỏ bộ đếm 1/3�
 ### Bước 2 và 3 — Trò chơi
 
 - Mẫu chữ hiển thị cả hoa và thường khi cần đối chiếu: `A a`.
+- Ở Bước 2/Tìm chữ, khóa các đáp án cho đến khi đọc xong toàn bộ lời mời `Con tìm âm … nào!` và clip `Âm …`; không để bé chọn khi thoại đang phát.
+- Lời mời tìm chữ và phát âm phải dùng clip ghi âm tiếng Việt rõ ràng theo từng âm (`<key>_pick.mp3`, `<key>_phoneme.mp3`), không đọc tên ký tự tiếng Anh.
 - Khi chưa chọn, mọi đáp án có nền trắng và viền/đổ bóng giống nhau; không tô sẵn đáp án đúng.
 - Đúng: hiệu ứng nảy, hạt sao/hoa tuyết, lời khen ngắn khớp đúng hình ảnh. Ví dụ: `Giỏi quá! Con đã tìm đúng chữ A a rồi!`.
-- Sai: rung nhẹ, màu cam ấm, lời gợi ý ngắn **và file âm thanh phản hồi**; không dùng cảnh báo gắt hoặc phạt trẻ.
+- Sai: rung nhẹ, màu cam ấm, lời gợi ý ngắn **và file âm thanh phản hồi nêu rõ âm vừa chọn sai**, ví dụ `Chữ này là âm O rồi. Suýt đúng rồi, con thử lại nhé!`; không dùng cảnh báo gắt hoặc phạt trẻ.
 - Nhãn từ vựng phải tô màu, in đậm, gạch chân và có nền nhạt ở ký tự mục tiêu. Ví dụ trong `quả táo`, ký tự `á` được nhấn mạnh cho chữ A.
 - Lời khen luôn nằm ngay trên nút đi tiếp. Nút đi tiếp phải có màu xanh ngọc/tím tương phản cao.
 
@@ -56,7 +58,8 @@ Không được rút ba lượt thành một clip, không bỏ bộ đếm 1/3�
 - Dọc là bố cục ưu tiên; ngang dùng split-view, không để tràn status bar hay navigation bar.
 - Vùng chạm của mọi hành động chính tối thiểu **44 × 44pt**; nút dùng cho trẻ nên từ 56dp trở lên.
 - Chỉ có một cụm hướng dẫn/loa cho mỗi nội dung để tránh lặp.
-- Nút loa toàn ứng dụng là `AudioPulseButton`: không dùng emoji hoặc tam giác làm icon chính; sóng âm phải chuyển động khi đang phát.
+- Nút loa toàn ứng dụng là `AudioPulseButton`: icon 3D game UI, không dùng emoji hoặc tam giác làm icon chính; sóng âm phải chuyển động khi đang phát.
+- Sau khi lời chúc mở trò chơi phát xong, nút `Bắt đầu chơi` nảy/zoom nhẹ để hướng sự chú ý của bé vào hành động tiếp theo.
 - Các ảnh cần nền trong suốt, nét sắc; không hạ chất lượng chỉ để giảm dung lượng.
 
 ## 5. Quy tắc thay đổi và kiểm thử

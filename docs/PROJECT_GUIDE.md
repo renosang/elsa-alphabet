@@ -41,9 +41,9 @@ Không được rút ba lượt thành một clip, không bỏ bộ đếm 1/3�
 - Chạm vào hình, nhãn từ hoặc nút “Nghe tên hình” phải dùng cùng `wordAudio()`.
 - Ví dụ đang học A với **quả táo** thì mọi điểm chạm phải đọc “quả táo”; không được đọc quả cam.
 - Phát âm phụ âm theo tiếng Việt (ví dụ B là “bờ”, K là “ca”), không dùng tên chữ tiếng Anh.
-- Với nguyên âm O, file thoại phải đọc **“âm o tròn”** để phân biệt rõ với Ô; không được dùng clip có âm Ô cho bài chữ O.
-- Bản ghi âm chữ O cần có mẫu âm thanh quen thuộc: `ò ó o`, rồi mới nhắc lại `âm o`, để bé nghe rõ O thay vì Ô.
-- Khi phụ huynh/chuyên gia cung cấp file phát âm chuẩn, file đó là nguồn ưu tiên cao nhất: chuyển trực tiếp thành `<key>_phoneme.mp3`, không thay thế bằng TTS.
+- Với nguyên âm O, file thoại phải đọc chính xác **“Âm o”**; không được dùng clip có âm Ô, cách đọc tiếng Anh, “âm o tròn” hay `ò ó o` cho bài chữ O.
+- Luồng Bước 1 gọi `o_phoneme.mp3` ba lần riêng biệt, mỗi lần cách nhau đúng 2 giây: **“Âm o.” → nghỉ → “Âm o.” → nghỉ → “Âm o.”**. Mẫu từ vựng dùng “con ong” hoặc “con bò” chỉ sau ba lượt phát âm.
+- Khi phụ huynh/chuyên gia cung cấp file phát âm chuẩn, file đó là nguồn ưu tiên cao nhất. Nếu người dùng yêu cầu tổng hợp bằng giọng TTS đã chọn, không dùng nguyên file mẫu làm clip phát trong ứng dụng.
 
 ### Bước 2 và 3 — Trò chơi
 

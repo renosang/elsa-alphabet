@@ -16,15 +16,15 @@ jobs:
       - name: Reassemble and verify APK
         run: |
           mkdir -p dist
-          cat release/parts-v2.10.8/vuong-quoc-tuyet-v2.10.8.apk.part-* > dist/vuong-quoc-tuyet-v2.10.8.apk
-          echo "b55ed7a18a6cf9398d3add0a66df0c02dc98281a0af7c3bb7591e8b767103514  dist/vuong-quoc-tuyet-v2.10.8.apk" | sha256sum --check
-      - name: Publish v2.10.8
+          cat release/parts-v2.10.9/vuong-quoc-tuyet-v2.10.9.apk.part-* > dist/vuong-quoc-tuyet-v2.10.9.apk
+          echo "12ddb8b9c995bc2024fc313485e8996ab4a7bf64d150a192e0070c2eb8d18915  dist/vuong-quoc-tuyet-v2.10.9.apk" | sha256sum --check
+      - name: Publish v2.10.9
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! gh release view v2.10.8 >/dev/null 2>&1; then
-            gh release create v2.10.8 --title "Vương quốc Tuyết v2.10.8" \
+          if ! gh release view v2.10.9 >/dev/null 2>&1; then
+            gh release create v2.10.9 --title "Vương quốc Tuyết v2.10.9" \
               --notes-file RELEASE_NOTES.md --latest || true
           fi
-          gh release upload v2.10.8 dist/vuong-quoc-tuyet-v2.10.8.apk --clobber
+          gh release upload v2.10.9 dist/vuong-quoc-tuyet-v2.10.9.apk --clobber
 

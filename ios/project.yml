@@ -31,8 +31,8 @@ targets:
         TARGETED_DEVICE_FAMILY: "1,2"
         SUPPORTS_MACCATALYST: NO
         CODE_SIGN_STYLE: Manual
-        MARKETING_VERSION: 2.9.5
-        CURRENT_PROJECT_VERSION: 24
+        MARKETING_VERSION: 2.10.9
+        CURRENT_PROJECT_VERSION: 25
     info:
       path: VuongQuocTuyet/Info.plist
       properties:

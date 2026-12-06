@@ -1,3 +1,10 @@
+# Vương quốc Tuyết v2.10.9
+
+- Tạo lại toàn bộ 553 clip thoại bằng VieNeu v3.8.7, giọng nữ miền Nam Kim Thanh.
+- Chuẩn hóa âm O thành “Âm o.”; Bước 1 đọc ba lượt riêng biệt, mỗi lượt cách 2 giây, không lẫn âm Ô hoặc cách đọc tiếng Anh.
+- Đồng bộ lời dẫn, mini-game, phần thưởng và phản hồi sai sang cùng một giọng; lời phản hồi sai nói rõ âm bé vừa chọn.
+- Phát hành APK Android và IPA iOS chưa ký để ký lại bằng ESign với Bundle ID `A4.alexd.ios.beta`.
+
 # Vương quốc Tuyết v2.10.8
 
 - Thay clip phát âm chữ O bằng bản ghi mẫu do phụ huynh cung cấp; không dùng TTS cho `Âm O` trong bài học và game.

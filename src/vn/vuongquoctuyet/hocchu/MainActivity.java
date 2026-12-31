@@ -37,15 +37,15 @@ import java.util.Collections;
 import java.util.Date;
 
 public final class MainActivity extends Activity {
-    static final int INK = 0xFF213453;
-    static final int MUTED = 0xFF465C70;
-    static final int STROKE = 0xFFB7CDDE;
-    static final int PLUM = 0xFF64468B;
-    private static final int SKY = 0xFFEDF8FE;
-    private static final int SURFACE = 0xFFFFFFFF;
-    private static final int TEAL = 0xFF206A60;
-    private static final int MAIN_ACTION = 0xFFBFEFE2;
-    private static final int AMBER = 0xFF79501A;
+    static final int INK = UiKit3D.INK;
+    static final int MUTED = UiKit3D.MUTED;
+    static final int STROKE = UiKit3D.BORDER;
+    static final int PLUM = UiKit3D.PURPLE;
+    private static final int SKY = UiKit3D.CANVAS;
+    private static final int SURFACE = UiKit3D.SURFACE;
+    private static final int TEAL = UiKit3D.BLUE_DARK;
+    private static final int MAIN_ACTION = UiKit3D.ORANGE;
+    private static final int AMBER = UiKit3D.GOLD_DARK;
 
     private static final int LISTEN = 1, LEGACY_SPEAK = 2, LEGACY_PICTURE = 3, FIND = 4, DONE = 5, MATCH = 6;
     private static final int HUB = 7, GAME_MENU = 8, GAME = 9, GAME_DONE = 10;
@@ -378,14 +378,31 @@ public final class MainActivity extends Activity {
     }
 
     private void showHub() {
+        int doneCount = completedCount();
+        int gardenItems = QuestEngine.unlockedItems(doneCount);
+
         LinearLayout bar = row();
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        ImageView foxMini = new ImageView(this);
+        foxMini.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        foxMini.setImageResource(R.drawable.chibi_fox_hero);
+        foxMini.setBackground(UiKit3D.softCard(this, SURFACE, UiKit3D.BORDER, 16));
+        UiKit3D.applySoftElevation(foxMini, 3);
+        foxMini.setClipToOutline(true);
+        LinearLayout.LayoutParams foxMiniLp = new LinearLayout.LayoutParams(dp(46), dp(46));
+        foxMiniLp.rightMargin = dp(10);
+        bar.addView(foxMini, foxMiniLp);
+
         LinearLayout learner = column();
-        learner.addView(text("VƯƠNG QUỐC TUYẾT", 15, PLUM, true));
-        learner.addView(text(family.name(family.active()), 14, MUTED, false));
+        learner.addView(text("Làng Chibi Chữ & Số", 18, INK, true));
+        learner.addView(text(family.name(family.active()) + " · " + doneCount + "/29 chữ · " + gardenItems + "/6 vật phẩm", 13, MUTED, true));
         bar.addView(learner, new LinearLayout.LayoutParams(0, -2, 1));
-        bar.addView(button("Phụ huynh", false, this::showParents), new LinearLayout.LayoutParams(-2, -2));
+
+        TextView parentBtn = button("Phụ huynh", false, this::showParents);
+        UiKit3D.styleWhite3D(parentBtn, this);
+        bar.addView(parentBtn, new LinearLayout.LayoutParams(-2, -2));
         page.addView(bar);
-        gap(10);
+        gap(14);
 
         if (landscapeMode()) {
             LinearLayout bounded = column();
@@ -398,60 +415,127 @@ public final class MainActivity extends Activity {
         page.addView(sections);
         LinearLayout intro = column();
         if (wideLayout()) {
-            sections.addView(intro, new LinearLayout.LayoutParams(0, -2, .91f));
+            sections.addView(intro, new LinearLayout.LayoutParams(0, -2, .94f));
         } else {
             sections.addView(intro, new LinearLayout.LayoutParams(-1, -2));
         }
 
-        FrameLayout hero = new FrameLayout(this);
-        hero.setBackground(background(0xFFD9F2FC, 24, STROKE));
-        hero.setClipToOutline(true);
-        hero.addView(landscape(0), new FrameLayout.LayoutParams(-1, -1));
-        View fade = new View(this);
-        fade.setBackground(new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
-            new int[]{0xFFF0FAFF, 0xEEEDF9FE, 0x00C8ECFA}));
-        hero.addView(fade, new FrameLayout.LayoutParams(-1, -1));
-        LinearLayout greeting = row();
-        greeting.setPadding(dp(15), dp(9), 0, dp(8));
-        LinearLayout copy = column();
-        copy.addView(text("Học & Chơi", landscapeMode() ? 24 : 31, INK, true));
-        TextView prompt = text("Con muốn chơi gì?", 16, MUTED, true);
-        prompt.setPadding(0, dp(5), 0, dp(10));
-        copy.addView(prompt);
-        copy.addView(button("▶  Trò chuyện", false, this::answerMentor));
-        greeting.addView(copy, new LinearLayout.LayoutParams(0, -2, 1));
-        greeting.addView(mentorPortrait(), new LinearLayout.LayoutParams(dp(landscapeMode() ? landscapeHeight(58,.18f,100) : 130), dp(landscapeMode() ? landscapeHeight(88,.36f,150) : 151)));
-        hero.addView(greeting, new FrameLayout.LayoutParams(-1, -1));
-        int heroHeight = Math.max(174, Math.round(getResources().getConfiguration().fontScale * 140));
-        intro.addView(hero, new LinearLayout.LayoutParams(-1, dp(landscapeMode() ? Math.max(landscapeHeight(126,.42f,210), Math.round(130 * getResources().getConfiguration().fontScale)) : heroHeight)));
-
         int resume = progress.getInt("resume_lesson", -1);
-        if (resume >= 0 && resume < Lesson.ALL.length) {
-            TextView continuation = button("Học tiếp chữ " + Lesson.ALL[resume].letter.toUpperCase(Lesson.VI) + "  ›",
-                true, () -> startLesson(resume, progress.getInt("resume_scene", LISTEN), progress.getInt("resume_example", 0)));
-            LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(-1, -2);
-            size.topMargin = dp(10);
-            intro.addView(continuation, size);
-        }
+        int targetLesson = (resume >= 0 && resume < Lesson.ALL.length) ? resume : nextUnfinishedLesson();
+        String targetUpper = Lesson.ALL[targetLesson].letter.toUpperCase(Lesson.VI);
+        String targetPair = targetUpper + " " + Lesson.ALL[targetLesson].letter;
+
+        FrameLayout hero = new FrameLayout(this);
+        hero.setBackground(UiKit3D.softCard(this, 0xFFDDF0FF, UiKit3D.BORDER, 26));
+        UiKit3D.applySoftElevation(hero, 5);
+        hero.setClipToOutline(true);
+        ImageView villageBg = new ImageView(this);
+        villageBg.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        villageBg.setImageResource(R.drawable.quest_launchpad);
+        villageBg.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        hero.addView(villageBg, new FrameLayout.LayoutParams(-1, -1));
+        View lightWash = new View(this);
+        lightWash.setBackground(new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
+            new int[]{0xE5FFFFFF, 0xB8EBF6FF, 0x22EBF6FF}));
+        hero.addView(lightWash, new FrameLayout.LayoutParams(-1, -1));
+
+        LinearLayout heroContent = column();
+        heroContent.setPadding(dp(16), dp(14), dp(16), dp(16));
+        LinearLayout coachRow = row();
+        coachRow.setGravity(Gravity.CENTER_VERTICAL);
+        ImageView foxHero = new ImageView(this);
+        foxHero.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        foxHero.setImageResource(R.drawable.chibi_fox_hero);
+        foxHero.setBackground(UiKit3D.softCard(this, SURFACE, 0, 20));
+        UiKit3D.applySoftElevation(foxHero, 4);
+        foxHero.setClipToOutline(true);
+        LinearLayout.LayoutParams foxLp = new LinearLayout.LayoutParams(dp(64), dp(64));
+        foxLp.rightMargin = dp(10);
+        coachRow.addView(foxHero, foxLp);
+        TextView bubble = text(QuestEngine.coachGreeting(doneCount, targetUpper), 13, INK, true);
+        bubble.setBackground(UiKit3D.softCard(this, 0xF5FFFFFF, 0, 16));
+        UiKit3D.applySoftElevation(bubble, 2);
+        bubble.setPadding(dp(10), dp(8), dp(10), dp(8));
+        coachRow.addView(bubble, new LinearLayout.LayoutParams(0, -2, 1));
+        heroContent.addView(coachRow);
+
+        TextView eyebrow = text("NHIỆM VỤ NGẮN HÔM NAY", 12, UiKit3D.ORANGE, true);
+        eyebrow.setPadding(0, dp(10), 0, dp(2));
+        heroContent.addView(eyebrow);
+        heroContent.addView(text("Khám phá chữ " + targetPair, landscapeMode() ? 22 : 26, INK, true));
+
+        TextView questStatus = text(QuestEngine.questSummary(doneCount), 13, INK, true);
+        questStatus.setBackground(UiKit3D.softCard(this, 0xEBFFFFFF, 0, 14));
+        questStatus.setPadding(dp(10), dp(7), dp(10), dp(7));
+        LinearLayout.LayoutParams qsLp = new LinearLayout.LayoutParams(-1, -2);
+        qsLp.topMargin = dp(8);
+        qsLp.bottomMargin = dp(12);
+        heroContent.addView(questStatus, qsLp);
+
+        TextView continuation = button("Tiếp tục chữ " + targetPair + " ngay  →",
+            true, () -> startLesson(targetLesson,
+                resume == targetLesson ? progress.getInt("resume_scene", LISTEN) : LISTEN,
+                resume == targetLesson ? progress.getInt("resume_example", 0) : 0));
+        UiKit3D.styleOrange3D(continuation, this);
+        heroContent.addView(continuation, new LinearLayout.LayoutParams(-1, -2));
+
+        hero.addView(heroContent, new FrameLayout.LayoutParams(-1, -2));
+        intro.addView(hero, new LinearLayout.LayoutParams(-1, -2));
+
         LinearLayout destinations = column();
         LinearLayout.LayoutParams mapSize = wideLayout()
             ? new LinearLayout.LayoutParams(0, -2, 1.24f) : new LinearLayout.LayoutParams(-1, -2);
-        if (wideLayout()) mapSize.leftMargin = dp(14);
-        else mapSize.topMargin = dp(13);
+        if (wideLayout()) mapSize.leftMargin = dp(16);
+        else mapSize.topMargin = dp(14);
         sections.addView(destinations, mapSize);
-        LinearLayout top = row(), bottom = row();
+        LinearLayout top = row(), middle = row(), bottom = row();
         top.setGravity(Gravity.TOP);
+        middle.setGravity(Gravity.TOP);
         bottom.setGravity(Gravity.TOP);
         destinations.addView(top);
+        destinations.addView(middle);
         destinations.addView(bottom);
-        mapTile(top, "Học chữ", "29 chữ cái", 0, 11, () -> home(false));
-        mapTile(top, "Chơi cùng chữ", "Nối chữ, điền chữ", 1, 6, this::openWordMenu);
-        mapTile(bottom, "Cảnh của bé", "Chọn cảnh và trang trí", 2, 2, () -> openSceneMenu(true));
-        mapTile(bottom, "Toán & tư duy", "Đếm, xếp dãy, ghi nhớ", 1, 7, this::openThinkMenu);
-        LinearLayout newGames = row();
-        destinations.addView(newGames);
-        mapTile(newGames, "Đếm khối màu", "Chạm khối để đếm", 0, 7, () -> openStudio("blocks"));
-        mapTile(newGames, "Sáng tạo & tô màu", "Vẽ và lưu tranh", 2, 6, () -> openStudio("art"));
+        questModuleTile(top, "29 Chữ cái", "6 chặng Làng Chibi", R.drawable.quest_launchpad, 0xFFEBF4FF, () -> home(false));
+        questModuleTile(top, "Học từ & Hái sao", "Nối chữ, điền chữ, dấu thanh", R.drawable.quest_meteors, 0xFFF2EFFF, this::openWordMenu);
+        questModuleTile(middle, "Học Toán vui", "Đếm khối 3D, số & so sánh", R.drawable.chibi_math_bunny, 0xFFE7F8F0, this::openThinkMenu);
+        questModuleTile(middle, "Game Tính toán", "Hái sao cộng trừ vui mắt", R.drawable.quest_meteors, 0xFFFFF7DF, () -> openStudio("blocks"));
+        questModuleTile(bottom, "Cảnh của bé", "Trang trí Khu Vườn Chibi", R.drawable.chibi_garden_scene, 0xFFFFF1EB, () -> openSceneMenu(true));
+        questModuleTile(bottom, "Vẽ & Tô màu", "Sáng tạo và lưu phòng tranh", R.drawable.quest_creative, 0xFFFFF0F6, () -> openStudio("art"));
+    }
+
+    private int nextUnfinishedLesson() {
+        for (int pos = 0; pos < Lesson.ALL.length; pos++) {
+            int idx = Lesson.atAlphabetPosition(pos);
+            if (!progress.getBoolean(Lesson.ALL[idx].key + "_done", false)) return idx;
+        }
+        return 0;
+    }
+
+    private void questModuleTile(LinearLayout row, String title, String subtitle, int drawableRes, int tint, Runnable action) {
+        LinearLayout tile = column();
+        tile.setBackground(UiKit3D.softCard(this, SURFACE, UiKit3D.BORDER, 22));
+        UiKit3D.applySoftElevation(tile, 4);
+        tile.setClipToOutline(true);
+        ImageView art = new ImageView(this);
+        art.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        art.setBackgroundColor(tint);
+        art.setImageResource(drawableRes);
+        art.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        tile.addView(art, new LinearLayout.LayoutParams(-1, dp(landscapeMode() ? landscapeHeight(54, .17f, 88) : 84)));
+        LinearLayout words = column();
+        words.setPadding(dp(12), dp(9), dp(12), dp(12));
+        words.addView(text(title, 16, INK, true));
+        TextView copy = text(subtitle, 12, MUTED, false);
+        copy.setPadding(0, dp(3), 0, 0);
+        words.addView(copy);
+        tile.addView(words);
+        tile.setContentDescription(title + ". " + subtitle);
+        UiKit3D.applyPress3D(tile);
+        makePressable(tile, action);
+        LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(0, -2, 1);
+        size.bottomMargin = dp(12);
+        if (row.getChildCount() > 0) size.leftMargin = dp(12);
+        row.addView(tile, size);
     }
 
     private void openStudio(String mode) {
@@ -1139,11 +1223,11 @@ public final class MainActivity extends Activity {
         page.addView(heading);
         gap(9);
         android.content.res.Configuration config = getResources().getConfiguration();
-        int columns = Math.max(2, Math.min(6,
+        int columns = UiKit3D.isTablet(this) ? 5 : Math.max(2, Math.min(4,
             (config.screenWidthDp - 40) / Math.round(77 * Math.max(1, config.fontScale))));
         int from = 0, end = Lesson.ALL.length;
         if (landscapeMode()) {
-            columns = Math.max(2, Math.min(7, (int)((config.screenWidthDp - 44) * .60f / (68 * Math.max(1, config.fontScale)))));
+            columns = UiKit3D.isTablet(this) ? 5 : Math.max(2, Math.min(5, (int)((config.screenWidthDp - 44) * .60f / (68 * Math.max(1, config.fontScale)))));
             int rows = Math.max(1, Math.min(4, (config.screenHeightDp - 166) / 82));
             int perSheet = rows * columns;
             int sheets = (end + perSheet - 1) / perSheet;
@@ -1182,10 +1266,14 @@ public final class MainActivity extends Activity {
                 boolean done = progress.getBoolean(entry.key + "_done", false);
                 LinearLayout tile = column();
                 tile.setGravity(Gravity.CENTER_HORIZONTAL);
-                tile.setPadding(0, dp(5), 0, dp(3));
-                tile.setBackground(background(done ? 0xFFE7F5E1 : SURFACE, 16, done ? 0xFF98BE91 : STROKE));
-                TextView glyph = text(entry.letter.toUpperCase(Lesson.VI) + " " + entry.letter, 24,
-                    done ? AMBER : TEAL, true);
+                tile.setPadding(0, dp(6), 0, dp(6));
+                tile.setBackground(done
+                    ? UiKit3D.softCard(this, UiKit3D.GREEN_SOFT, 0x4022B573, 18)
+                    : UiKit3D.softCard(this, SURFACE, UiKit3D.BORDER, 18));
+                UiKit3D.applySoftElevation(tile, 3);
+                UiKit3D.applyPress3D(tile);
+                String glyphText = (done ? "★ " : "") + entry.letter.toUpperCase(Lesson.VI) + " " + entry.letter;
+                TextView glyph = text(glyphText, 22, done ? UiKit3D.GREEN_DARK : UiKit3D.BLUE_DARK, true);
                 glyph.setGravity(Gravity.CENTER);
                 glyph.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
                 tile.addView(glyph, new LinearLayout.LayoutParams(-1, -2));
@@ -1382,20 +1470,27 @@ public final class MainActivity extends Activity {
                 String heading = introState == 2 ? "Mình cùng ôn lại chữ " + letter + " nhé!"
                     : introState == 0 ? "Chào con! Hôm nay mình bắt đầu với chữ " + letter + " nhé!"
                     : transitionVisit[promptVariant];
-                lessonHeading(heading, directions[promptVariant]);
+                boolean fastReview = QuestEngine.isFastReview(progress.getBoolean(lesson().key + "_done", false));
+                lessonHeading(heading, "");
                 page = board;
                 letterCard();
                 page = toolPane(page);
-                studyPlay = addButton(listenComplete ? "▶  Bắt đầu chơi" : "🔒  Nghe đủ 3 lần để mở trò chơi", true, () -> {
+                String lockedText = fastReview
+                    ? "Nghe 1 lượt để mở trò chơi ôn tập"
+                    : "Đã nghe 0/3 lần · Mở trò chơi sau 3 lượt";
+                studyPlay = addButton(listenComplete ? "Bắt đầu chơi" : lockedText, true, () -> {
                     if (listenComplete) enter(FIND);
                     else {
-                        if (sampleStatus != null) sampleStatus.setText("Cô đang đọc âm. Con chờ đủ 3 lần nhé.");
+                        if (sampleStatus != null) sampleStatus.setText(fastReview
+                            ? "Con nghe 1 lượt rồi chơi ngay nhé!"
+                            : "Cô đang đọc âm. Con chờ đủ 3 lần nhé.");
                         pulse(sampleGlyph);
                     }
                 });
-                studyPlay.setTextSize(21);
+                studyPlay.setTextSize(19);
                 studyPlay.setEnabled(listenComplete);
-                studyPlay.setAlpha(listenComplete ? 1f : .55f);
+                if (listenComplete) UiKit3D.styleGreen3D(studyPlay, this);
+                else UiKit3D.styleLocked3D(studyPlay, this);
                 studyPlay.setContentDescription(listenComplete
                     ? "Bắt đầu hai trò chơi với chữ " + lesson().letter
                     : "Trò chơi sẽ mở sau khi con nghe xong bài mẫu");
@@ -1431,10 +1526,12 @@ public final class MainActivity extends Activity {
             headingRow.addView(lessonSpeaker, new LinearLayout.LayoutParams(dp(58), dp(58)));
             page.addView(headingRow);
         } else page.addView(name);
-        TextView caption = text(direction, 16, MUTED, false);
-        caption.setPadding(0, dp(4), 0, 0);
-        page.addView(caption);
-        gap(13);
+        if (direction != null && !direction.isEmpty()) {
+            TextView caption = text(direction, 16, MUTED, false);
+            caption.setPadding(0, dp(4), 0, 0);
+            page.addView(caption);
+        }
+        gap(10);
     }
 
     private void showLessonSteps() {
@@ -1518,19 +1615,24 @@ public final class MainActivity extends Activity {
         cancelListenAdvance();
         cancelHint();
         listenComplete = false;
+        boolean fastReview = QuestEngine.isFastReview(progress.getBoolean(lesson().key + "_done", false));
         if (studyPlay != null) {
             studyPlay.setEnabled(false);
-            studyPlay.setAlpha(.55f);
-            studyPlay.setText("🔒  Nghe đủ 3 lần để mở trò chơi");
+            UiKit3D.styleLocked3D(studyPlay, this);
+            studyPlay.setText(fastReview ? "Nghe 1 lượt để mở trò chơi ôn tập" : "Đã nghe 0/3 lần · Mở trò chơi sau 3 lượt");
         }
         int version = listenVersion;
         if (skipIntroOnce) {
             skipIntroOnce = false;
-            if (sampleStatus != null) sampleStatus.setText("Cô sẽ đọc âm ba lần. Con nghe cùng cô nhé.");
+            if (sampleStatus != null) sampleStatus.setText(fastReview
+                ? "Bài ôn tập: nghe 1 lượt là mở trò chơi ngay."
+                : "Cô sẽ đọc âm ba lần. Con nghe cùng cô nhé.");
             scheduleSample(version, 320, () -> playSample(version));
             return;
         }
-        if (sampleStatus != null) sampleStatus.setText("Cô sẽ đọc âm ba lần. Con nghe cùng cô nhé.");
+        if (sampleStatus != null) sampleStatus.setText(fastReview
+            ? "Bài ôn tập: nghe 1 lượt là mở trò chơi ngay."
+            : "Cô sẽ đọc âm ba lần. Con nghe cùng cô nhé.");
         String intro = introState == 2 ? lesson().key + "_review"
             : introState == 1 ? lesson().key + "_next" + promptVariant : lesson().key + "_intro";
         voice(intro, 1f, () -> scheduleSample(version, 260, () -> playSample(version)));
@@ -1550,30 +1652,43 @@ public final class MainActivity extends Activity {
 
     private void playLetterCount(int version, int turn) {
         if (!active || scene != LISTEN || version != listenVersion) return;
-        // Keep the child-oriented guidance visible while also showing the exact
-        // completed count. This must not be replaced by a generic "opened" state:
-        // preschoolers need a visible 1/3 -> 2/3 -> 3/3 rhythm.
+        boolean fastReview = QuestEngine.isFastReview(progress.getBoolean(lesson().key + "_done", false));
+        int requiredTurns = fastReview ? 1 : 3;
         if (sampleStatus != null) {
-            sampleStatus.setText(turn == 1
-                ? "Cô sẽ đọc âm ba lần. Con nghe cùng cô nhé."
-                : "Đã nghe " + (turn - 1) + "/3 lần · Cô đọc tiếp nhé!");
+            if (fastReview) {
+                sampleStatus.setText("Bài ôn tập · Đang đọc âm mẫu...");
+            } else {
+                sampleStatus.setText(turn == 1
+                    ? "Cô sẽ đọc âm ba lần. Con nghe cùng cô nhé."
+                    : "Đã nghe " + (turn - 1) + "/3 lần · Cô đọc tiếp nhé!");
+            }
         }
         if (sampleGlyph != null) pulse(sampleGlyph);
         voice(lesson().key + "_phoneme", 1f, () -> {
             if (version != listenVersion || scene != LISTEN) return;
             if (sampleStatus != null) {
-                sampleStatus.setText(turn < 3
-                    ? "Đã nghe " + turn + "/3 lần · Cô đọc tiếp nhé!"
-                    : "Đã nghe đủ 3/3 lần · Cô đọc tên hình nhé!");
+                if (fastReview) {
+                    sampleStatus.setText("Đã ôn xong 1/1 lượt · Cô đọc tên hình nhé!");
+                } else {
+                    sampleStatus.setText(turn < requiredTurns
+                        ? "Đã nghe " + turn + "/3 lần · Cô đọc tiếp nhé!"
+                        : "Đã nghe đủ 3/3 lần · Cô đọc tên hình nhé!");
+                }
             }
-            if (turn < 3) scheduleSample(version, 2000, () -> playLetterCount(version, turn + 1));
-            else scheduleSample(version, 2000, () -> playExampleAfterCount(version));
+            if (studyPlay != null && !listenComplete && !fastReview) {
+                studyPlay.setText("Đã nghe " + turn + "/3 lần · Mở trò chơi sau 3 lượt");
+            }
+            if (turn < requiredTurns) scheduleSample(version, 2000, () -> playLetterCount(version, turn + 1));
+            else scheduleSample(version, fastReview ? 600 : 2000, () -> playExampleAfterCount(version));
         });
     }
 
     private void playExampleAfterCount(int version) {
         if (!active || scene != LISTEN || version != listenVersion) return;
-        if (sampleStatus != null) sampleStatus.setText("Đã nghe đủ 3/3 lần · Cô đọc tên hình nhé!");
+        boolean fastReview = QuestEngine.isFastReview(progress.getBoolean(lesson().key + "_done", false));
+        if (sampleStatus != null) sampleStatus.setText(fastReview
+            ? "Đã ôn xong 1/1 lượt · Cô đọc tên hình nhé!"
+            : "Đã nghe đủ 3/3 lần · Cô đọc tên hình nhé!");
         if (samplePicture != null) pulse(samplePicture);
         voice(wordAudio(), 1f, () -> {
             if (version != listenVersion || scene != LISTEN) return;
@@ -1581,8 +1696,8 @@ public final class MainActivity extends Activity {
             if (sampleStatus != null) sampleStatus.setText("Giỏi quá! Con bấm Bắt đầu chơi để tìm chữ nhé!");
             if (studyPlay != null) {
                 studyPlay.setEnabled(true);
-                studyPlay.setAlpha(1f);
-                studyPlay.setText("▶  Bắt đầu chơi");
+                UiKit3D.styleGreen3D(studyPlay, this);
+                studyPlay.setText("Bắt đầu chơi");
                 studyPlay.setContentDescription("Bắt đầu hai trò chơi với chữ " + lesson().letter);
             }
             voice("study_ready", 1f, () -> {
@@ -1649,8 +1764,10 @@ public final class MainActivity extends Activity {
         makePressable(picture, readPicture);
         makePressable(phrase, readPicture);
         LinearLayout playback = row();
-        TextView letterButton = button("▶  Nghe chữ " + lesson().letter.toUpperCase(Lesson.VI), false, readLetter);
-        TextView exampleButton = button("▶  Nghe “" + example.phrase() + "”", false, readPicture);
+        TextView letterButton = button("Nghe chữ " + lesson().letter.toUpperCase(Lesson.VI), false, readLetter);
+        TextView exampleButton = button("Nghe “" + example.phrase() + "”", false, readPicture);
+        UiKit3D.styleWhite3D(letterButton, this);
+        UiKit3D.styleWhite3D(exampleButton, this);
         playback.addView(letterButton, new LinearLayout.LayoutParams(0, -2, 1));
         LinearLayout.LayoutParams second = new LinearLayout.LayoutParams(0, -2, 1);
         second.leftMargin = dp(8);

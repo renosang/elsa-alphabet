@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Làng Chibi Chữ &amp; Số — 3D Chibi Quest (Soft Clay UI)</title>
+  <style>
+    @font-face { font-family: 'Nunito'; src: url('../../assets/fonts/nunito-medium.ttf') format('truetype'); font-weight: 500; }
+    @font-face { font-family: 'Nunito'; src: url('../../assets/fonts/nunito-bold.ttf') format('truetype'); font-weight: 700; }
+
+    :root {
+      --stage-bg: #EEF3F9;
+      --canvas: #FAF8F5;
+      --surface: #FFFFFF;
+      --surface-tint: #F3F7FC;
+      --border-soft: rgba(30, 52, 90, 0.08);
+      --ink-1: #1D2D44;
+      --ink-2: #526580;
+      --ink-3: #7A8CA5;
+
+      /* Soft Sunny 3D Chibi Palette (NO hard bottom-lip shadows!) */
+      --coral: #FF7849;
+      --coral-hover: #F06232;
+      --sky: #3B82F6;
+      --sky-soft: #EBF4FF;
+      --mint: #22B573;
+      --mint-soft: #E7F8F0;
+      --sunny: #F59E0B;
+      --sunny-soft: #FFF7DF;
+      --lavender: #7C66F5;
+      --lavender-soft: #F2EFFF;
+      --rose: #F45B93;
+      --rose-soft: #FFF0F6;
+
+      /* Ultra-soft diffused ambient elevation (Clay/Nintendo style) */
+      --shadow-soft: 0 10px 28px rgba(31, 52, 88, 0.07), 0 2px 6px rgba(31, 52, 88, 0.04);
+      --shadow-hover: 0 14px 34px rgba(31, 52, 88, 0.11), 0 4px 10px rgba(31, 52, 88, 0.05);
+      --shadow-btn: 0 8px 20px rgba(255, 120, 73, 0.28);
+      --shadow-btn-sky: 0 8px 20px rgba(59, 130, 246, 0.24);
+      --shadow-btn-mint: 0 8px 20px rgba(34, 181, 115, 0.24);
+
+      --r-sm: 14px; --r-md: 18px; --r-lg: 22px; --r-xl: 28px;
+      --font: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font); background: var(--stage-bg); color: var(--ink-1);
+      min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+      padding: 12px; gap: 12px; -webkit-font-smoothing: antialiased;
+    }
+
+    /* Prototype Toolbar */
+    .proto-toolbar {
+      width: 100%; max-width: 1080px; background: #FFFFFF; border: 1px solid var(--border-soft);
+      border-radius: 18px; padding: 10px 14px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 8px;
+      box-shadow: 0 4px 16px rgba(31, 52, 88, 0.06);
+    }
+    .proto-brand { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--ink-1); }
+    .proto-tag { font-size: 12px; color: var(--sky); background: var(--sky-soft); padding: 4px 10px; border-radius: 999px; font-weight: 700; }
+    .proto-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .proto-group { display: inline-flex; background: #F1F5FA; padding: 4px; border-radius: 12px; gap: 3px; }
+    .proto-btn {
+      border: none; background: transparent; color: var(--ink-2); font-family: var(--font);
+      font-size: 12px; font-weight: 700; padding: 6px 11px; border-radius: 9px; cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .proto-btn.active { background: var(--coral); color: #FFFFFF; }
+
+    /* Device Frame */
+    .device-stage { display: flex; justify-content: center; width: 100%; }
+    .device-frame {
+      background: var(--canvas); border-radius: 36px; border: 8px solid #1E293B;
+      box-shadow: 0 24px 64px rgba(30, 41, 59, 0.18); overflow: hidden;
+      display: flex; flex-direction: column; position: relative; transition: width 0.25s, height 0.25s;
+    }
+    .device-frame.phone { width: 390px; height: 844px; }
+    .device-frame.tablet { width: 1040px; height: 740px; border-radius: 30px; }
+
+    .confetti-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 99; }
+    .confetti-star { position: absolute; width: 14px; height: 14px; border-radius: 5px; animation: confettiFly 0.9s cubic-bezier(0.16,1,0.3,1) forwards; }
+    @keyframes confettiFly { 0% { transform: translate(0,0) scale(0.4) rotate(0); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(1.1) rotate(320deg); opacity: 0; } }
+
+    .status-bar { height: 32px; padding: 0 22px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--ink-2); flex-shrink: 0; }
+    .app-viewport { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 4px 16px 20px; display: flex; flex-direction: column; gap: 16px; }
+    .device-frame.tablet .app-viewport { padding: 6px 26px 22px; gap: 18px; }
+
+    /* Soft Clay Tactile Buttons (Zero hard bottom lip!) */
+    .btn-clay {
+      border: none; border-radius: 18px; font-family: var(--font); font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 52px; padding: 12px 20px; font-size: 16px;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, background 0.15s;
+      user-select: none;
+    }
+    .btn-clay:hover { transform: translateY(-2px); }
+    .btn-clay:active { transform: scale(0.97); }
+    .btn-clay.coral {
+      background: linear-gradient(180deg, #FF875B 0%, #FF6B3D 100%);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-btn), inset 0 1.5px 0 rgba(255,255,255,0.35);
+    }
+    .btn-clay.sky {
+      background: linear-gradient(180deg, #5294FF 0%, #3478F6 100%);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-btn-sky), inset 0 1.5px 0 rgba(255,255,255,0.35);
+    }
+    .btn-clay.mint {
+      background: linear-gradient(180deg, #32C984 0%, #1EAD6C 100%);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-btn-mint), inset 0 1.5px 0 rgba(255,255,255,0.35);
+    }
+    .btn-clay.soft {
+      background: #FFFFFF; color: var(--ink-1);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 4px 14px rgba(31, 52, 88, 0.06);
+    }
+    .btn-clay.locked {
+      background: #ECEFF5; color: #64748B;
+      border: 1px solid rgba(30, 52, 90, 0.06);
+      box-shadow: none; cursor: not-allowed;
+    }
+    .btn-clay.bounce-ready { animation: softBounce 1.3s ease-in-out 2; }
+    @keyframes softBounce { 45% { transform: translateY(-4px) scale(1.02); } }
+
+    .app-topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; flex-shrink: 0; }
+    .brand-row { display: flex; align-items: center; gap: 12px; }
+    .mascot-avatar {
+      width: 46px; height: 46px; border-radius: 16px; background: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(31, 52, 88, 0.09); overflow: hidden; flex-shrink: 0;
+    }
+    .mascot-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-title { font-size: 19px; font-weight: 700; color: var(--ink-1); line-height: 1.15; }
+    .brand-sub { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+    .star-pill {
+      display: inline-flex; align-items: center; gap: 6px; background: var(--sunny-soft);
+      color: #A16207; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 700;
+      min-height: 42px; cursor: pointer; border: none;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.14);
+    }
+
+    .audio-pulse-btn {
+      width: 58px; height: 58px; border-radius: 999px; border: 3px solid #FFFFFF;
+      background: linear-gradient(155deg, #5294FF 0%, #3478F6 100%);
+      box-shadow: 0 10px 22px rgba(52, 120, 246, 0.30);
+      color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0; transition: transform 0.14s;
+    }
+    .audio-pulse-btn:active { transform: scale(0.94); }
+    .audio-pulse-btn.playing { animation: speakerPulse 0.9s infinite ease-in-out; }
+    @keyframes speakerPulse { 50% { box-shadow: 0 10px 22px rgba(52,120,246,0.3), 0 0 0 12px rgba(52,120,246,0); } }
+
+    /* HOME LAYOUT: Sunny 3D Chibi Village Hero + 6 Soft Clay Module Cards */
+    .home-layout { display: flex; flex-direction: column; gap: 16px; flex: 1; }
+    .device-frame.tablet .home-layout { display: grid; grid-template-columns: 370px 1fr; gap: 20px; align-items: stretch; }
+
+    .hero-village {
+      border-radius: var(--r-xl); overflow: hidden; position: relative; display: flex; flex-direction: column;
+      justify-content: space-between; padding: 20px; min-height: 300px;
+      background: #DDF0FF url('assets/chibi_village_hero.jpg') right bottom / cover no-repeat;
+      box-shadow: var(--shadow-soft), inset 0 2px 0 rgba(255,255,255,0.85);
+      color: var(--ink-1);
+    }
+    .hero-light-wash {
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, rgba(255,255,255,0.88) 0%, rgba(235,246,255,0.72) 48%, rgba(235,246,255,0.12) 100%);
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 14px; height: 100%; justify-content: space-between; }
+    .mascot-bubble-row { display: flex; align-items: center; gap: 12px; }
+    .mascot-float {
+      width: 76px; height: 76px; border-radius: 24px; background: #FFFFFF;
+      box-shadow: 0 10px 24px rgba(31, 52, 88, 0.12); overflow: hidden; flex-shrink: 0;
+      animation: floatBob 3.2s ease-in-out infinite;
+    }
+    .mascot-float img { width: 100%; height: 100%; object-fit: cover; }
+    @keyframes floatBob { 50% { transform: translateY(-5px); } }
+    .speech-bubble {
+      background: rgba(255,255,255,0.96); color: var(--ink-1); padding: 10px 14px;
+      border-radius: 18px; font-size: 13px; font-weight: 700; line-height: 1.35;
+      box-shadow: 0 6px 18px rgba(31, 52, 88, 0.08);
+    }
+    .quest-progress-box {
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(8px);
+      border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px;
+      box-shadow: 0 6px 18px rgba(31, 52, 88, 0.07);
+    }
+    .meter-track { height: 9px; background: #E5ECF5; border-radius: 999px; overflow: hidden; }
+    .meter-fill { height: 100%; background: linear-gradient(90deg, #FFB703, #FF7849); border-radius: 999px; }
+
+    /* 6 Soft Clay Module Cards */
+    .modules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .device-frame.tablet .modules-grid { grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 16px; height: 100%; }
+    .module-card {
+      background: var(--surface); border-radius: var(--r-lg); border: 1px solid rgba(255,255,255,0.9);
+      box-shadow: var(--shadow-soft); overflow: hidden; display: flex; flex-direction: column;
+      cursor: pointer; text-align: left; transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .module-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+    .module-card:active { transform: scale(0.98); }
+    .module-art { height: 100px; width: 100%; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .device-frame.tablet .module-art { height: 138px; }
+    .module-art img.bg-cover { width: 100%; height: 100%; object-fit: cover; }
+    .module-pill {
+      position: absolute; top: 10px; left: 10px; background: rgba(255,255,255,0.94); color: var(--ink-1);
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      box-shadow: 0 4px 10px rgba(31, 52, 88, 0.08);
+    }
+    .module-body { padding: 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; justify-content: center; }
+    .module-title { font-size: 15px; font-weight: 700; color: var(--ink-1); }
+    .module-desc { font-size: 12px; font-weight: 600; color: var(--ink-2); line-height: 1.35; }
+
+    /* Soft Clay Letter/Number Tiles inside Module Art (Zero hard lip!) */
+    .clay-cube {
+      width: 48px; height: 52px; border-radius: 16px; background: #FFFFFF;
+      box-shadow: 0 8px 18px rgba(31, 52, 88, 0.10), inset 0 2px 0 rgba(255,255,255,0.95);
+      display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700;
+    }
+
+    /* Shared Stage Layouts */
+    .split-stage { display: flex; flex-direction: column; gap: 16px; flex: 1; justify-content: center; }
+    .device-frame.tablet .split-stage { display: grid; grid-template-columns: 1.1fr 1fr; gap: 22px; align-items: center; }
+    .clay-card {
+      background: #FFFFFF; border-radius: var(--r-xl); padding: 22px;
+      box-shadow: var(--shadow-soft), inset 0 2px 0 rgba(255,255,255,0.95);
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+    }
+    .mascot-coach {
+      background: #FFFFFF; border-radius: var(--r-lg); padding: 12px 14px;
+      display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow-soft); width: 100%;
+    }
+    .mascot-coach img { width: 54px; height: 54px; border-radius: 16px; object-fit: cover; flex-shrink: 0; }
+
+    /* Alphabet 5-col Grid */
+    .alpha-body { display: flex; flex-direction: column; gap: 14px; }
+    .device-frame.tablet .alpha-body { display: grid; grid-template-columns: 1fr 280px; gap: 20px; align-items: start; }
+    .quest-band { background: #FFFFFF; border-radius: var(--r-lg); padding: 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow-soft); }
+    .alpha-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .device-frame.tablet .alpha-grid { grid-template-columns: repeat(5, 1fr); }
+    .alpha-tile {
+      position: relative; background: #FAFBFD; border: 1.5px solid rgba(31,52,88,0.06);
+      border-radius: var(--r-md); padding: 10px 6px; display: flex; flex-direction: column;
+      align-items: center; gap: 4px; cursor: pointer; min-height: 88px;
+      box-shadow: 0 4px 12px rgba(31,52,88,0.04); transition: transform 0.14s, box-shadow 0.14s;
+    }
+    .alpha-tile:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(31,52,88,0.08); }
+    .alpha-tile.done { background: var(--mint-soft); border-color: rgba(34,181,115,0.25); }
+    .alpha-tile.current { background: #FFF3ED; border-color: rgba(255,120,73,0.45); box-shadow: 0 8px 20px rgba(255,120,73,0.14); }
+    .tile-badge { position: absolute; top: 5px; right: 5px; height: 18px; border-radius: 999px; display: flex; align-items: center; justify-content: center; }
+    .tile-badge.star { width: 18px; background: var(--sunny); color: #FFF; font-size: 10px; }
+    .tile-badge.next { padding: 2px 7px; font-size: 10px; font-weight: 700; background: var(--coral); color: #FFF; }
+    .tablet-preview-panel { display: none; }
+    .device-frame.tablet .tablet-preview-panel { display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; box-shadow: var(--shadow-soft); border-radius: var(--r-xl); padding: 18px; position: sticky; top: 4px; }
+
+    /* Options & Bright Sky Star Games (NO dark navy space box!) */
+    .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+    .opt-card {
+      min-height: 76px; border-radius: var(--r-lg); background: #FFFFFF; border: 1.5px solid rgba(31,52,88,0.07);
+      box-shadow: var(--shadow-soft); color: var(--ink-1); font-family: var(--font); font-size: 26px; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.14s, box-shadow 0.14s;
+    }
+    .opt-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .opt-card.correct { background: var(--mint-soft); border-color: var(--mint); color: #15803D; }
+    .opt-card.wrong { background: #FFF0E5; border-color: var(--coral); color: #C2410C; animation: gentleShake 0.3s; }
+    @keyframes gentleShake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+    .sky-arena {
+      position: relative; flex: 1; min-height: 350px; border-radius: var(--r-xl); overflow: hidden;
+      background: linear-gradient(180deg, #CFE8FF 0%, #EBF5FF 65%, #FFFBF2 100%);
+      box-shadow: var(--shadow-soft); display: flex; flex-direction: column; justify-content: space-between; padding: 18px; color: var(--ink-1);
+    }
+    .sky-stage { position: relative; flex: 1; min-height: 210px; }
+    .star-bubble {
+      position: absolute; min-width: 80px; height: 80px; padding: 0 14px; border-radius: 26px;
+      background: linear-gradient(160deg, #FFFFFF 0%, #FFF8E1 100%);
+      border: 2px solid #FFE082; box-shadow: 0 12px 24px rgba(245, 158, 11, 0.22);
+      color: var(--ink-1); font-family: var(--font); font-size: 28px; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Collectible Garden Scene (Cảnh của bé — 3D Chibi Meadow!) */
+    .scene-canvas {
+      position: relative; width: 100%; min-height: 290px; border-radius: var(--r-xl); overflow: hidden;
+      background: #DDF0FF url('assets/chibi_garden_scene.jpg') center / cover no-repeat;
+      box-shadow: var(--shadow-soft);
+    }
+    .scene-item { position: absolute; cursor: grab; user-select: none; transition: transform 0.16s; }
+    .scene-item:active { cursor: grabbing; transform: scale(1.12); }
+
+    .parent-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .device-frame.tablet .parent-grid { grid-template-columns: 1fr 1fr; gap: 18px; }
+    .parent-box { background: #FFFFFF; border-radius: var(--r-lg); padding: 18px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-soft); }
+    .pill-toggle { padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--border-soft); background: #FAFBFD; font-family: var(--font); font-size: 13px; font-weight: 700; cursor: pointer; color: var(--ink-2); }
+    .pill-toggle.on { background: var(--sky-soft); border-color: var(--sky); color: var(--sky); }
+
+    .target-char { background: #FFE8A3; color: #9A3412; padding: 0 6px; border-radius: 8px; border-bottom: 3px solid #F59E0B; }
+    .listen-dots { display: flex; gap: 8px; margin-top: 6px; }
+    .listen-dot { width: 28px; height: 9px; border-radius: 999px; background: #E5ECF5; }
+    .listen-dot.filled { background: var(--mint); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <div class="proto-toolbar">
+    <div class="proto-brand">
+      <span>Làng Chibi Chữ &amp; Số · 3D Soft Clay Prototype</span>
+      <span class="proto-tag" id="viewportTag">Tablet · 1040 × 740</span>
+    </div>
+    <div class="proto-controls">
+      <div class="proto-group">
+        <button class="proto-btn" id="btnPhone" onclick="setDevice('phone')">Điện thoại</button>
+        <button class="proto-btn active" id="btnTablet" onclick="setDevice('tablet')">Tablet ngang</button>
+      </div>
+      <div class="proto-group">
+        <button class="proto-btn active" data-screen="home" onclick="showScreen('home')">Trang chủ</button>
+        <button class="proto-btn" data-screen="alphabet" onclick="showScreen('alphabet')">1. Chữ cái</button>
+        <button class="proto-btn" data-screen="words" onclick="showScreen('words')">2. Học từ</button>
+        <button class="proto-btn" data-screen="math" onclick="showScreen('math')">3. Học Toán</button>
+        <button class="proto-btn" data-screen="calc" onclick="showScreen('calc')">4. Game Tính</button>
+        <button class="proto-btn" data-screen="scene" onclick="showScreen('scene')">5. Cảnh của bé</button>
+        <button class="proto-btn" data-screen="creative" onclick="showScreen('creative')">6. Vẽ</button>
+        <button class="proto-btn" data-screen="parent" onclick="showScreen('parent')">Phụ huynh</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="device-stage">
+    <div class="device-frame tablet" id="deviceFrame">
+      <div class="confetti-layer" id="confettiLayer"></div>
+      <div class="status-bar"><span>9:41</span><span>Wi-Fi · 100%</span></div>
+
+      <!-- ===================== HOME (SUNNY 3D CHIBI VILLAGE) ===================== -->
+      <div class="app-viewport" id="screen-home">
+        <div class="app-topbar">
+          <div class="brand-row">
+            <div class="mascot-avatar"><img src="assets/chibi_fox_day.jpg" alt="Cáo Nhỏ Chibi" /></div>
+            <div>
+              <div class="brand-title">Làng Chibi Chữ &amp; Số</div>
+              <div class="brand-sub">Bé 1 · 4/29 chữ cái · 3 vật phẩm vườn</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <button class="star-pill" onclick="showScreen('scene')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="#F59E0B" stroke="#B45309" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span id="globalStars">13</span> sao
+            </button>
+            <button class="btn-clay soft" style="min-height:42px;padding:6px 16px;font-size:14px;" onclick="showScreen('parent')">Phụ huynh</button>
+          </div>
+        </div>
+
+        <div class="home-layout">
+          <div class="hero-village">
+            <div class="hero-light-wash"></div>
+            <div class="hero-inner">
+              <div class="mascot-bubble-row">
+                <div class="mascot-float"><img src="assets/chibi_fox_day.jpg" alt="Cáo Nhỏ" /></div>
+                <div class="speech-bubble">Chào bé! Học thêm chữ T t là mở khóa Cầu Vồng Nhỏ đặt vào Khu Vườn của bé rồi!</div>
+              </div>
+              <div>
+                <div style="font-size:12px;font-weight:700;color:var(--coral);margin-bottom:4px;">NHIỆM VỤ NGẮN HÔM NAY (3 PHÚT)</div>
+                <h1 style="font-size:27px;font-weight:700;line-height:1.15;color:var(--ink-1);">Khám phá chữ T t</h1>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <div class="quest-progress-box">
+                  <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+                    <span>Quà chặng 1: Cầu Vồng Nhỏ</span>
+                    <span style="color:var(--coral);">4/5 chữ</span>
+                  </div>
+                  <div class="meter-track"><div class="meter-fill" style="width:80%;"></div></div>
+                </div>
+                <button class="btn-clay coral" style="width:100%;" onclick="openLesson('t', true)">
+                  Tiếp tục chữ T t ngay
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="modules-grid">
+            <button class="module-card" onclick="showScreen('alphabet')">
+              <div class="module-art" style="background:linear-gradient(135deg,#E6F2FF,#F4F9FF);gap:10px;">
+                <span class="module-pill">1 · Bảng chữ cái</span>
+                <div class="clay-cube" style="color:#2563EB;">A</div>
+                <div class="clay-cube" style="color:#EA580C;transform:translateY(-6px);">Ă</div>
+                <div class="clay-cube" style="color:#16A34A;">Â</div>
+              </div>
+              <div class="module-body">
+                <div class="module-title">29 Chữ cái</div>
+                <div class="module-desc">6 chặng Làng Chibi · Mở vật phẩm vườn</div>
+              </div>
+            </button>
+
+            <button class="module-card" onclick="showScreen('words')">
+              <div class="module-art">
+                <span class="module-pill">2 · Học từ</span>
+                <img class="bg-cover" src="assets/module_meteors.jpg" alt="Học từ" />
+              </div>
+              <div class="module-body">
+                <div class="module-title">Học từ &amp; Hái sao</div>
+                <div class="module-desc">Ghép từ, chữ dễ nhầm &amp; dấu thanh</div>
+              </div>
+            </button>
+
+            <button class="module-card" onclick="showScreen('math')">
+              <div class="module-art">
+                <span class="module-pill">3 · Học Toán</span>
+                <img class="bg-cover" src="assets/chibi_math_bunny.jpg" alt="Thỏ Chibi học Toán" />
+              </div>
+              <div class="module-body">
+                <div class="module-title">Học Toán vui</div>
+                <div class="module-desc">Đếm khối 3D, số 0–20 &amp; so sánh</div>
+              </div>
+            </button>
+
+            <button class="module-card" onclick="showScreen('calc')">
+              <div class="module-art" style="background:linear-gradient(135deg,#F2EEFF,#FFF6E5);gap:10px;">
+                <span class="module-pill">4 · Tính toán</span>
+                <div class="clay-cube" style="color:#7C66F5;width:62px;">3+4</div>
+                <div class="clay-cube" style="color:#16A34A;transform:translateY(-5px);">7</div>
+              </div>
+              <div class="module-body">
+                <div class="module-title">Game Tính toán</div>
+                <div class="module-desc">Hái sao cộng/trừ vui mắt</div>
+              </div>
+            </button>
+
+            <button class="module-card" onclick="showScreen('scene')">
+              <div class="module-art">
+                <span class="module-pill">5 · Sưu tầm</span>
+                <img class="bg-cover" src="assets/chibi_garden_scene.jpg" alt="Cảnh của bé" />
+              </div>
+              <div class="module-body">
+                <div class="module-title">Cảnh của bé</div>
+                <div class="module-desc">Trang trí khu vườn &amp; bạn thú Chibi</div>
+              </div>
+            </button>
+
+            <button class="module-card" onclick="showScreen('creative')">
+              <div class="module-art">
+                <span class="module-pill">6 · Vẽ sáng tạo</span>
+                <img class="bg-cover" src="assets/module_creative.jpg" alt="Vẽ sáng tạo" />
+              </div>
+              <div class="module-body">
+                <div class="module-title">Vẽ &amp; Tô màu</div>
+                <div class="module-desc">Tô màu 3D &amp; lưu vào phòng tranh</div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== MODULE 1: ALPHABET ===================== -->
+      <div class="app-viewport hidden" id="screen-alphabet">
+        <div class="app-topbar">
+          <button class="btn-clay soft" style="min-height:42px;padding:6px 14px;font-size:14px;" onclick="showScreen('home')">← Trang chủ</button>
+          <div class="brand-title">Module 1 · 29 Chữ cái (6 Chặng Làng Chibi)</div>
+          <button class="btn-clay coral" style="min-height:42px;padding:6px 14px;font-size:14px;" onclick="openLesson('t', true)">Học tiếp T t</button>
+        </div>
+        <div class="alpha-body">
+          <div id="alphabetContainer" style="display:flex;flex-direction:column;gap:14px;"></div>
+          <div class="tablet-preview-panel">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div class="mascot-avatar"><img src="assets/chibi_fox_day.jpg" alt="Cáo Nhỏ" /></div>
+              <div><div class="brand-title" style="font-size:15px;">Trợ giảng Cáo Nhỏ</div><div class="brand-sub" id="previewStatusTag">Bài mới · 3 lượt</div></div>
+            </div>
+            <div style="background:var(--sky-soft);border-radius:18px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:8px;">
+              <div style="font-size:38px;font-weight:700;color:var(--sky);" id="previewLetter">T t</div>
+              <img id="previewImg" src="../../assets/illustrations/card22.webp" style="width:110px;height:110px;object-fit:contain;" />
+              <div class="brand-title" id="previewWord">con tôm</div>
+            </div>
+            <button class="btn-clay coral" style="width:100%;" id="previewStartBtn" onclick="openLesson(selectedAlphaKey, !completedKeys.has(selectedAlphaKey))">Học chữ T t ngay</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== LESSON (STEP 1 & 2) ===================== -->
+      <div class="app-viewport hidden" id="screen-lesson">
+        <div class="app-topbar">
+          <button class="btn-clay soft" style="min-height:42px;padding:6px 14px;font-size:14px;" onclick="showScreen('alphabet')">← Bảng chữ cái</button>
+          <div style="display:flex;gap:6px;">
+            <button class="pill-toggle on" id="modeNewBtn" onclick="openLesson('t', true)">Học mới (3 lượt · 2s)</button>
+            <button class="pill-toggle" id="modeRevBtn" onclick="openLesson('a', false)">Ôn tập (Mở sau lượt 1)</button>
+          </div>
+        </div>
+        <div class="split-stage" id="lessonStep1">
+          <div class="clay-card" onclick="playWordAudio()" style="cursor:pointer;">
+            <div style="display:flex;align-items:center;gap:24px;">
+              <div style="font-size:68px;font-weight:700;color:var(--sky);" id="lessonBigLetter">T t</div>
+              <img id="lessonImg" src="../../assets/illustrations/card22.webp" style="width:150px;height:150px;object-fit:contain;" />
+            </div>
+            <div style="font-size:28px;font-weight:700;" id="lessonWordHtml">con <span class="target-char">t</span>ôm</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <h1 style="font-size:24px;font-weight:700;" id="lessonHeadline">Mình cùng học chữ T nhé</h1>
+              <button class="audio-pulse-btn" id="mainSpeakerBtn" onclick="startListenSequence()">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              </button>
+            </div>
+            <div class="mascot-coach">
+              <img src="assets/chibi_fox_day.jpg" alt="Cáo Nhỏ" />
+              <div>
+                <div style="font-size:14px;font-weight:700;" id="listenStatusText">Bấm loa xanh để nghe 3 lượt nhé!</div>
+                <div class="listen-dots"><span class="listen-dot" id="dot1"></span><span class="listen-dot" id="dot2"></span><span class="listen-dot" id="dot3"></span></div>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <button class="btn-clay soft" style="font-size:14px;" onclick="playPhonemeOnce()" id="btnListenLetterLabel">Nghe chữ T</button>
+              <button class="btn-clay soft" style="font-size:14px;" onclick="playWordAudio()" id="btnListenWordLabel">Nghe "con tôm"</button>
+            </div>
+            <button class="btn-clay locked" style="width:100%;" id="startGameBtn" onclick="enterLessonStep2()"><span id="startGameLabel">Đã nghe 0/3 lần · Mở sau 3 lượt</span></button>
+          </div>
+        </div>
+        <div class="split-stage hidden" id="lessonStep2">
+          <div class="clay-card">
+            <div style="font-size:13px;font-weight:700;color:var(--sky);">TRÒ CHƠI BƯỚC 2 · TÌM CHỮ ĐÚNG</div>
+            <img id="step2Img" src="../../assets/illustrations/card22.webp" style="width:130px;height:130px;object-fit:contain;" />
+            <div style="font-size:26px;font-weight:700;" id="step2Prompt">Con tìm chữ T t nào!</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="options-grid" id="step2Options"></div>
+            <div class="mascot-coach"><img src="assets/chibi_fox_day.jpg" /><div style="font-size:14px;font-weight:700;" id="step2FeedbackText">Chạm vào thẻ chữ đúng để nhận quà cho Khu Vườn nhé!</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== MODULE 2: WORDS & BRIGHT SKY STARS ===================== -->
+      <div class="app-viewport hidden" id="screen-words">
+        <div class="app-topbar">
+          <button class="btn-clay soft" style="min-height:42px;padding:6px 14px;font-size:14px;" onclick="showScreen('home')">← Trang chủ</button>
+          <div class="brand-title">Module 2 · Học từ &amp; Hái Sao Chữ</div>
+          <div class="star-pill" style="cursor:default;">Điểm: <span id="meteorScore">0</span></div>
+        </div>
+        <div class="sky-arena">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <button class="audio-pulse-btn" style="width:48px;height:48px;" onclick="playMeteorTarget()">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              </button>
+              <div>
+                <div style="font-size:12px;color:var(--sky);font-weight:700;">CHẠM NGÔI SAO CHỨA CHỮ ĐÚNG:</div>
+                <div style="font-size:22px;font-weight:700;" id="meteorTargetText">Chữ A a (quả táo)</div>
+              </div>
+            </div>
+            <button class="btn-clay coral" style="min-height:42px;padding:6px 14px;font-size:14px;" onclick="spawnMeteorWave()">Thả sao mới</button>
+          </div>
+          <div class="sky-stage" id="meteorSky"></div>
+          <div style="background:rgba(255,255,255,0.92);padding:10px 14px;border-radius:14px;font-size:14px;font-weight:700;text-align:center;" id="meteorStatus">Chạm đúng ngôi sao để sưu tầm bạn Thú Chibi!</div>
+        </div>
+      </div>
+
+      <!-- ===================== MODULE 3: LEARN MATH ===================== -->
+      <div class="app-viewport hidden" id="screen-math">
+        <div class="app-topbar">
+          <button class="btn-clay soft" style="min-height:42px;padding:6px 14px;font-size:14px;" onclick="showScreen('home')">← Trang chủ</button>
+          <div class="brand-title">Module 3 · Học Toán vui (Số &amp; So sánh)</div>
+          <button class="btn-clay sky" style="min-height:42px;padding:6px 14px;font-size:14px;" onclick="initMathCompare()">Bài mới</button>
+        </div>
+        <div class="split-stage">
+          <div class="clay-card" style="width:100%;">
+            <div style="font-size:14px;font-weight:700;color:var(--lavender);">SO SÁNH HAI NHÓM KHỐI</div>
+            <div style="display:flex;align-items:center;justify-content:space-around;width:100%;gap:10px;">
+              <div style="text-align:center;flex:1;background:var(--sky-soft);padding:14px;border-radius:18px;">
+                <div id="mathLeftBlocks" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:56px;"></div>
+                <div style="font-size:28px;font-weight:700;color:var(--sky);margin-top:8px;" id="mathLeftNum">4</div>
+              </div>
+              <div style="font-size:34px;font-weight:700;color:var(--coral);min-width:44px;text-align:center;" id="mathSignSlot">?</div>
+              <div style="text-align:center;flex:1;background:var(--mint-soft);padding:14px;border-radius:18px;">
+                <div id="mathRightBlocks" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:56px;"></div>
+                <div style="font-size:28px;font-weight:700;color:var(--mint);margin-top:8px;" id="mathRightNum">6</div>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+              <button class="opt-card" onclick="answerCompare('<')">&lt;</button>
+              <button class="opt-card" onclick="answerCompare('=')">=</button>
+              <button class="opt-card" onclick="answerCompare('>')">&gt;</button>
+            </div>
+            <div class="mascot-coach"><img src="assets/chibi_fox_day.jpg" /><div style="font-size:14px;font-weight:700;" id="mathCompareFeedback">Bên nào có nhiều khối hơn? Chọn dấu &lt;, = hoặc &gt; nhé!</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== MODULE 4: CALCULATION GAME ===================== -->
+      <div class="app-viewport hidden" id="screen-calc">
+        <div class="app-topbar">
+          <button class="btn-clay soft" style="min-height:42px;padding:6px 14px;font-size:14px;" onclick="showScreen('home')">← Trang chủ</button>
+          <div class="brand-title">Module 4 · Game Tính toán (Hái Sao Phép Tính)</div>
+          <div class="star-pill" style="cursor:default;">Chuỗi: <span id="calcStreak">0</span></div>
+        </div>
+        <div class="sky-arena" style="background:linear-gradient(180deg,#E8E2FF 0%,#F5F2FF 65%,#FFFBF2 100%);">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div>
+              <div style="font-size:12px;color:var(--lavender);font-weight:700;">CHẠM NGÔI SAO CÓ KẾT QUẢ ĐÚNG:</div>
+              <div style="font-size:34px;font-weight:700;color:var(--ink-1);" id="calcEquation">3 + 4 = ?</div>
+            </div>
+            <button class="btn-clay coral" style="min-height:42px;padding:6px 14px;font-size:14px;" onclick="spawnCalcQuestion()">Phép tính mới</button>
+          </div>
+          <div class="sky-stage" id="calcSky"></div>
+          <div style="background:rgba(255,255,255,0.92);padding:10px;border-radius:14px;font-size:14px;font-weight:700;text-align:center;" id="calcStatus">
+            Gợi ý Cáo Nhỏ: Đếm tiếp từ số lớn hơn rồi chạm ngôi sao đáp án nhé!
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== MODULE 5: COLLECTIBLE GARDEN SCENE ===================== -->
+      <div class="app-viewport hidden" id="screen-scene">
+        <div class="app-topbar">
+          <button class="btn-clay soft" style="min-height:42px;padding:6px 14px;font-size:14px;" onclick="showScreen('home')">← Trang chủ</button>
+          <div class="brand-title">Module 5 · Khu Vườn 3D Chibi của bé</div>
+          <span class="star-pill" style="cursor:default;">Bộ sưu tập</span>
+        </div>
+        <div class="split-stage">
+          <div class="scene-canvas" id="sceneCanvas">
+            <div style="position:absolute;top:12px;left:12px;background:rgba(255,255,255,0.92);color:var(--ink-1);padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,0.08);">Chạm vào vật phẩm để di chuyển quanh Khu Vườn</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="mascot-coach"><img src="assets/chibi_fox_day.jpg" /><div style="font-size:14px;font-weight:700;">Mọi vật phẩm mở khóa từ Chữ cái, Học từ &amp; Toán đều về Khu Vườn này để bé trang trí!</div></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;" id="sceneInventory"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== MODULE 6: CREATIVE COLORING ===================== -->
+      <div class="app-viewport hidden" id="screen-creative">
+        <div class="app-topbar">
+          <button class="btn-clay soft" style="min-height:42px;padding:6px 14px;font-size:14px;" onclick="showScreen('home')">← Trang chủ</button>
+          <div class="brand-title">Module 6 · Vẽ Sáng tạo &amp; Tô màu 3D</div>
+          <button class="btn-clay mint" style="min-height:42px;padding:6px 16px;font-size:14px;" onclick="burstConfetti();alert('Đã lưu tranh vào Phòng tranh trong Khu Vườn của bé!')">Lưu tranh</button>
+        </div>
+        <div class="clay-card" style="flex:1;justify-content:center;">
+          <div style="font-size:15px;font-weight:700;">Chọn màu bút sáp rồi chạm vào ngôi nhà nấm &amp; cầu vồng để tô nhé!</div>
+          <svg width="260" height="190" viewBox="0 0 240 180" style="cursor:pointer;">
+            <path onclick="paintPart(this)" d="M30 140 Q120 30 210 140" fill="none" stroke="#E2E8F0" stroke-width="18" stroke-linecap="round"/>
+            <rect onclick="paintPart(this)" x="85" y="100" width="70" height="58" rx="16" fill="#F8FAFC" stroke="#1E293B" stroke-width="3"/>
+            <path onclick="paintPart(this)" d="M68 106 C68 62 172 62 172 106 Z" fill="#F1F5F9" stroke="#1E293B" stroke-width="3"/>
+            <rect onclick="paintPart(this)" x="108" y="122" width="24" height="36" rx="10" fill="#E2E8F0" stroke="#1E293B" stroke-width="2.5"/>
+          </svg>
+          <div style="display:flex;gap:12px;">
+            <button onclick="activePaintColor='#FF7849'" style="width:44px;height:44px;border-radius:999px;background:#FF7849;border:3px solid #FFF;box-shadow:0 6px 14px rgba(255,120,73,0.3);cursor:pointer;"></button>
+            <button onclick="activePaintColor='#F59E0B'" style="width:44px;height:44px;border-radius:999px;background:#F59E0B;border:3px solid #FFF;box-shadow:0 6px 14px rgba(245,158,11,0.3);cursor:pointer;"></button>
+            <button onclick="activePaintColor='#3B82F6'" style="width:44px;height:44px;border-radius:999px;background:#3B82F6;border:3px solid #FFF;box-shadow:0 6px 14px rgba(59,130,246,0.3);cursor:pointer;"></button>
+            <button onclick="activePaintColor='#22B573'" style="width:44px;height:44px;border-radius:999px;background:#22B573;border:3px solid #FFF;box-shadow:0 6px 14px rgba(34,181,115,0.3);cursor:pointer;"></button>
+            <button onclick="activePaintColor='#7C66F5'" style="width:44px;height:44px;border-radius:999px;background:#7C66F5;border:3px solid #FFF;box-shadow:0 6px 14px rgba(124,102,245,0.3);cursor:pointer;"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== PARENT AREA ===================== -->
+      <div class="app-viewport hidden" id="screen-parent">
+        <div class="app-topbar">
+          <button class="btn-clay soft" style="min-height:42px;padding:6px 14px;font-size:14px;" onclick="showScreen('home')">← Quay lại góc của bé</button>
+          <div class="brand-title">Khu vực Quản lý Phụ huynh</div>
+          <span class="star-pill" style="cursor:default;">Hồ sơ: Bé 1</span>
+        </div>
+        <div class="parent-grid">
+          <div class="parent-box">
+            <div class="brand-title" style="font-size:16px;">Cá nhân hóa độ khó theo môn</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span class="brand-sub">Chữ cái tiếng Việt</span><div style="display:flex;gap:6px;"><button class="pill-toggle on">5–6t (29 chữ)</button><button class="pill-toggle">7–10t (Dấu thanh)</button></div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span class="brand-sub">Toán &amp; Tính toán</span><div style="display:flex;gap:6px;"><button class="pill-toggle on">Phạm vi 10</button><button class="pill-toggle">Phạm vi 20</button></div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span class="brand-sub">Hẹn giờ bảo vệ mắt</span><div style="display:flex;gap:6px;"><button class="pill-toggle on">15 phút</button><button class="pill-toggle">20 phút</button></div></div>
+          </div>
+          <div class="parent-box">
+            <div class="brand-title" style="font-size:16px;">Trợ giảng Cáo Nhỏ đề xuất ôn thêm</div>
+            <div class="brand-sub">Bật những nội dung bé hay nhầm để ưu tiên vào Nhiệm vụ ngắn hôm nay:</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button class="pill-toggle on" onclick="this.classList.toggle('on')">Nhóm O / Ô / Ơ</button>
+              <button class="pill-toggle on" onclick="this.classList.toggle('on')">Chữ D / Đ</button>
+              <button class="pill-toggle" onclick="this.classList.toggle('on')">Cộng qua 10</button>
+              <button class="pill-toggle" onclick="this.classList.toggle('on')">So sánh &lt; &gt;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const LESSONS = [
+      { key:'a',upper:'A',lower:'a',word:'quả táo',target:'á',card:35 }, { key:'aw',upper:'Ă',lower:'ă',word:'mặt trăng',target:'ă',card:6 },
+      { key:'aa',upper:'Â',lower:'â',word:'cái cân',target:'â',card:7 }, { key:'b',upper:'B',lower:'b',word:'bánh mì',target:'b',card:8 },
+      { key:'c',upper:'C',lower:'c',word:'con cá',target:'c',card:9 },  { key:'d',upper:'D',lower:'d',word:'quả dừa',target:'d',card:10 },
+      { key:'dd',upper:'Đ',lower:'đ',word:'cái đèn',target:'đ',card:30 },{ key:'e',upper:'E',lower:'e',word:'xe đạp',target:'e',card:3 },
+      { key:'ee',upper:'Ê',lower:'ê',word:'con dê',target:'ê',card:4 }, { key:'g',upper:'G',lower:'g',word:'con gà',target:'g',card:12 },
+      { key:'h',upper:'H',lower:'h',word:'bông hoa',target:'h',card:13 },{ key:'i',upper:'I',lower:'i',word:'cái kim',target:'i',card:31 },
+      { key:'k',upper:'K',lower:'k',word:'thước kẻ',target:'k',card:14 },{ key:'l',upper:'L',lower:'l',word:'quả lê',target:'l',card:15 },
+      { key:'m',upper:'M',lower:'m',word:'con mèo',target:'m',card:5 }, { key:'n',upper:'N',lower:'n',word:'cái nón',target:'n',card:16 },
+      { key:'o',upper:'O',lower:'o',word:'con ong',target:'o',card:1 }, { key:'oo',upper:'Ô',lower:'ô',word:'cái ô',target:'ô',card:2 },
+      { key:'ow',upper:'Ơ',lower:'ơ',word:'quả mơ',target:'ơ',card:18 },{ key:'p',upper:'P',lower:'p',word:'viên pin',target:'p',card:32 },
+      { key:'q',upper:'Q',lower:'q',word:'cái quạt',target:'q',card:19 },{ key:'r',upper:'R',lower:'r',word:'con rắn',target:'r',card:20 },
+      { key:'s',upper:'S',lower:'s',word:'ngôi sao',target:'s',card:21 },{ key:'t',upper:'T',lower:'t',word:'con tôm',target:'t',card:22 },
+      { key:'u',upper:'U',lower:'u',word:'ống hút',target:'u',card:23 },{ key:'uw',upper:'Ư',lower:'ư',word:'con cừu',target:'ừ',card:33 },
+      { key:'v',upper:'V',lower:'v',word:'cuộn vải',target:'v',card:25 },{ key:'x',upper:'X',lower:'x',word:'máy xúc',target:'x',card:27 },
+      { key:'y',upper:'Y',lower:'y',word:'y tá',target:'y',card:28 }
+    ];
+    const completedKeys = new Set(['a','d','dd','e']);
+    let totalStars = 13, selectedAlphaKey = 't', currentLesson = LESSONS[23], isNewLessonMode = true;
+    let listenCount = 0, listenUnlocked = false, seqTimer = null, activeAudio = null, activePaintColor = '#FF7849';
+
+    function addStars(n) { totalStars += n; document.getElementById('globalStars').textContent = totalStars; burstConfetti(); }
+    function burstConfetti() {
+      const layer = document.getElementById('confettiLayer');
+      const cols = ['#FF7849','#F59E0B','#3B82F6','#22B573','#7C66F5'];
+      for (let i = 0; i < 22; i++) {
+        const p = document.createElement('div'); p.className = 'confetti-star';
+        p.style.left = (35 + Math.random()*30)+'%'; p.style.top = (35 + Math.random()*20)+'%';
+        p.style.background = cols[i%cols.length];
+        p.style.setProperty('--dx', (Math.random()*340-170)+'px'); p.style.setProperty('--dy', (Math.random()*-260-40)+'px');
+        layer.appendChild(p); setTimeout(() => p.remove(), 950);
+      }
+    }
+    function playClip(rel, onEnd) {
+      if (activeAudio) { activeAudio.pause(); activeAudio = null; }
+      const a = new Audio(`../../assets/voice/${rel}`); activeAudio = a;
+      const btn = document.getElementById('mainSpeakerBtn'); if (btn) btn.classList.add('playing');
+      const fin = () => { if (btn) btn.classList.remove('playing'); if (onEnd) onEnd(); };
+      a.onended = fin; a.onerror = () => setTimeout(fin, 600); a.play().catch(() => setTimeout(fin, 600));
+    }
+    function setDevice(m) {
+      const f = document.getElementById('deviceFrame'); f.classList.remove('phone','tablet'); f.classList.add(m);
+      document.getElementById('btnPhone').classList.toggle('active', m==='phone');
+      document.getElementById('btnTablet').classList.toggle('active', m==='tablet');
+      document.getElementById('viewportTag').textContent = m==='phone' ? 'Phone · 390 × 844' : 'Tablet · 1040 × 740';
+    }
+    function showScreen(name) {
+      clearTimeout(seqTimer); if (activeAudio) { activeAudio.pause(); activeAudio = null; }
+      ['home','alphabet','lesson','words','math','calc','scene','creative','parent'].forEach(s => {
+        document.getElementById(`screen-${s}`).classList.toggle('hidden', s !== name);
+      });
+      document.querySelectorAll('[data-screen]').forEach(b => b.classList.toggle('active', b.dataset.screen === name));
+      if (name==='alphabet') renderAlphabet();
+      if (name==='words') spawnMeteorWave();
+      if (name==='math') initMathCompare();
+      if (name==='calc') spawnCalcQuestion();
+      if (name==='scene') renderScene();
+    }
+
+    function renderAlphabet() {
+      const c = document.getElementById('alphabetContainer'); c.innerHTML = '';
+      const stages = [
+        { t:'Chặng 1 · Đồi Nắng Mai', r:'Nhà Nấm Pastel', items:LESSONS.slice(0,5) },
+        { t:'Chặng 2 · Thung Lũng Hoa', r:'Cầu Vồng Nhỏ', items:LESSONS.slice(5,10) },
+        { t:'Chặng 3 · Khu Rừng Xanh', r:'Bạn Cừu Chibi', items:LESSONS.slice(10,15) },
+        { t:'Chặng 4 · Dòng Suối Mát', r:'Ao Vịt Xanh', items:LESSONS.slice(15,20) },
+        { t:'Chặng 5 · Sân Chơi Gió', r:'Đu Quay Gỗ', items:LESSONS.slice(20,25) },
+        { t:'Chặng 6 · Đỉnh Ngôi Sao', r:'Cây Hoa Sao', items:LESSONS.slice(25,29) }
+      ];
+      stages.forEach(p => {
+        const b = document.createElement('div'); b.className = 'quest-band';
+        b.innerHTML = `<div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;"><span>${p.t}</span><span style="color:#A16207;background:var(--sunny-soft);padding:3px 10px;border-radius:999px;font-size:12px;">Quà: ${p.r}</span></div><div class="alpha-grid"></div>`;
+        const g = b.querySelector('.alpha-grid');
+        p.items.forEach(it => {
+          const done = completedKeys.has(it.key), next = it.key==='t';
+          const tile = document.createElement('button');
+          tile.className = `alpha-tile${done?' done':''}${next?' current':''}`;
+          tile.innerHTML = `${done?'<span class="tile-badge star">★</span>':''}${next?'<span class="tile-badge next">Tiếp</span>':''}<span style="font-size:18px;font-weight:700;">${it.upper} ${it.lower}</span><img src="../../assets/illustrations/card${it.card}.webp" style="width:40px;height:40px;object-fit:contain;"/><span style="font-size:11px;font-weight:700;color:var(--ink-2);">${it.word}</span>`;
+          tile.onclick = () => { selectedAlphaKey = it.key; updatePreview(it); if (!document.getElementById('deviceFrame').classList.contains('tablet')) openLesson(it.key, !done); };
+          g.appendChild(tile);
+        });
+        c.appendChild(b);
+      });
+      updatePreview(LESSONS.find(l => l.key === selectedAlphaKey) || LESSONS[0]);
+    }
+    function updatePreview(it) {
+      const done = completedKeys.has(it.key);
+      document.getElementById('previewLetter').textContent = `${it.upper} ${it.lower}`;
+      document.getElementById('previewImg').src = `../../assets/illustrations/card${it.card}.webp`;
+      document.getElementById('previewWord').textContent = it.word;
+      document.getElementById('previewStatusTag').textContent = done ? 'Đã học · Ôn nhanh' : 'Bài mới · 3 lượt';
+      document.getElementById('previewStartBtn').textContent = done ? `Ôn nhanh chữ ${it.upper} ${it.lower}` : `Học chữ ${it.upper} ${it.lower} ngay`;
+    }
+    function openLesson(key, isNew) {
+      currentLesson = LESSONS.find(l => l.key === key) || LESSONS[0]; isNewLessonMode = isNew;
+      listenCount = 0; listenUnlocked = false; clearTimeout(seqTimer);
+      document.getElementById('lessonStep1').classList.remove('hidden'); document.getElementById('lessonStep2').classList.add('hidden');
+      document.getElementById('modeNewBtn').classList.toggle('on', isNew); document.getElementById('modeRevBtn').classList.toggle('on', !isNew);
+      document.getElementById('lessonBigLetter').textContent = `${currentLesson.upper} ${currentLesson.lower}`;
+      document.getElementById('lessonImg').src = `../../assets/illustrations/card${currentLesson.card}.webp`;
+      const idx = currentLesson.word.toLowerCase().indexOf(currentLesson.target.toLowerCase());
+      document.getElementById('lessonWordHtml').innerHTML = idx<0 ? currentLesson.word : currentLesson.word.slice(0,idx)+`<span class="target-char">${currentLesson.word.slice(idx,idx+1)}</span>`+currentLesson.word.slice(idx+1);
+      document.getElementById('lessonHeadline').textContent = isNew ? `Mình cùng học chữ ${currentLesson.upper} nhé` : `Mình cùng ôn lại chữ ${currentLesson.upper} nhé`;
+      document.getElementById('btnListenLetterLabel').textContent = `Nghe chữ ${currentLesson.upper}`;
+      document.getElementById('btnListenWordLabel').textContent = `Nghe "${currentLesson.word}"`;
+      updateLessonUI(); showScreen('lesson');
+    }
+    function updateLessonUI() {
+      [1,2,3].forEach(i => { const d = document.getElementById(`dot${i}`); d.classList.toggle('hidden', !isNewLessonMode && i>1); d.classList.toggle('filled', listenCount>=i); });
+      document.getElementById('listenStatusText').textContent = !isNewLessonMode
+        ? (listenUnlocked ? 'Đã ôn xong 1/1 lượt · Bấm Bắt đầu chơi ngay!' : 'Bài ôn tập: nghe 1 lượt là mở trò chơi ngay!')
+        : (listenCount===0 ? 'Bấm loa xanh để nghe 3 lượt (nghỉ 2 giây mỗi lượt)' : listenCount<3 ? `Đã nghe ${listenCount}/3 lần · Nghỉ 2 giây rồi đọc tiếp...` : (listenUnlocked ? 'Giỏi quá! Bấm Bắt đầu chơi nhé!' : 'Đã nghe đủ 3/3 lần · Cô đọc tên hình nhé...'));
+      const b = document.getElementById('startGameBtn'), l = document.getElementById('startGameLabel');
+      b.className = listenUnlocked ? 'btn-clay mint bounce-ready' : 'btn-clay locked';
+      l.textContent = listenUnlocked ? 'Bắt đầu chơi Tìm chữ!' : (isNewLessonMode ? `Đã nghe ${listenCount}/3 lần · Mở sau 3 lượt` : 'Nghe 1 lượt để mở trò chơi');
+    }
+    function startListenSequence() {
+      clearTimeout(seqTimer); listenCount = 0; listenUnlocked = false; updateLessonUI();
+      const total = isNewLessonMode ? 3 : 1;
+      function step(t) {
+        playClip(`${currentLesson.key}_phoneme.mp3`, () => {
+          listenCount = t; updateLessonUI();
+          if (t < total) seqTimer = setTimeout(() => step(t+1), 2000);
+          else seqTimer = setTimeout(() => playClip(`${currentLesson.key}_word0.mp3`, () => { listenUnlocked = true; updateLessonUI(); playClip('study_ready.mp3'); }), isNewLessonMode?2000:400);
+        });
+      }
+      step(1);
+    }
+    function playPhonemeOnce() { playClip(`${currentLesson.key}_phoneme.mp3`, () => { if (!isNewLessonMode && !listenUnlocked) { listenCount=1; listenUnlocked=true; updateLessonUI(); } }); }
+    function playWordAudio() { playClip(`${currentLesson.key}_word0.mp3`); }
+    function enterLessonStep2() {
+      if (!listenUnlocked) { startListenSequence(); return; }
+      document.getElementById('lessonStep1').classList.add('hidden'); document.getElementById('lessonStep2').classList.remove('hidden');
+      document.getElementById('step2Img').src = `../../assets/illustrations/card${currentLesson.card}.webp`;
+      document.getElementById('step2Prompt').textContent = `Con tìm chữ ${currentLesson.upper} ${currentLesson.lower} nào!`;
+      const opts = [currentLesson, ...LESSONS.filter(x=>x.key!==currentLesson.key).sort(()=>0.5-Math.random()).slice(0,3)].sort(()=>0.5-Math.random());
+      const g = document.getElementById('step2Options'); g.innerHTML = '';
+      opts.forEach(o => {
+        const b = document.createElement('button'); b.className = 'opt-card'; b.textContent = `${o.upper} ${o.lower}`;
+        b.onclick = () => {
+          if (o.key===currentLesson.key) { b.classList.add('correct'); completedKeys.add(o.key); document.getElementById('step2FeedbackText').textContent = `Giỏi quá! Đúng chữ ${o.upper} ${o.lower} rồi (+3 sao)!`; addStars(3); }
+          else { b.classList.add('wrong'); document.getElementById('step2FeedbackText').textContent = `Chữ này là ${o.upper} ${o.lower} rồi. Thử lại nhé!`; playClip(`${o.key}_phoneme.mp3`); }
+        };
+        g.appendChild(b);
+      });
+    }
+
+    /* Module 2: Bright Sky Stars */
+    let meteorScore = 0, meteorTarget = LESSONS[0];
+    function playMeteorTarget() { playClip(`${meteorTarget.key}_phoneme.mp3`); }
+    function spawnMeteorWave() {
+      const sky = document.getElementById('meteorSky'); sky.innerHTML = '';
+      meteorTarget = LESSONS[Math.floor(Math.random()*14)];
+      document.getElementById('meteorTargetText').textContent = `Chữ ${meteorTarget.upper} ${meteorTarget.lower} (${meteorTarget.word})`;
+      const list = [meteorTarget, ...LESSONS.filter(x=>x.key!==meteorTarget.key).sort(()=>0.5-Math.random()).slice(0,3)].sort(()=>0.5-Math.random());
+      list.forEach((it, i) => {
+        const s = document.createElement('button'); s.className = 'star-bubble'; s.textContent = it.upper;
+        s.style.left = (10 + i*22)+'%'; s.style.top = (15 + (i%2)*38)+'%'; s.style.animation = `floatBob ${2.3+i*0.3}s ease-in-out infinite`;
+        s.onclick = () => {
+          if (it.key===meteorTarget.key) { meteorScore+=10; document.getElementById('meteorScore').textContent=meteorScore; document.getElementById('meteorStatus').textContent=`Trúng rồi! Chữ ${it.upper} (+1 sao)`; addStars(1); setTimeout(spawnMeteorWave, 650); }
+          else { document.getElementById('meteorStatus').textContent=`Đó là chữ ${it.upper} rồi, tìm chữ ${meteorTarget.upper} nhé!`; playClip(`${it.key}_phoneme.mp3`); }
+        };
+        sky.appendChild(s);
+      });
+    }
+
+    /* Module 3: Math Compare */
+    let mLeft = 4, mRight = 6;
+    function initMathCompare() {
+      mLeft = 1 + Math.floor(Math.random()*8); mRight = 1 + Math.floor(Math.random()*8);
+      document.getElementById('mathLeftNum').textContent = mLeft; document.getElementById('mathRightNum').textContent = mRight;
+      document.getElementById('mathSignSlot').textContent = '?';
+      const mk = (id, n, col) => { const el = document.getElementById(id); el.innerHTML=''; for(let i=0;i<n;i++){ const d=document.createElement('div'); d.style.cssText=`width:26px;height:26px;border-radius:8px;background:${col};box-shadow:0 4px 10px rgba(0,0,0,0.12);`; el.appendChild(d); } };
+      mk('mathLeftBlocks', mLeft, '#3B82F6'); mk('mathRightBlocks', mRight, '#22B573');
+      document.getElementById('mathCompareFeedback').textContent = 'Đếm khối hai bên rồi chọn dấu <, = hoặc > nhé!';
+    }
+    function answerCompare(sign) {
+      const ok = (mLeft < mRight && sign==='<') || (mLeft === mRight && sign==='=') || (mLeft > mRight && sign==='>');
+      if (ok) { document.getElementById('mathSignSlot').textContent = sign; document.getElementById('mathCompareFeedback').textContent = `Chính xác! ${mLeft} ${sign} ${mRight} (+2 sao)!`; addStars(2); setTimeout(initMathCompare, 1000); }
+      else { document.getElementById('mathCompareFeedback').textContent = 'Chưa đúng rồi, bé nhìn số khối hai bên và thử lại nhé!'; }
+    }
+
+    /* Module 4: Calculation Stars */
+    let calcAns = 7, calcStreak = 0;
+    function spawnCalcQuestion() {
+      const isAdd = Math.random() > 0.35;
+      const a = 2 + Math.floor(Math.random()*7), b = 1 + Math.floor(Math.random()*5);
+      const x = isAdd ? a : Math.max(a,b)+2, y = isAdd ? b : Math.min(a,b);
+      calcAns = isAdd ? x+y : x-y;
+      document.getElementById('calcEquation').textContent = `${x} ${isAdd?'+':'−'} ${y} = ?`;
+      const sky = document.getElementById('calcSky'); sky.innerHTML = '';
+      const opts = Array.from(new Set([calcAns, calcAns+1, Math.max(1,calcAns-1), calcAns+2])).slice(0,4).sort(()=>0.5-Math.random());
+      opts.forEach((v, i) => {
+        const s = document.createElement('button'); s.className = 'star-bubble'; s.textContent = v;
+        s.style.left = (10 + i*22)+'%'; s.style.top = (18 + (i%2)*36)+'%'; s.style.animation = `floatBob ${2.2+i*0.3}s ease-in-out infinite`;
+        s.onclick = () => {
+          if (v===calcAns) { calcStreak++; document.getElementById('calcStreak').textContent=calcStreak; document.getElementById('calcStatus').textContent=`Chuẩn luôn! Kết quả là ${calcAns} (+2 sao)!`; addStars(2); setTimeout(spawnCalcQuestion, 750); }
+          else { calcStreak=0; document.getElementById('calcStreak').textContent=0; document.getElementById('calcStatus').textContent=`Chưa phải ${v} rồi, Cáo Nhỏ gợi ý bé đếm lại nhé!`; }
+        };
+        sky.appendChild(s);
+      });
+    }
+
+    /* Module 5: Collectible 3D Chibi Garden */
+    const SCENE_ITEMS = [
+      { id:'fox',    name:'Cáo Nhỏ Chibi', from:'Bạn đồng hành', placed:true, x:18, y:52, img:'assets/chibi_fox_day.jpg' },
+      { id:'apple',  name:'Quả táo A', from:'Hoàn thành chữ A', placed:true, x:46, y:62, img:'../../assets/illustrations/card35.webp' },
+      { id:'goat',   name:'Bạn Dê Ê', from:'Chặng 2 Làng Chibi', placed:true, x:70, y:54, img:'../../assets/illustrations/card4.webp' },
+      { id:'flower', name:'Hoa Vàng H', from:'Chặng 3 Làng Chibi', placed:false, x:32, y:34, img:'../../assets/illustrations/card13.webp' }
+    ];
+    function renderScene() {
+      const canvas = document.getElementById('sceneCanvas');
+      canvas.querySelectorAll('.scene-item').forEach(n => n.remove());
+      const inv = document.getElementById('sceneInventory'); inv.innerHTML = '';
+      SCENE_ITEMS.forEach(it => {
+        const b = document.createElement('button');
+        b.className = `btn-clay ${it.placed?'mint':'soft'}`; b.style.cssText='flex-direction:column;min-height:62px;padding:8px;font-size:13px;gap:2px;';
+        b.innerHTML = `<span>${it.name}</span><span style="font-size:11px;opacity:0.85;">${it.placed?'Đang đặt trong Vườn':'Mở từ: '+it.from}</span>`;
+        b.onclick = () => { it.placed = !it.placed; renderScene(); };
+        inv.appendChild(b);
+        if (it.placed) {
+          const el = document.createElement('div'); el.className = 'scene-item';
+          el.style.left = it.x+'%'; el.style.top = it.y+'%';
+          el.innerHTML = `<img src="${it.img}" style="width:68px;height:68px;object-fit:contain;border-radius:18px;background:rgba(255,255,255,0.92);padding:5px;box-shadow:0 8px 20px rgba(31,52,88,0.16);"/>`;
+          el.onclick = () => { it.x = 12 + Math.floor(Math.random()*68); it.y = 26 + Math.floor(Math.random()*48); renderScene(); };
+          canvas.appendChild(el);
+        }
+      });
+    }
+    function paintPart(el) {
+      if (el.tagName === 'path' && el.getAttribute('fill') === 'none') el.setAttribute('stroke', activePaintColor);
+      else el.setAttribute('fill', activePaintColor);
+      burstConfetti();
+    }
+
+    renderAlphabet();
+  </script>
+</body>
+</html>

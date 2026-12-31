@@ -607,9 +607,169 @@
       background: linear-gradient(180deg, rgba(16, 30, 68, 0.56) 0%, rgba(30, 52, 98, 0.34) 62%, rgba(15, 24, 48, 0.44) 100%);
     }
     .scene-night-stars {
-      position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: 0; transition: opacity 0.3s ease;
+      position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: 0; transition: opacity 0.35s ease;
     }
     .scene-canvas.mood-night .scene-night-stars { opacity: 1; }
+    .scene-ambient-layer, .scene-fx-layer {
+      position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+    }
+    .scene-ambient-layer { z-index: 2; }
+    .scene-fx-layer { z-index: 7; }
+
+    /* Day: soft sunbeams, sparkles, butterflies */
+    .scene-sunbeams {
+      position: absolute; inset: 0; opacity: 0; transition: opacity 0.4s ease;
+      background:
+        linear-gradient(122deg, rgba(255, 252, 224, 0.34) 0%, rgba(255, 252, 224, 0) 36%),
+        linear-gradient(132deg, transparent 22%, rgba(255, 255, 255, 0.22) 34%, transparent 48%);
+      animation: sunbeamBreath 6s ease-in-out infinite;
+    }
+    .scene-canvas.mood-day .scene-sunbeams { opacity: 1; }
+    @keyframes sunbeamBreath { 0%, 100% { opacity: 0.72; } 50% { opacity: 1; } }
+
+    .garden-sparkle {
+      position: absolute; width: 14px; height: 14px; opacity: 0;
+      animation: sparkleTwinkle 3.2s ease-in-out infinite;
+    }
+    .scene-canvas.mood-night .garden-sparkle { display: none; }
+    @keyframes sparkleTwinkle {
+      0%, 100% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+      50% { opacity: 0.92; transform: scale(1.1) rotate(35deg); }
+    }
+
+    .garden-butterfly {
+      position: absolute; width: 22px; height: 18px; opacity: 0;
+      transition: opacity 0.35s ease;
+      animation: butterflyDrift 14s ease-in-out infinite;
+    }
+    .scene-canvas.mood-day .garden-butterfly { opacity: 0.92; }
+    .garden-butterfly.b2 { animation-duration: 18s; animation-delay: -6s; }
+    @keyframes butterflyDrift {
+      0%   { transform: translate(0, 0) rotate(-6deg); }
+      25%  { transform: translate(85px, -24px) rotate(8deg); }
+      50%  { transform: translate(170px, 8px) rotate(-4deg); }
+      75%  { transform: translate(90px, 24px) rotate(10deg); }
+      100% { transform: translate(0, 0) rotate(-6deg); }
+    }
+
+    /* Sunset: drifting golden-pink petals */
+    .garden-petal {
+      position: absolute; width: 10px; height: 7px; border-radius: 70% 30% 70% 30%;
+      background: #FFD1A9; opacity: 0;
+      animation: petalFall 9s linear infinite;
+    }
+    .scene-canvas:not(.mood-sunset) .garden-petal { display: none; }
+    @keyframes petalFall {
+      0%   { transform: translate(0, -16px) rotate(0deg); opacity: 0; }
+      15%  { opacity: 0.85; }
+      85%  { opacity: 0.75; }
+      100% { transform: translate(90px, 340px) rotate(240deg); opacity: 0; }
+    }
+
+    /* Night: twinkling stars, shooting star, fireflies, warm window glow */
+    .night-star { animation: nightTwinkle 3.2s ease-in-out infinite; transform-origin: center; }
+    @keyframes nightTwinkle { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+
+    .shooting-star {
+      position: absolute; top: 14%; left: 18%; width: 76px; height: 2px; border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255, 250, 210, 0) 0%, #FFF7C2 100%);
+      opacity: 0; transform: rotate(22deg);
+      animation: shootAcross 7.5s ease-out infinite;
+    }
+    .scene-canvas:not(.mood-night) .shooting-star { display: none; }
+    @keyframes shootAcross {
+      0%, 78% { opacity: 0; transform: translate(0, 0) rotate(22deg) scaleX(0.4); }
+      83%     { opacity: 0.95; transform: translate(90px, 36px) rotate(22deg) scaleX(1); }
+      92%, 100% { opacity: 0; transform: translate(210px, 84px) rotate(22deg) scaleX(0.6); }
+    }
+
+    .garden-firefly {
+      position: absolute; width: 7px; height: 7px; border-radius: 999px;
+      background: #FFF29C; box-shadow: 0 0 10px 3px rgba(255, 232, 120, 0.75);
+      opacity: 0; animation: fireflyFloat 5.5s ease-in-out infinite;
+    }
+    .scene-canvas:not(.mood-night) .garden-firefly { display: none; }
+    @keyframes fireflyFloat {
+      0%, 100% { opacity: 0.18; transform: translate(0, 0) scale(0.8); }
+      45%      { opacity: 0.95; transform: translate(16px, -22px) scale(1.15); }
+      75%      { opacity: 0.65; transform: translate(-10px, -10px) scale(0.95); }
+    }
+
+    .house-window-glow {
+      position: absolute; left: 37%; top: 44%; width: 58px; height: 58px; border-radius: 999px;
+      background: radial-gradient(circle, rgba(255, 224, 130, 0.58) 0%, rgba(255, 200, 90, 0) 70%);
+      opacity: 0; transition: opacity 0.4s ease;
+    }
+    .scene-canvas.mood-night .house-window-glow { opacity: 1; }
+
+    /* Living Sticker Animations */
+    .scene-item-inner { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+    .scene-item.idle-breathe .scene-item-inner { animation: itemBreathe 3.6s ease-in-out infinite; }
+    .scene-item.idle-hover .scene-item-inner { animation: itemHover 2.3s ease-in-out infinite; }
+    .scene-item.idle-sway .scene-item-inner { animation: itemSway 3.4s ease-in-out infinite; transform-origin: 50% 90%; }
+    .scene-item.idle-twinkle .scene-item-inner { animation: itemTwinkle 2.8s ease-in-out infinite; }
+    .scene-item.dragging .scene-item-inner { animation: none !important; }
+    .scene-item.hop .scene-item-inner { animation: itemHappyHop 0.48s cubic-bezier(0.22, 1, 0.36, 1) !important; }
+    .scene-item.land-bounce .scene-item-inner { animation: itemLandBounce 0.36s cubic-bezier(0.22, 1, 0.36, 1) !important; }
+    @keyframes itemBreathe { 0%, 100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(-2.5px) scaleY(1.025); } }
+    @keyframes itemHover { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8px) rotate(4deg); } }
+    @keyframes itemSway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+    @keyframes itemTwinkle { 0%, 100% { transform: scale(1) rotate(0deg); filter: brightness(1); } 50% { transform: scale(1.07) rotate(6deg); filter: brightness(1.12); } }
+    @keyframes itemHappyHop {
+      0% { transform: translateY(0) scale(1); }
+      35% { transform: translateY(-16px) scale(1.08, 1.06); }
+      70% { transform: translateY(2px) scale(1.05, 0.94); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    @keyframes itemLandBounce {
+      0% { transform: scale(1.08, 0.9); }
+      55% { transform: scale(0.96, 1.05); }
+      100% { transform: scale(1); }
+    }
+
+    /* Interactive Touch Sparkles, Floating Hearts & Soap Bubbles */
+    .fx-ring {
+      position: absolute; width: 16px; height: 16px; margin-left: -8px; margin-top: -8px;
+      border-radius: 999px; border: 2px solid rgba(255, 240, 170, 0.92);
+      animation: fxRingOut 0.55s ease-out forwards;
+    }
+    @keyframes fxRingOut { 0% { transform: scale(0.4); opacity: 0.95; } 100% { transform: scale(3.4); opacity: 0; } }
+    .fx-particle {
+      position: absolute; width: 10px; height: 10px; margin-left: -5px; margin-top: -5px;
+      animation: fxPop 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fxPop {
+      0%   { transform: translate(0, 0) scale(0.4) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1.15) rotate(140deg); opacity: 0; }
+    }
+    .fx-heart {
+      position: absolute; pointer-events: none;
+      animation: fxHeartRise 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fxHeartRise {
+      0%   { transform: translate(0, 0) scale(0.5); opacity: 0; }
+      20%  { opacity: 1; }
+      100% { transform: translate(var(--dx), -54px) scale(1.15); opacity: 0; }
+    }
+    .garden-bubble {
+      position: absolute; z-index: 6; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, 0.85);
+      background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.88) 0%, rgba(190, 232, 255, 0.38) 45%, rgba(255, 206, 238, 0.28) 78%, rgba(255, 255, 255, 0.16) 100%);
+      box-shadow: inset 0 -4px 8px rgba(130, 195, 255, 0.32), 0 4px 12px rgba(31, 52, 88, 0.08);
+      cursor: pointer; pointer-events: auto;
+      animation: bubbleFloatUp var(--dur, 6.5s) ease-in-out forwards;
+    }
+    .garden-bubble:hover { transform: scale(1.08); }
+    @keyframes bubbleFloatUp {
+      0%   { transform: translate(0, 0) scale(0.6); opacity: 0; }
+      12%  { opacity: 0.95; }
+      50%  { transform: translate(var(--sway, 18px), -170px) scale(1); opacity: 0.95; }
+      92%  { opacity: 0.85; }
+      100% { transform: translate(calc(var(--sway, 18px) * -0.6), -360px) scale(1.05); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scene-sunbeams, .garden-sparkle, .garden-butterfly, .garden-petal,
+      .night-star, .shooting-star, .garden-firefly, .scene-item-inner { animation: none !important; }
+    }
     .scene-item {
       position: absolute; z-index: 3; cursor: grab; user-select: none; touch-action: none;
       width: 74px; height: 74px; display: flex; align-items: center; justify-content: center;
@@ -1308,28 +1468,55 @@
             <button class="mode-tab" data-smood="sunset" onclick="setSceneMood('sunset')">Chiều vàng</button>
             <button class="mode-tab" data-smood="night" onclick="setSceneMood('night')">Đêm sao</button>
           </div>
-          <button class="btn-clay soft" style="min-height:44px;padding:8px 14px;font-size:13px;" onclick="tidyGardenLayout()">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-            Sắp xếp đẹp
-          </button>
+          <div class="math-controls-right">
+            <button class="btn-clay soft" style="min-height:44px;padding:8px 14px;font-size:13px;" onclick="launchGardenBubbles()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="14" r="5"/><circle cx="17" cy="8" r="3"/><circle cx="18" cy="17" r="2"/></svg>
+              Thổi bong bóng
+            </button>
+            <button class="btn-clay soft" style="min-height:44px;padding:8px 14px;font-size:13px;" onclick="tidyGardenLayout()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+              Sắp xếp đẹp
+            </button>
+          </div>
         </div>
 
         <div class="garden-layout">
           <div class="garden-stage-col">
-            <div class="scene-canvas mood-day" id="sceneCanvas" onclick="if(event.target===this) selectSceneItem(null)">
+            <div class="scene-canvas mood-day" id="sceneCanvas" onclick="handleSceneBackdropTap(event)">
               <div class="scene-sky-overlay"></div>
+              <div class="scene-ambient-layer" aria-hidden="true">
+                <div class="scene-sunbeams"></div>
+                <div class="house-window-glow"></div>
+                <div class="shooting-star"></div>
+                <svg class="garden-sparkle" style="left:28%;top:22%;animation-delay:0s;" viewBox="0 0 24 24" fill="#FFF9D2"><path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z"/></svg>
+                <svg class="garden-sparkle" style="left:64%;top:20%;animation-delay:1.1s;" viewBox="0 0 24 24" fill="#FFF9D2"><path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z"/></svg>
+                <svg class="garden-sparkle" style="left:48%;top:32%;animation-delay:2.1s;" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z"/></svg>
+                <svg class="garden-sparkle" style="left:76%;top:42%;animation-delay:0.6s;" viewBox="0 0 24 24" fill="#FFF9D2"><path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z"/></svg>
+                <svg class="garden-butterfly" style="left:16%;top:32%;" viewBox="0 0 28 22"><path d="M14 11 C8 2 1 5 3 12 C5 17 11 16 14 13 C17 16 23 17 25 12 C27 5 20 2 14 11 Z" fill="#FFE082" stroke="#F59E0B" stroke-width="1.2"/></svg>
+                <svg class="garden-butterfly b2" style="left:42%;top:24%;" viewBox="0 0 28 22"><path d="M14 11 C8 2 1 5 3 12 C5 17 11 16 14 13 C17 16 23 17 25 12 C27 5 20 2 14 11 Z" fill="#FBCFE8" stroke="#EC4899" stroke-width="1.2"/></svg>
+                <span class="garden-petal" style="left:12%;top:0;animation-delay:0s;"></span>
+                <span class="garden-petal" style="left:36%;top:0;animation-delay:2.4s;background:#FBCFE8;"></span>
+                <span class="garden-petal" style="left:60%;top:0;animation-delay:4.8s;"></span>
+                <span class="garden-petal" style="left:82%;top:0;animation-delay:1.5s;background:#FDE68A;"></span>
+                <span class="garden-firefly" style="left:18%;top:62%;animation-delay:0s;"></span>
+                <span class="garden-firefly" style="left:34%;top:56%;animation-delay:1.4s;"></span>
+                <span class="garden-firefly" style="left:58%;top:64%;animation-delay:2.6s;"></span>
+                <span class="garden-firefly" style="left:76%;top:58%;animation-delay:0.8s;"></span>
+                <span class="garden-firefly" style="left:46%;top:48%;animation-delay:3.2s;"></span>
+              </div>
               <svg class="scene-night-stars" viewBox="0 0 600 360" preserveAspectRatio="none" aria-hidden="true">
                 <g fill="#FFF7CC">
-                  <circle cx="72" cy="48" r="2.2" opacity="0.9"/>
-                  <circle cx="158" cy="30" r="1.8" opacity="0.8"/>
-                  <circle cx="242" cy="64" r="2.5" opacity="0.9"/>
-                  <circle cx="338" cy="36" r="1.6" opacity="0.8"/>
-                  <circle cx="442" cy="52" r="2.4" opacity="0.95"/>
-                  <circle cx="520" cy="38" r="2" opacity="0.85"/>
-                  <circle cx="110" cy="96" r="1.5" opacity="0.7"/>
-                  <circle cx="496" cy="92" r="1.8" opacity="0.75"/>
+                  <circle class="night-star" style="animation-delay:0s;" cx="72" cy="48" r="2.2"/>
+                  <circle class="night-star" style="animation-delay:0.9s;" cx="158" cy="30" r="1.9"/>
+                  <circle class="night-star" style="animation-delay:1.7s;" cx="242" cy="64" r="2.6"/>
+                  <circle class="night-star" style="animation-delay:0.4s;" cx="338" cy="36" r="1.8"/>
+                  <circle class="night-star" style="animation-delay:2.1s;" cx="442" cy="52" r="2.5"/>
+                  <circle class="night-star" style="animation-delay:1.3s;" cx="520" cy="38" r="2.1"/>
+                  <circle class="night-star" style="animation-delay:2.6s;" cx="110" cy="96" r="1.6"/>
+                  <circle class="night-star" style="animation-delay:0.7s;" cx="496" cy="92" r="1.9"/>
                 </g>
               </svg>
+              <div class="scene-fx-layer" id="sceneFxLayer"></div>
             </div>
 
             <div class="scene-item-bar" id="sceneItemBar">
@@ -2398,19 +2585,123 @@
       });
     }
 
-    /* Module 5: Unslopped 3D Chibi Garden (Real Drag-Drop + Item Toolbar + 8 Unlockable Stickers + 3 Moods + Tidy) */
+    /* Module 5: Unslopped 3D Chibi Garden (Living Atmosphere + Magic Touch + Bubbles + Real Drag-Drop + Cutout Fox) */
     const SCENE_ITEMS = [
-      { id:'fox',    name:'Cáo Nhỏ',  unlocked:true,  placed:true,  cost:0, x:14, y:56, flip:false, scale:1, img:'assets/chibi_fox_day.jpg',           isRound:true,  clip:'c_word1.mp3' },
-      { id:'apple',  name:'Quả táo',  unlocked:true,  placed:true,  cost:0, x:43, y:64, flip:false, scale:1, img:'../../assets/illustrations/card35.webp', isRound:false, clip:'a_word0.mp3' },
-      { id:'goat',   name:'Bạn Dê',   unlocked:true,  placed:true,  cost:0, x:70, y:54, flip:false, scale:1, img:'../../assets/illustrations/card4.webp',  isRound:false, clip:'ee_word0.mp3' },
-      { id:'flower', name:'Hoa Vàng', unlocked:true,  placed:false, cost:0, x:28, y:68, flip:false, scale:1, img:'../../assets/illustrations/card13.webp', isRound:false, clip:'h_word0.mp3' },
-      { id:'cat',    name:'Bạn Mèo',  unlocked:false, placed:false, cost:3, x:58, y:66, flip:false, scale:1, img:'../../assets/illustrations/card5.webp',  isRound:false, clip:'m_word0.mp3' },
-      { id:'star',   name:'Ngôi Sao', unlocked:false, placed:false, cost:3, x:22, y:18, flip:false, scale:1, img:'../../assets/illustrations/card21.webp', isRound:false, clip:'s_word0.mp3' },
-      { id:'sheep',  name:'Bạn Cừu',  unlocked:false, placed:false, cost:4, x:76, y:66, flip:false, scale:1, img:'../../assets/illustrations/card33.webp', isRound:false, clip:'uw_word0.mp3' },
-      { id:'bee',    name:'Bạn Ong',  unlocked:false, placed:false, cost:4, x:68, y:20, flip:false, scale:1, img:'../../assets/illustrations/card1.webp',  isRound:false, clip:'o_word0.mp3' }
+      { id:'fox',    name:'Cáo Nhỏ',  unlocked:true,  placed:true,  cost:0, x:14, y:56, flip:false, scale:1, idle:'breathe', img:'assets/chibi_fox_transparent.png',       isRound:false, clip:'c_word1.mp3' },
+      { id:'apple',  name:'Quả táo',  unlocked:true,  placed:true,  cost:0, x:43, y:64, flip:false, scale:1, idle:'none',    img:'../../assets/illustrations/card35.webp', isRound:false, clip:'a_word0.mp3' },
+      { id:'goat',   name:'Bạn Dê',   unlocked:true,  placed:true,  cost:0, x:70, y:54, flip:false, scale:1, idle:'breathe', img:'../../assets/illustrations/card4.webp',  isRound:false, clip:'ee_word0.mp3' },
+      { id:'flower', name:'Hoa Vàng', unlocked:true,  placed:false, cost:0, x:28, y:68, flip:false, scale:1, idle:'sway',    img:'../../assets/illustrations/card13.webp', isRound:false, clip:'h_word0.mp3' },
+      { id:'cat',    name:'Bạn Mèo',  unlocked:false, placed:false, cost:3, x:58, y:66, flip:false, scale:1, idle:'breathe', img:'../../assets/illustrations/card5.webp',  isRound:false, clip:'m_word0.mp3' },
+      { id:'star',   name:'Ngôi Sao', unlocked:false, placed:false, cost:3, x:22, y:18, flip:false, scale:1, idle:'twinkle', img:'../../assets/illustrations/card21.webp', isRound:false, clip:'s_word0.mp3' },
+      { id:'sheep',  name:'Bạn Cừu',  unlocked:false, placed:false, cost:4, x:76, y:66, flip:false, scale:1, idle:'breathe', img:'../../assets/illustrations/card33.webp', isRound:false, clip:'uw_word0.mp3' },
+      { id:'bee',    name:'Bạn Ong',  unlocked:false, placed:false, cost:4, x:68, y:20, flip:false, scale:1, idle:'hover',   img:'../../assets/illustrations/card1.webp',  isRound:false, clip:'o_word0.mp3' }
     ];
     let selectedSceneId = null;
     let sceneMood = 'day';
+
+    function spawnGardenSparkles(px, py, count = 6, palette) {
+      const fx = document.getElementById('sceneFxLayer');
+      if (!fx) return;
+      const ring = document.createElement('div');
+      ring.className = 'fx-ring';
+      ring.style.left = px + 'px'; ring.style.top = py + 'px';
+      fx.appendChild(ring);
+      setTimeout(() => ring.remove(), 580);
+
+      const cols = palette || (sceneMood === 'night' ? ['#FFF59D', '#FFE082', '#93C5FD'] : ['#FBBF24', '#FF7849', '#38BDF8', '#34D399']);
+      for (let i = 0; i < count; i++) {
+        const ang = (Math.PI * 2 * i) / count + (Math.random() * 0.4 - 0.2);
+        const dist = 24 + Math.random() * 30;
+        const p = document.createElement('div');
+        p.className = 'fx-particle';
+        p.style.left = px + 'px'; p.style.top = py + 'px';
+        p.style.setProperty('--dx', Math.round(Math.cos(ang) * dist) + 'px');
+        p.style.setProperty('--dy', Math.round(Math.sin(ang) * dist) + 'px');
+        const col = cols[i % cols.length];
+        p.innerHTML = `<svg width="10" height="10" viewBox="0 0 24 24" fill="${col}"><path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z"/></svg>`;
+        fx.appendChild(p);
+        setTimeout(() => p.remove(), 760);
+      }
+    }
+
+    function spawnHeartsOnItem(id, count = 4) {
+      const canvas = document.getElementById('sceneCanvas');
+      const fx = document.getElementById('sceneFxLayer');
+      const el = canvas.querySelector(`.scene-item[data-sid="${id}"]`);
+      if (!el || !fx) return;
+      const cRect = canvas.getBoundingClientRect();
+      const iRect = el.getBoundingClientRect();
+      const cx = iRect.left - cRect.left + iRect.width / 2;
+      const cy = iRect.top - cRect.top + 14;
+      const colors = ['#F45B93', '#FF7849', '#F59E0B'];
+      for (let i = 0; i < count; i++) {
+        const h = document.createElement('div');
+        h.className = 'fx-heart';
+        h.style.left = (cx + (Math.random() * 24 - 12)) + 'px';
+        h.style.top = (cy + (Math.random() * 10 - 5)) + 'px';
+        h.style.animationDelay = (i * 85) + 'ms';
+        h.style.setProperty('--dx', Math.round(Math.random() * 38 - 19) + 'px');
+        h.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="${colors[i % colors.length]}"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+        fx.appendChild(h);
+        setTimeout(() => h.remove(), 1100);
+      }
+    }
+
+    function animateSceneItem(id, cls) {
+      const el = document.querySelector(`#sceneCanvas .scene-item[data-sid="${id}"]`);
+      if (!el) return;
+      el.classList.remove('hop', 'land-bounce');
+      void el.offsetWidth;
+      el.classList.add(cls);
+      setTimeout(() => el.classList.remove(cls), 520);
+    }
+
+    function loveSceneItem(id) {
+      playSfx('sfx_star_pop.wav', 0.65);
+      animateSceneItem(id, 'hop');
+      spawnHeartsOnItem(id, 5);
+    }
+
+    function handleSceneBackdropTap(e) {
+      if (e.target.closest('.scene-item') || e.target.closest('.garden-bubble')) return;
+      const canvas = document.getElementById('sceneCanvas');
+      const rect = canvas.getBoundingClientRect();
+      spawnGardenSparkles(e.clientX - rect.left, e.clientY - rect.top, 6);
+      playSfx('sfx_star_pop.wav', 0.4);
+      if (selectedSceneId !== null) selectSceneItem(null);
+    }
+
+    function launchGardenBubbles() {
+      const canvas = document.getElementById('sceneCanvas');
+      if (!canvas) return;
+      playSfx('sfx_whoosh_page.wav', 0.5);
+      document.getElementById('sceneCoachNote').textContent = 'Chạm vào những quả bong bóng đang bay để làm vỡ nhé';
+      for (let i = 0; i < 7; i++) {
+        setTimeout(() => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'garden-bubble';
+          const size = 38 + Math.floor(Math.random() * 20);
+          b.style.width = size + 'px';
+          b.style.height = size + 'px';
+          b.style.left = (10 + Math.random() * 78) + '%';
+          b.style.bottom = '12px';
+          b.style.setProperty('--dur', (5.4 + Math.random() * 2.2).toFixed(1) + 's');
+          b.style.setProperty('--sway', Math.round((Math.random() * 44) - 22) + 'px');
+          b.setAttribute('aria-label', 'Bong bóng xà phòng');
+          b.onclick = ev => {
+            ev.stopPropagation();
+            const cRect = canvas.getBoundingClientRect();
+            const bRect = b.getBoundingClientRect();
+            spawnGardenSparkles(bRect.left - cRect.left + bRect.width / 2, bRect.top - cRect.top + bRect.height / 2, 7, ['#93C5FD', '#F9A8D4', '#FDE68A', '#6EE7B7']);
+            playSfx('sfx_star_pop.wav', 0.72);
+            b.remove();
+          };
+          canvas.appendChild(b);
+          setTimeout(() => { if (b.parentNode) b.remove(); }, 8000);
+        }, i * 220);
+      }
+    }
 
     function setSceneMood(mood) {
       sceneMood = mood;
@@ -2447,16 +2738,17 @@
       const bar = document.getElementById('sceneItemBar');
       const it = SCENE_ITEMS.find(x => x.id === selectedSceneId && x.placed);
       if (!it) {
-        bar.innerHTML = '<div class="scene-sel-info">Kéo thả vật phẩm đặt quanh Khu Vườn, chạm vào để nghe tên hoặc chỉnh cỡ</div>';
+        bar.innerHTML = '<div class="scene-sel-info">Chạm bầu trời tạo sao lấp lánh, kéo thả hoặc chạm bạn thú để chơi cùng</div>';
         return;
       }
       const sizeLabel = it.scale < 0.95 ? 'Nhỏ' : it.scale > 1.05 ? 'To' : 'Vừa';
       bar.innerHTML = `
         <div class="scene-sel-info">
-          <img src="${it.img}" alt="${it.name}" style="${it.isRound ? 'border-radius:999px;object-fit:cover;' : ''}" />
+          <img src="${it.img}" alt="${it.name}" />
           <span>${it.name}</span>
         </div>
         <div class="scene-sel-actions">
+          <button class="scene-mini-btn" onclick="loveSceneItem('${it.id}')">Thả tim</button>
           <button class="scene-mini-btn" onclick="playSceneItemVoice('${it.id}')">Nghe tên</button>
           <button class="scene-mini-btn" onclick="flipSceneItem('${it.id}')">Lật hướng</button>
           <button class="scene-mini-btn" onclick="cycleSceneItemSize('${it.id}')">Cỡ: ${sizeLabel}</button>
@@ -2520,9 +2812,21 @@
           el.onpointerup = null;
           el.onpointercancel = null;
           selectedSceneId = it.id;
-          if (moved) playSfx('sfx_place_item.wav', 0.75);
-          else playSceneItemVoice(it.id);
           renderScene();
+          if (moved) {
+            playSfx('sfx_place_item.wav', 0.75);
+            animateSceneItem(it.id, 'land-bounce');
+            const cRect = canvas.getBoundingClientRect();
+            const newEl = canvas.querySelector(`.scene-item[data-sid="${it.id}"]`);
+            if (newEl) {
+              const iRect = newEl.getBoundingClientRect();
+              spawnGardenSparkles(iRect.left - cRect.left + iRect.width / 2, iRect.bottom - cRect.top - 8, 5);
+            }
+          } else {
+            playSceneItemVoice(it.id);
+            animateSceneItem(it.id, 'hop');
+            spawnHeartsOnItem(it.id, 3);
+          }
         };
       };
     }
@@ -2542,7 +2846,7 @@
       SCENE_ITEMS.forEach(it => {
         const card = document.createElement('button');
         card.type = 'button';
-        card.className = `sticker-card${it.placed ? ' placed' : ''}${!it.unlocked ? ' locked' : ''}${it.isRound ? ' round-thumb' : ''}`;
+        card.className = `sticker-card${it.placed ? ' placed' : ''}${!it.unlocked ? ' locked' : ''}`;
         const badgeText = !it.unlocked ? `Mở · ${it.cost} sao` : (it.placed ? 'Đang đặt' : 'Đặt vào vườn');
         card.innerHTML = `<img src="${it.img}" alt="${it.name}" /><span class="sticker-name">${it.name}</span><span class="sticker-badge">${badgeText}</span>`;
         card.onclick = () => {
@@ -2557,6 +2861,8 @@
               burstConfetti();
               document.getElementById('sceneCoachNote').textContent = `Đã mở khóa ${it.name} và đặt vào Khu Vườn`;
               renderScene();
+              animateSceneItem(it.id, 'hop');
+              spawnHeartsOnItem(it.id, 4);
             } else {
               playSfx('sfx_wrong_soft.wav', 0.7);
               document.getElementById('sceneCoachNote').textContent = `Cần ${it.cost} sao để mở ${it.name}, bé chơi thêm ở Học chữ hoặc Toán nhé`;
@@ -2567,16 +2873,19 @@
           selectedSceneId = it.placed ? it.id : (selectedSceneId === it.id ? null : selectedSceneId);
           playSfx('sfx_place_item.wav', 0.75);
           renderScene();
+          if (it.placed) animateSceneItem(it.id, 'hop');
         };
         inv.appendChild(card);
 
         if (it.placed) {
           const el = document.createElement('div');
-          el.className = `scene-item${it.isRound ? ' round-token' : ''}${selectedSceneId === it.id ? ' selected' : ''}`;
+          const idleCls = it.idle && it.idle !== 'none' ? ` idle-${it.idle}` : '';
+          el.className = `scene-item${idleCls}${selectedSceneId === it.id ? ' selected' : ''}`;
+          el.dataset.sid = it.id;
           el.style.left = it.x + '%';
           el.style.top = it.y + '%';
           const sx = (it.flip ? -1 : 1) * it.scale;
-          el.innerHTML = `<img src="${it.img}" alt="${it.name}" style="transform:scale(${sx}, ${it.scale});" />`;
+          el.innerHTML = `<div class="scene-item-inner"><img src="${it.img}" alt="${it.name}" style="transform:scale(${sx}, ${it.scale});" /></div>`;
           attachSceneDrag(el, it, canvas);
           canvas.appendChild(el);
         }

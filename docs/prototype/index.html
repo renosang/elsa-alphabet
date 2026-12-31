@@ -266,11 +266,125 @@
     @keyframes gentleShake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 
     .sky-arena {
-      position: relative; flex: 1; min-height: 350px; border-radius: var(--r-xl); overflow: hidden;
-      background: linear-gradient(180deg, #CFE8FF 0%, #EBF5FF 65%, #FFFBF2 100%);
-      box-shadow: var(--shadow-soft); display: flex; flex-direction: column; justify-content: space-between; padding: 18px; color: var(--ink-1);
+      position: relative; flex: 1; min-height: 360px; border-radius: var(--r-xl); overflow: hidden;
+      background: linear-gradient(180deg, #E6F3FF 0%, #F4F9FF 68%, #FBFDF8 100%);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft); display: flex; flex-direction: column; justify-content: space-between;
+      gap: 16px; padding: 20px; color: var(--ink-1);
     }
-    .sky-stage { position: relative; flex: 1; min-height: 210px; }
+    .device-frame.phone .sky-arena { padding: 16px; gap: 12px; }
+    .sky-scenery {
+      position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .sky-arena > *:not(.sky-scenery) { position: relative; z-index: 1; }
+
+    .words-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .mode-segment {
+      display: inline-flex; background: rgba(255, 255, 255, 0.85); padding: 4px;
+      border-radius: 14px; border: 1px solid var(--border-soft); gap: 4px; flex-wrap: wrap;
+    }
+    .mode-tab {
+      border: none; background: transparent; color: var(--ink-2); font-family: var(--font);
+      font-size: 13px; font-weight: 700; padding: 8px 14px; border-radius: 10px; cursor: pointer;
+      min-height: 36px; transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .mode-tab.active { background: var(--sky); color: #FFFFFF; }
+    .device-frame.phone .mode-tab { font-size: 12px; padding: 8px 10px; }
+
+    .listen-only-btn {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px;
+      border-radius: 12px; border: 1px solid var(--border-soft); background: #FFFFFF;
+      color: var(--ink-2); font-family: var(--font); font-size: 13px; font-weight: 700;
+      cursor: pointer; transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .listen-only-btn.on { background: var(--sky-soft); border-color: rgba(59, 130, 246, 0.35); color: #1D4ED8; }
+
+    .words-prompt-card {
+      background: #FFFFFF; border: 1px solid var(--border-soft); border-radius: 16px;
+      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      box-shadow: 0 4px 14px rgba(31, 52, 88, 0.05);
+    }
+    .device-frame.phone .words-prompt-card { flex-wrap: wrap; padding: 12px; gap: 12px; }
+    .words-prompt-main { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 0; }
+    .words-word-trigger {
+      display: flex; align-items: center; gap: 12px; background: #FAFBFD;
+      border: 1px solid var(--border-soft); border-radius: 14px; padding: 8px 14px;
+      cursor: pointer; text-align: left; font-family: var(--font);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .words-word-trigger:hover { background: var(--sky-soft); border-color: rgba(59, 130, 246, 0.25); }
+    .words-word-img { width: 64px; height: 64px; object-fit: contain; flex-shrink: 0; }
+    .device-frame.phone .words-word-img { width: 52px; height: 52px; }
+    .words-target-word { font-size: 24px; font-weight: 700; color: var(--ink-1); line-height: 1.2; }
+    .device-frame.phone .words-target-word { font-size: 20px; }
+    .words-sub-meta { font-size: 13px; font-weight: 600; color: var(--ink-2); margin-top: 2px; }
+    .word-blank-slot {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 34px;
+      padding: 0 6px; margin: 0 2px; border-radius: 8px; vertical-align: middle;
+      background: #FFF7DF; border: 2px dashed #D97706; color: #B45309; font-size: 20px; font-weight: 700;
+    }
+    .word-blank-slot.filled {
+      background: var(--mint-soft); border: 2px solid var(--mint); color: #15803D;
+    }
+    .words-group-chip {
+      display: inline-flex; align-items: center; font-size: 12px; font-weight: 700;
+      color: #1D4ED8; background: var(--sky-soft); padding: 4px 10px; border-radius: 8px; margin-bottom: 4px;
+    }
+
+    .sky-stage {
+      position: relative; flex: 1; min-height: 200px; display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; justify-items: center;
+      gap: 16px; padding: 8px 12px;
+    }
+    .device-frame.phone .sky-stage {
+      grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 4px;
+    }
+    .star-choice {
+      position: relative; width: 128px; height: 128px; border: none; background: transparent;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      padding: 0; font-family: var(--font);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease;
+      animation: starEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .device-frame.phone .star-choice { width: 112px; height: 112px; }
+    .star-choice:nth-child(2), .star-choice:nth-child(4) { margin-top: 28px; }
+    .device-frame.phone .star-choice:nth-child(2), .device-frame.phone .star-choice:nth-child(4) { margin-top: 0; }
+    .star-choice:hover:not(.locked-star) { transform: translateY(-3px); }
+    .star-choice:active:not(.locked-star) { transform: scale(0.95); }
+    .star-choice.locked-star { opacity: 0.58; pointer-events: none; }
+    .star-choice svg.star-shape {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      filter: drop-shadow(0 6px 12px rgba(30, 52, 90, 0.10));
+      transition: filter 0.15s ease;
+    }
+    .star-choice .star-fill { fill: #FFFBF0; stroke: #E5B94C; stroke-width: 3; transition: fill 0.15s ease, stroke 0.15s ease; }
+    .star-choice.correct .star-fill { fill: #E7F8F0; stroke: #22B573; }
+    .star-choice.correct { transform: scale(1.06); }
+    .star-choice.wrong .star-fill { fill: #FFF0E5; stroke: #FF7849; }
+    .star-choice.wrong { animation: gentleShake 0.3s ease; }
+    .star-choice-label {
+      position: relative; z-index: 1; font-size: 26px; font-weight: 700; color: var(--ink-1);
+      line-height: 1; margin-top: 6px; user-select: none;
+    }
+    .star-choice.correct .star-choice-label { color: #15803D; }
+    .star-choice.wrong .star-choice-label { color: #C2410C; }
+    @keyframes starEnter { from { opacity: 0; transform: translateY(8px) scale(0.92); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    .session-stars-pill {
+      display: inline-flex; align-items: center; gap: 6px; background: #FFFFFF;
+      border: 1px solid var(--border-soft); padding: 6px 12px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; color: var(--ink-1); font-variant-numeric: tabular-nums;
+      min-height: 40px;
+    }
+    .mini-star-dots { display: inline-flex; align-items: center; gap: 3px; }
+    .words-complete-card {
+      flex: 1; background: #FFFFFF; border: 1px solid var(--border-soft); border-radius: 20px;
+      padding: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 16px; text-align: center; box-shadow: var(--shadow-soft);
+    }
+
     .star-bubble {
       position: absolute; min-width: 80px; height: 80px; padding: 0 14px; border-radius: 26px;
       background: linear-gradient(160deg, #FFFFFF 0%, #FFF8E1 100%);
@@ -294,7 +408,20 @@
     .pill-toggle { padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--border-soft); background: #FAFBFD; font-family: var(--font); font-size: 13px; font-weight: 700; cursor: pointer; color: var(--ink-2); }
     .pill-toggle.on { background: var(--sky-soft); border-color: var(--sky); color: var(--sky); }
 
-    .target-char { background: #FFE8A3; color: #9A3412; padding: 0 6px; border-radius: 8px; border-bottom: 3px solid #F59E0B; }
+    .target-char { background: #FFE8A3; color: #9A3412; padding: 0 2px; margin: 0 1px; border-radius: 6px; border-bottom: 3px solid #F59E0B; }
+    .focus-letter-pill { display: inline-block; color: #E04F1F; background: #FFF0E8; border: 2px solid #FFBEA6; padding: 2px 12px; border-radius: 14px; font-weight: 700; margin: 0 4px; }
+    .opt-card.locked-choice { opacity: 0.55; pointer-events: none; }
+    .stepper-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; background: #FFFFFF; padding: 10px 14px; border-radius: 18px; box-shadow: var(--shadow-soft); }
+    .step-pill { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--ink-3); }
+    .step-pill.active { color: var(--sky); }
+    .step-pill.done { color: var(--mint); }
+    .step-num { width: 24px; height: 24px; border-radius: 999px; background: #EEF2F7; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
+    .step-pill.active .step-num { background: var(--sky); color: #FFFFFF; }
+    .step-pill.done .step-num { background: var(--mint); color: #FFFFFF; }
+    .trace-canvas-wrap { position: relative; width: 100%; height: 196px; border-radius: 20px; background: #FAFBFD; border: 2px dashed #CBD5E1; overflow: hidden; touch-action: none; }
+    .trace-guide { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 112px; font-weight: 700; color: rgba(59, 130, 246, 0.14); pointer-events: none; user-select: none; letter-spacing: 12px; }
+    .trace-canvas { position: relative; z-index: 2; width: 100%; height: 100%; cursor: crosshair; }
+    .stage-quest-card { background: linear-gradient(135deg, #FFF9EA 0%, #FFFFFF 100%); border-radius: var(--r-xl); padding: 16px; box-shadow: var(--shadow-soft); display: flex; flex-direction: column; gap: 8px; }
     .listen-dots { display: flex; gap: 8px; margin-top: 6px; }
     .listen-dot { width: 28px; height: 9px; border-radius: 999px; background: #E5ECF5; }
     .listen-dot.filled { background: var(--mint); }
@@ -455,73 +582,132 @@
       <div class="app-viewport hidden" id="screen-alphabet">
         <div class="app-topbar">
           <button class="btn-clay soft" style="min-height:42px;padding:6px 14px;font-size:14px;" onclick="showScreen('home')">← Trang chủ</button>
-          <div class="brand-title">Module 1 · 29 Chữ cái (6 Chặng Làng Chibi)</div>
-          <button class="btn-clay coral" style="min-height:42px;padding:6px 14px;font-size:14px;" onclick="openLesson('t', true)">Học tiếp T t</button>
+          <div class="brand-title">Bảng 29 chữ cái</div>
+          <span class="star-pill" style="cursor:default;">4/29 chữ · 1/6 quà</span>
         </div>
         <div class="alpha-body">
           <div id="alphabetContainer" style="display:flex;flex-direction:column;gap:14px;"></div>
-          <div class="tablet-preview-panel">
-            <div style="display:flex;align-items:center;gap:10px;">
-              <div class="mascot-avatar"><img src="assets/chibi_fox_day.jpg" alt="Cáo Nhỏ" /></div>
-              <div><div class="brand-title" style="font-size:15px;">Trợ giảng Cáo Nhỏ</div><div class="brand-sub" id="previewStatusTag">Bài mới · 3 lượt</div></div>
+          <div style="display:flex;flex-direction:column;gap:14px;position:sticky;top:4px;">
+            <div class="tablet-preview-panel" style="position:static;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <div class="mascot-avatar"><img src="assets/chibi_fox_day.jpg" alt="Cáo Nhỏ" /></div>
+                  <div><div class="brand-title" style="font-size:15px;">Cáo Nhỏ gợi ý</div><div class="brand-sub" id="previewStatusTag">Bài mới · 3 lượt</div></div>
+                </div>
+                <button class="audio-pulse-btn" style="width:42px;height:42px;" onclick="playPreviewSound()" title="Nghe nhanh âm chữ">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                </button>
+              </div>
+              <div style="background:var(--sky-soft);border-radius:18px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;" onclick="playPreviewSound()">
+                <div style="font-size:38px;font-weight:700;color:var(--sky);" id="previewLetter">T t</div>
+                <img id="previewImg" src="../../assets/illustrations/card22.webp" style="width:104px;height:104px;object-fit:contain;" />
+                <div class="brand-title" id="previewWord">con tôm</div>
+                <div class="brand-sub" id="previewWord2" style="font-size:12px;">Ví dụ 2: con thỏ</div>
+              </div>
+              <button class="btn-clay coral" style="width:100%;" id="previewStartBtn" onclick="openLesson(selectedAlphaKey, !completedKeys.has(selectedAlphaKey))">Học chữ T t ngay</button>
             </div>
-            <div style="background:var(--sky-soft);border-radius:18px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:8px;">
-              <div style="font-size:38px;font-weight:700;color:var(--sky);" id="previewLetter">T t</div>
-              <img id="previewImg" src="../../assets/illustrations/card22.webp" style="width:110px;height:110px;object-fit:contain;" />
-              <div class="brand-title" id="previewWord">con tôm</div>
+            <div class="stage-quest-card" id="previewStageQuest">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;">
+                <span style="color:#A16207;" id="previewStageName">Chặng 1 · Đồi Nắng Mai</span>
+                <span style="color:var(--coral);" id="previewStageCount">1/5 chữ</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill" id="previewStageBar" style="width:20%;"></div></div>
+              <div class="brand-sub" style="font-size:12px;" id="previewStageReward">Hoàn thành chặng để mở: Nhà Nấm Pastel</div>
             </div>
-            <button class="btn-clay coral" style="width:100%;" id="previewStartBtn" onclick="openLesson(selectedAlphaKey, !completedKeys.has(selectedAlphaKey))">Học chữ T t ngay</button>
           </div>
         </div>
       </div>
 
-      <!-- ===================== LESSON (STEP 1 & 2) ===================== -->
+      <!-- ===================== LESSON (STEP 1: LISTEN + TRACE + 2 EXAMPLES & STEP 2: GAME) ===================== -->
       <div class="app-viewport hidden" id="screen-lesson">
         <div class="app-topbar">
           <button class="btn-clay soft" style="min-height:42px;padding:6px 14px;font-size:14px;" onclick="showScreen('alphabet')">← Bảng chữ cái</button>
-          <div style="display:flex;gap:6px;">
-            <button class="pill-toggle on" id="modeNewBtn" onclick="openLesson('t', true)">Học mới (3 lượt · 2s)</button>
-            <button class="pill-toggle" id="modeRevBtn" onclick="openLesson('a', false)">Ôn tập (Mở sau lượt 1)</button>
+          <div class="stepper-row" style="flex:1;max-width:460px;">
+            <div class="step-pill active" id="stPill1"><span class="step-num">1</span>Nghe mẫu</div>
+            <div class="step-pill" id="stPill2"><span class="step-num">2</span>Tìm chữ</div>
+            <div class="step-pill" id="stPill3"><span class="step-num">3</span>Nhận quà</div>
           </div>
+          <button class="pill-toggle" id="modeSwitchCompact" onclick="toggleLessonDemoMode()" title="Đổi nhanh chế độ thử">Đang: Học mới</button>
         </div>
-        <div class="split-stage" id="lessonStep1">
-          <div class="clay-card" onclick="playWordAudio()" style="cursor:pointer;">
-            <div style="display:flex;align-items:center;gap:24px;">
-              <div style="font-size:68px;font-weight:700;color:var(--sky);" id="lessonBigLetter">T t</div>
-              <img id="lessonImg" src="../../assets/illustrations/card22.webp" style="width:150px;height:150px;object-fit:contain;" />
+
+        <div class="split-stage" id="lessonStep1" style="align-items:stretch;">
+          <!-- Left: Rich Interactive Flashcard (Normal View + Finger Tracing Mode + 2 Word Examples!) -->
+          <div class="clay-card" style="justify-content:space-between;min-height:360px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px;">
+              <div style="display:flex;gap:6px;">
+                <button class="pill-toggle on" id="exBtn0" onclick="switchExample(0)">Ví dụ 1</button>
+                <button class="pill-toggle" id="exBtn1" onclick="switchExample(1)">Ví dụ 2</button>
+              </div>
+              <button class="pill-toggle" id="traceToggleBtn" onclick="toggleTraceMode()">Tập viết tay</button>
             </div>
-            <div style="font-size:28px;font-weight:700;" id="lessonWordHtml">con <span class="target-char">t</span>ôm</div>
+
+            <!-- Standard Letter + Illustration View -->
+            <div id="flashcardNormal" onclick="playWordAudio()" style="cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;padding:8px 0;">
+              <div style="display:flex;align-items:center;justify-content:center;gap:28px;width:100%;">
+                <div style="font-size:78px;font-weight:700;color:var(--sky);line-height:1;" id="lessonBigLetter">T t</div>
+                <img id="lessonImg" src="../../assets/illustrations/card22.webp" style="width:168px;height:168px;object-fit:contain;" />
+              </div>
+              <div style="font-size:30px;font-weight:700;letter-spacing:0.2px;" id="lessonWordHtml">con <span class="target-char">t</span>ôm</div>
+            </div>
+
+            <!-- Interactive Finger-Tracing Pad -->
+            <div id="flashcardTrace" class="hidden" style="width:100%;display:flex;flex-direction:column;gap:10px;align-items:center;">
+              <div class="trace-canvas-wrap">
+                <div class="trace-guide" id="traceGuideText">T t</div>
+                <canvas class="trace-canvas" id="traceCanvas" width="420" height="196"></canvas>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;width:100%;">
+                <span class="brand-sub" style="font-size:13px;">Dùng ngón tay hoặc chuột tô theo nét chữ mờ nhé!</span>
+                <button class="pill-toggle" onclick="clearTraceCanvas()">Viết lại</button>
+              </div>
+            </div>
+
+            <div style="font-size:13px;font-weight:600;color:var(--ink-3);" id="flashcardHintFooter">Chạm vào tranh hoặc từ để nghe phát âm chuẩn</div>
           </div>
-          <div style="display:flex;flex-direction:column;gap:14px;">
-            <div style="display:flex;align-items:center;justify-content:space-between;">
-              <h1 style="font-size:24px;font-weight:700;" id="lessonHeadline">Mình cùng học chữ T nhé</h1>
+
+          <!-- Right: Fox Coach + Audio Controls + Play Unlock -->
+          <div style="display:flex;flex-direction:column;gap:16px;justify-content:center;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <h1 style="font-size:26px;font-weight:700;line-height:1.2;" id="lessonHeadline">Mình cùng học chữ T nhé</h1>
               <button class="audio-pulse-btn" id="mainSpeakerBtn" onclick="startListenSequence()">
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
               </button>
             </div>
             <div class="mascot-coach">
               <img src="assets/chibi_fox_day.jpg" alt="Cáo Nhỏ" />
-              <div>
+              <div style="flex:1;">
                 <div style="font-size:14px;font-weight:700;" id="listenStatusText">Bấm loa xanh để nghe 3 lượt nhé!</div>
                 <div class="listen-dots"><span class="listen-dot" id="dot1"></span><span class="listen-dot" id="dot2"></span><span class="listen-dot" id="dot3"></span></div>
               </div>
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-              <button class="btn-clay soft" style="font-size:14px;" onclick="playPhonemeOnce()" id="btnListenLetterLabel">Nghe chữ T</button>
-              <button class="btn-clay soft" style="font-size:14px;" onclick="playWordAudio()" id="btnListenWordLabel">Nghe "con tôm"</button>
+              <button class="btn-clay soft" style="font-size:14px;" onclick="playPhonemeOnce()">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--sky)" stroke-width="2.3"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                <span id="btnListenLetterLabel">Nghe chữ T</span>
+              </button>
+              <button class="btn-clay soft" style="font-size:14px;" onclick="playWordAudio()">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--sky)" stroke-width="2.3"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                <span id="btnListenWordLabel">Nghe "con tôm"</span>
+              </button>
             </div>
-            <button class="btn-clay locked" style="width:100%;" id="startGameBtn" onclick="enterLessonStep2()"><span id="startGameLabel">Đã nghe 0/3 lần · Mở sau 3 lượt</span></button>
+            <button class="btn-clay locked" style="width:100%;min-height:56px;" id="startGameBtn" onclick="enterLessonStep2()"><span id="startGameLabel">Đã nghe 0/3 lần · Mở sau 3 lượt</span></button>
           </div>
         </div>
         <div class="split-stage hidden" id="lessonStep2">
           <div class="clay-card">
             <div style="font-size:13px;font-weight:700;color:var(--sky);">TRÒ CHƠI BƯỚC 2 · TÌM CHỮ ĐÚNG</div>
-            <img id="step2Img" src="../../assets/illustrations/card22.webp" style="width:130px;height:130px;object-fit:contain;" />
-            <div style="font-size:26px;font-weight:700;" id="step2Prompt">Con tìm chữ T t nào!</div>
+            <img id="step2Img" src="../../assets/illustrations/card22.webp" style="width:140px;height:140px;object-fit:contain;cursor:pointer;" onclick="playStep2Prompt()" />
+            <div style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;">
+              <div style="font-size:26px;font-weight:700;" id="step2Prompt">Con tìm chữ <span class="focus-letter-pill">T t</span> nào!</div>
+              <button class="audio-pulse-btn" id="step2SpeakerBtn" style="width:50px;height:50px;" onclick="playStep2Prompt()" title="Nghe lại câu hỏi">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              </button>
+            </div>
           </div>
           <div style="display:flex;flex-direction:column;gap:14px;">
             <div class="options-grid" id="step2Options"></div>
-            <div class="mascot-coach"><img src="assets/chibi_fox_day.jpg" /><div style="font-size:14px;font-weight:700;" id="step2FeedbackText">Chạm vào thẻ chữ đúng để nhận quà cho Khu Vườn nhé!</div></div>
+            <div class="mascot-coach" style="cursor:pointer;" onclick="playStep2Prompt()"><img src="assets/chibi_fox_day.jpg" /><div style="font-size:14px;font-weight:700;flex:1;" id="step2FeedbackText">Nghe cô đọc rồi chạm vào chữ đúng nhé!</div></div>
+            <button class="btn-clay coral hidden" id="step2NextBtn" onclick="showScreen('alphabet')" style="width:100%;">Hoàn thành · Về Bảng chữ cái →</button>
           </div>
         </div>
       </div>
@@ -529,25 +715,80 @@
       <!-- ===================== MODULE 2: WORDS & BRIGHT SKY STARS ===================== -->
       <div class="app-viewport hidden" id="screen-words">
         <div class="app-topbar">
-          <button class="btn-clay soft" style="min-height:42px;padding:6px 14px;font-size:14px;" onclick="showScreen('home')">← Trang chủ</button>
-          <div class="brand-title">Module 2 · Học từ &amp; Hái Sao Chữ</div>
-          <div class="star-pill" style="cursor:default;">Điểm: <span id="meteorScore">0</span></div>
-        </div>
-        <div class="sky-arena">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
-            <div style="display:flex;align-items:center;gap:12px;">
-              <button class="audio-pulse-btn" style="width:48px;height:48px;" onclick="playMeteorTarget()">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-              </button>
-              <div>
-                <div style="font-size:12px;color:var(--sky);font-weight:700;">CHẠM NGÔI SAO CHỨA CHỮ ĐÚNG:</div>
-                <div style="font-size:22px;font-weight:700;" id="meteorTargetText">Chữ A a (quả táo)</div>
-              </div>
-            </div>
-            <button class="btn-clay coral" style="min-height:42px;padding:6px 14px;font-size:14px;" onclick="spawnMeteorWave()">Thả sao mới</button>
+          <button class="btn-clay soft" style="min-height:44px;padding:8px 16px;font-size:14px;" onclick="showScreen('home')">← Trang chủ</button>
+          <div class="brand-title">Hái sao chữ</div>
+          <div class="session-stars-pill" aria-label="Tiến độ phiên 5 sao">
+            <div class="mini-star-dots" id="wordsStarDots"></div>
+            <span id="wordsSessionCount">0/5 sao</span>
           </div>
-          <div class="sky-stage" id="meteorSky"></div>
-          <div style="background:rgba(255,255,255,0.92);padding:10px 14px;border-radius:14px;font-size:14px;font-weight:700;text-align:center;" id="meteorStatus">Chạm đúng ngôi sao để sưu tầm bạn Thú Chibi!</div>
+        </div>
+
+        <div class="words-toolbar">
+          <div class="mode-segment" role="tablist" aria-label="Chế độ chơi">
+            <button class="mode-tab active" data-wmode="stars" onclick="setWordsMode('stars')">Hái sao chữ</button>
+            <button class="mode-tab" data-wmode="fill" onclick="setWordsMode('fill')">Ghép chữ vào từ</button>
+            <button class="mode-tab" data-wmode="confuse" onclick="setWordsMode('confuse')">Chữ dễ nhầm</button>
+          </div>
+          <button class="listen-only-btn" id="listenOnlyToggle" onclick="toggleListenOnly()" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+            <span id="listenOnlyLabel">Chỉ nghe</span>
+          </button>
+        </div>
+
+        <div class="sky-arena">
+          <div class="sky-scenery" aria-hidden="true">
+            <svg viewBox="0 0 960 440" preserveAspectRatio="none" style="width:100%;height:100%;">
+              <g fill="#FFFFFF" opacity="0.72">
+                <ellipse cx="140" cy="84" rx="54" ry="20"/>
+                <ellipse cx="176" cy="76" rx="34" ry="18"/>
+                <ellipse cx="780" cy="70" rx="64" ry="22"/>
+                <ellipse cx="820" cy="64" rx="38" ry="18"/>
+              </g>
+              <path d="M0 378 Q240 332 520 368 T960 356 L960 440 L0 440 Z" fill="#EBF5E8"/>
+              <path d="M0 404 Q320 368 680 398 T960 388 L960 440 L0 440 Z" fill="#E1F0DC"/>
+            </svg>
+          </div>
+
+          <div id="wordsActivePlay" style="display:flex;flex-direction:column;gap:16px;flex:1;">
+            <div class="words-prompt-card">
+              <div class="words-prompt-main">
+                <button class="audio-pulse-btn" id="wordsSpeakerBtn" style="width:56px;height:56px;" onclick="playMeteorTarget()" title="Nghe lại âm mẫu">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                </button>
+                <button class="words-word-trigger" onclick="playMeteorWord()" title="Chạm để nghe tên hình">
+                  <img class="words-word-img" id="meteorWordImg" src="../../assets/illustrations/card35.webp" alt="Hình minh họa từ" />
+                  <div>
+                    <div class="words-group-chip hidden" id="meteorGroupChip">Nhóm A · Ă · Â</div>
+                    <div class="words-target-word" id="meteorTargetText">quả t<span class="target-char">á</span>o</div>
+                    <div class="words-sub-meta" id="meteorTargetSub">Chữ A a · Chạm tranh để nghe từ</div>
+                  </div>
+                </button>
+              </div>
+              <button class="btn-clay soft" style="min-height:44px;padding:8px 14px;font-size:13px;" onclick="spawnMeteorWave()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                Đổi lượt
+              </button>
+            </div>
+
+            <div class="sky-stage" id="meteorSky"></div>
+
+            <div class="mascot-coach">
+              <img src="assets/chibi_fox_day.jpg" alt="Cáo Nhỏ" />
+              <div style="font-size:14px;font-weight:700;color:var(--ink-1);flex:1;" id="meteorStatus">Con nghe loa rồi chạm vào ngôi sao chứa chữ đúng nhé</div>
+            </div>
+          </div>
+
+          <div class="words-complete-card hidden" id="wordsCompleteCard">
+            <img src="assets/chibi_fox_day.jpg" alt="Cáo Nhỏ" style="width:76px;height:76px;border-radius:22px;object-fit:cover;box-shadow:0 8px 20px rgba(31,52,88,0.12);" />
+            <div>
+              <div style="font-size:22px;font-weight:700;color:var(--ink-1);">Hoàn thành 5/5 ngôi sao</div>
+              <div style="font-size:14px;font-weight:600;color:var(--ink-2);margin-top:4px;" id="wordsRewardText">Bé nhận thêm 5 sao và mở Hoa Vàng H cho Khu Vườn của bé</div>
+            </div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+              <button class="btn-clay coral" onclick="restartWordsSession()">Chơi tiếp 5 sao</button>
+              <button class="btn-clay soft" onclick="showScreen('scene')">Xem Khu Vườn</button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -579,7 +820,11 @@
               <button class="opt-card" onclick="answerCompare('=')">=</button>
               <button class="opt-card" onclick="answerCompare('>')">&gt;</button>
             </div>
-            <div class="mascot-coach"><img src="assets/chibi_fox_day.jpg" /><div style="font-size:14px;font-weight:700;" id="mathCompareFeedback">Bên nào có nhiều khối hơn? Chọn dấu &lt;, = hoặc &gt; nhé!</div></div>
+            <div class="mascot-coach" style="cursor:pointer;" onclick="playClip('game_compare.mp3')"><img src="assets/chibi_math_bunny.jpg" alt="Bé Thỏ" /><div style="font-size:14px;font-weight:700;flex:1;" id="mathCompareFeedback">Bé Thỏ hỏi: Bên nào có nhiều khối hơn? Chạm vào Thỏ để nghe lại nhé!</div>
+              <button class="audio-pulse-btn" style="width:42px;height:42px;" onclick="event.stopPropagation();playClip('game_compare.mp3')" title="Nghe Bé Thỏ hướng dẫn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -681,7 +926,7 @@
 
   <script>
     const LESSONS = [
-      { key:'a',upper:'A',lower:'a',word:'quả táo',target:'á',card:35 }, { key:'aw',upper:'Ă',lower:'ă',word:'mặt trăng',target:'ă',card:6 },
+      { key:'a',upper:'A',lower:'a',word:'quả táo',target:'á',card:35,wIdx:0 }, { key:'aw',upper:'Ă',lower:'ă',word:'mặt trăng',target:'ă',card:6,wIdx:1 },
       { key:'aa',upper:'Â',lower:'â',word:'cái cân',target:'â',card:7 }, { key:'b',upper:'B',lower:'b',word:'bánh mì',target:'b',card:8 },
       { key:'c',upper:'C',lower:'c',word:'con cá',target:'c',card:9 },  { key:'d',upper:'D',lower:'d',word:'quả dừa',target:'d',card:10 },
       { key:'dd',upper:'Đ',lower:'đ',word:'cái đèn',target:'đ',card:30 },{ key:'e',upper:'E',lower:'e',word:'xe đạp',target:'e',card:3 },
@@ -701,7 +946,17 @@
     let totalStars = 13, selectedAlphaKey = 't', currentLesson = LESSONS[23], isNewLessonMode = true;
     let listenCount = 0, listenUnlocked = false, seqTimer = null, activeAudio = null, activePaintColor = '#FF7849';
 
-    function addStars(n) { totalStars += n; document.getElementById('globalStars').textContent = totalStars; burstConfetti(); }
+    function playSfx(name, vol = 0.75) {
+      const a = new Audio(`../../assets/sfx/${name}`);
+      a.volume = vol;
+      a.play().catch(() => {});
+    }
+    document.addEventListener('click', e => {
+      if (e.target.closest('button') && !e.target.closest('.opt-card') && !e.target.closest('.star-bubble')) {
+        playSfx('sfx_tap_clay.wav', 0.55);
+      }
+    });
+    function addStars(n) { totalStars += n; document.getElementById('globalStars').textContent = totalStars; playSfx('sfx_confetti_burst.wav', 0.7); burstConfetti(); }
     function burstConfetti() {
       const layer = document.getElementById('confettiLayer');
       const cols = ['#FF7849','#F59E0B','#3B82F6','#22B573','#7C66F5'];
@@ -728,15 +983,16 @@
     }
     function showScreen(name) {
       clearTimeout(seqTimer); if (activeAudio) { activeAudio.pause(); activeAudio = null; }
+      playSfx('sfx_whoosh_page.wav', 0.45);
       ['home','alphabet','lesson','words','math','calc','scene','creative','parent'].forEach(s => {
         document.getElementById(`screen-${s}`).classList.toggle('hidden', s !== name);
       });
       document.querySelectorAll('[data-screen]').forEach(b => b.classList.toggle('active', b.dataset.screen === name));
       if (name==='alphabet') renderAlphabet();
-      if (name==='words') spawnMeteorWave();
-      if (name==='math') initMathCompare();
-      if (name==='calc') spawnCalcQuestion();
-      if (name==='scene') renderScene();
+      if (name==='words') { wordsSessionStars = 0; renderWordsProgress(); spawnMeteorWave(false); playClip('world_words.mp3', () => playMeteorTarget()); }
+      if (name==='math') { initMathCompare(); playClip('game_compare.mp3'); }
+      if (name==='calc') { spawnCalcQuestion(); playClip('game_count.mp3'); }
+      if (name==='scene') { renderScene(); playClip('world_scene.mp3'); }
     }
 
     function renderAlphabet() {
@@ -750,42 +1006,111 @@
         { t:'Chặng 6 · Đỉnh Ngôi Sao', r:'Cây Hoa Sao', items:LESSONS.slice(25,29) }
       ];
       stages.forEach(p => {
+        const doneInStage = p.items.filter(x => completedKeys.has(x.key)).length;
         const b = document.createElement('div'); b.className = 'quest-band';
-        b.innerHTML = `<div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;"><span>${p.t}</span><span style="color:#A16207;background:var(--sunny-soft);padding:3px 10px;border-radius:999px;font-size:12px;">Quà: ${p.r}</span></div><div class="alpha-grid"></div>`;
+        b.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;"><span>${p.t} <span style="color:var(--mint);font-size:12px;margin-left:6px;">${doneInStage}/${p.items.length}</span></span><span style="color:#A16207;background:var(--sunny-soft);padding:3px 10px;border-radius:999px;font-size:12px;">Quà: ${p.r}</span></div><div class="alpha-grid"></div>`;
         const g = b.querySelector('.alpha-grid');
         p.items.forEach(it => {
           const done = completedKeys.has(it.key), next = it.key==='t';
           const tile = document.createElement('button');
           tile.className = `alpha-tile${done?' done':''}${next?' current':''}`;
           tile.innerHTML = `${done?'<span class="tile-badge star">★</span>':''}${next?'<span class="tile-badge next">Tiếp</span>':''}<span style="font-size:18px;font-weight:700;">${it.upper} ${it.lower}</span><img src="../../assets/illustrations/card${it.card}.webp" style="width:40px;height:40px;object-fit:contain;"/><span style="font-size:11px;font-weight:700;color:var(--ink-2);">${it.word}</span>`;
-          tile.onclick = () => { selectedAlphaKey = it.key; updatePreview(it); if (!document.getElementById('deviceFrame').classList.contains('tablet')) openLesson(it.key, !done); };
+          tile.onclick = () => { selectedAlphaKey = it.key; updatePreview(it, p); if (!document.getElementById('deviceFrame').classList.contains('tablet')) openLesson(it.key, !done); };
           g.appendChild(tile);
         });
         c.appendChild(b);
       });
-      updatePreview(LESSONS.find(l => l.key === selectedAlphaKey) || LESSONS[0]);
+      const selItem = LESSONS.find(l => l.key === selectedAlphaKey) || LESSONS[0];
+      const selStage = stages.find(s => s.items.some(x => x.key === selItem.key)) || stages[0];
+      updatePreview(selItem, selStage);
     }
-    function updatePreview(it) {
+    const SECOND_WORDS = { a:{w:'quả cam',c:0}, o:{w:'con bò',c:36}, oo:{w:'con ốc',c:38}, e:{w:'cái kẹo',c:37}, c:{w:'con cáo',c:11}, l:{w:'con lợn',c:17}, t:{w:'con thỏ',c:22}, v:{w:'con vịt',c:26} };
+    let currentExampleIdx = 0, traceMode = false;
+    function playPreviewSound() { playClip(`${selectedAlphaKey}_phoneme.mp3`); }
+    function updatePreview(it, stage) {
       const done = completedKeys.has(it.key);
+      const ex2 = SECOND_WORDS[it.key];
       document.getElementById('previewLetter').textContent = `${it.upper} ${it.lower}`;
       document.getElementById('previewImg').src = `../../assets/illustrations/card${it.card}.webp`;
       document.getElementById('previewWord').textContent = it.word;
+      document.getElementById('previewWord2').textContent = ex2 ? `Ví dụ 2: ${ex2.w}` : 'Bấm loa để nghe phát âm';
       document.getElementById('previewStatusTag').textContent = done ? 'Đã học · Ôn nhanh' : 'Bài mới · 3 lượt';
       document.getElementById('previewStartBtn').textContent = done ? `Ôn nhanh chữ ${it.upper} ${it.lower}` : `Học chữ ${it.upper} ${it.lower} ngay`;
+      if (stage) {
+        const cnt = stage.items.filter(x => completedKeys.has(x.key)).length;
+        document.getElementById('previewStageName').textContent = stage.t;
+        document.getElementById('previewStageCount').textContent = `${cnt}/${stage.items.length} chữ`;
+        document.getElementById('previewStageBar').style.width = Math.round((cnt / stage.items.length) * 100) + '%';
+        document.getElementById('previewStageReward').textContent = `Hoàn thành chặng để mở: ${stage.r}`;
+      }
+    }
+    function toggleLessonDemoMode() {
+      openLesson(currentLesson.key, !isNewLessonMode);
+    }
+    function switchExample(idx) {
+      currentExampleIdx = idx;
+      const ex2 = SECOND_WORDS[currentLesson.key];
+      const word = (idx === 1 && ex2) ? ex2.w : currentLesson.word;
+      const card = (idx === 1 && ex2) ? ex2.c : currentLesson.card;
+      document.getElementById('exBtn0').classList.toggle('on', idx === 0);
+      document.getElementById('exBtn1').classList.toggle('on', idx === 1);
+      document.getElementById('lessonImg').src = `../../assets/illustrations/card${card}.webp`;
+      const pos = word.toLowerCase().indexOf(currentLesson.target.toLowerCase());
+      const fallbackPos = word.toLowerCase().indexOf(currentLesson.lower.toLowerCase());
+      const i = pos >= 0 ? pos : fallbackPos;
+      document.getElementById('lessonWordHtml').innerHTML = i<0 ? word : word.slice(0,i)+`<span class="target-char">${word.slice(i,i+1)}</span>`+word.slice(i+1);
+      document.getElementById('btnListenWordLabel').textContent = `Nghe "${word}"`;
+    }
+    function toggleTraceMode() {
+      traceMode = !traceMode;
+      document.getElementById('traceToggleBtn').classList.toggle('on', traceMode);
+      document.getElementById('flashcardNormal').classList.toggle('hidden', traceMode);
+      document.getElementById('flashcardTrace').classList.toggle('hidden', !traceMode);
+      document.getElementById('traceGuideText').textContent = `${currentLesson.upper} ${currentLesson.lower}`;
+      if (traceMode) initTraceCanvas();
+    }
+    function initTraceCanvas() {
+      const cv = document.getElementById('traceCanvas');
+      const ctx = cv.getContext('2d');
+      ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.strokeStyle = '#FF7849';
+      let drawing = false;
+      const pt = e => {
+        const r = cv.getBoundingClientRect();
+        const cx = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+        const cy = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
+        return { x: cx * (cv.width / r.width), y: cy * (cv.height / r.height) };
+      };
+      cv.onpointerdown = e => { drawing = true; const p = pt(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+      cv.onpointermove = e => { if (!drawing) return; const p = pt(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+      cv.onpointerup = cv.onpointerleave = () => { drawing = false; };
+    }
+    function clearTraceCanvas() {
+      const cv = document.getElementById('traceCanvas');
+      cv.getContext('2d').clearRect(0, 0, cv.width, cv.height);
     }
     function openLesson(key, isNew) {
       currentLesson = LESSONS.find(l => l.key === key) || LESSONS[0]; isNewLessonMode = isNew;
-      listenCount = 0; listenUnlocked = false; clearTimeout(seqTimer);
+      listenCount = 0; listenUnlocked = false; traceMode = false; clearTimeout(seqTimer);
       document.getElementById('lessonStep1').classList.remove('hidden'); document.getElementById('lessonStep2').classList.add('hidden');
-      document.getElementById('modeNewBtn').classList.toggle('on', isNew); document.getElementById('modeRevBtn').classList.toggle('on', !isNew);
+      document.getElementById('flashcardNormal').classList.remove('hidden'); document.getElementById('flashcardTrace').classList.add('hidden');
+      document.getElementById('traceToggleBtn').classList.remove('on');
+      document.getElementById('stPill1').className = 'step-pill active';
+      document.getElementById('stPill2').className = 'step-pill';
+      document.getElementById('stPill3').className = 'step-pill';
+      document.getElementById('modeSwitchCompact').textContent = isNew ? 'Đang: Học mới (3 lượt)' : 'Đang: Ôn tập (1 lượt)';
       document.getElementById('lessonBigLetter').textContent = `${currentLesson.upper} ${currentLesson.lower}`;
-      document.getElementById('lessonImg').src = `../../assets/illustrations/card${currentLesson.card}.webp`;
-      const idx = currentLesson.word.toLowerCase().indexOf(currentLesson.target.toLowerCase());
-      document.getElementById('lessonWordHtml').innerHTML = idx<0 ? currentLesson.word : currentLesson.word.slice(0,idx)+`<span class="target-char">${currentLesson.word.slice(idx,idx+1)}</span>`+currentLesson.word.slice(idx+1);
-      document.getElementById('lessonHeadline').textContent = isNew ? `Mình cùng học chữ ${currentLesson.upper} nhé` : `Mình cùng ôn lại chữ ${currentLesson.upper} nhé`;
+      document.getElementById('exBtn1').classList.toggle('hidden', !SECOND_WORDS[currentLesson.key]);
+      switchExample(0);
+      document.getElementById('lessonHeadline').innerHTML = isNew
+        ? `Mình cùng học chữ <span class="focus-letter-pill">${currentLesson.upper}</span> nhé`
+        : `Mình cùng ôn lại chữ <span class="focus-letter-pill">${currentLesson.upper}</span> nhé`;
       document.getElementById('btnListenLetterLabel').textContent = `Nghe chữ ${currentLesson.upper}`;
-      document.getElementById('btnListenWordLabel').textContent = `Nghe "${currentLesson.word}"`;
       updateLessonUI(); showScreen('lesson');
+      // Auto-play Vietnamese voice guidance + 3-listen (or 1-listen review) immediately!
+      const introClip = isNew ? `${currentLesson.key}_intro.mp3` : `${currentLesson.key}_review.mp3`;
+      playClip(introClip, () => {
+        seqTimer = setTimeout(() => startListenSequence(), 350);
+      });
     }
     function updateLessonUI() {
       [1,2,3].forEach(i => { const d = document.getElementById(`dot${i}`); d.classList.toggle('hidden', !isNewLessonMode && i>1); d.classList.toggle('filled', listenCount>=i); });
@@ -796,6 +1121,16 @@
       b.className = listenUnlocked ? 'btn-clay mint bounce-ready' : 'btn-clay locked';
       l.textContent = listenUnlocked ? 'Bắt đầu chơi Tìm chữ!' : (isNewLessonMode ? `Đã nghe ${listenCount}/3 lần · Mở sau 3 lượt` : 'Nghe 1 lượt để mở trò chơi');
     }
+    function currentWordClipName() {
+      if (currentExampleIdx === 1) return `${currentLesson.key}_word1.mp3`;
+      const baseIdx = (typeof currentLesson.wIdx === 'number') ? currentLesson.wIdx : 0;
+      return `${currentLesson.key}_word${baseIdx}.mp3`;
+    }
+    function currentSampleClipName() {
+      if (currentExampleIdx === 1) return `${currentLesson.key}_sample1.mp3`;
+      const baseIdx = (typeof currentLesson.wIdx === 'number') ? currentLesson.wIdx : 0;
+      return `${currentLesson.key}_sample${baseIdx}.mp3`;
+    }
     function startListenSequence() {
       clearTimeout(seqTimer); listenCount = 0; listenUnlocked = false; updateLessonUI();
       const total = isNewLessonMode ? 3 : 1;
@@ -803,47 +1138,277 @@
         playClip(`${currentLesson.key}_phoneme.mp3`, () => {
           listenCount = t; updateLessonUI();
           if (t < total) seqTimer = setTimeout(() => step(t+1), 2000);
-          else seqTimer = setTimeout(() => playClip(`${currentLesson.key}_word0.mp3`, () => { listenUnlocked = true; updateLessonUI(); playClip('study_ready.mp3'); }), isNewLessonMode?2000:400);
+          else {
+            document.getElementById('listenStatusText').textContent = `Âm ${currentLesson.upper} có trong từ nào nhỉ? Cùng nghe nhé!`;
+            seqTimer = setTimeout(() => playClip(currentSampleClipName(), () => { listenUnlocked = true; updateLessonUI(); playClip('study_ready.mp3'); }), isNewLessonMode?2000:500);
+          }
         });
       }
       step(1);
     }
     function playPhonemeOnce() { playClip(`${currentLesson.key}_phoneme.mp3`, () => { if (!isNewLessonMode && !listenUnlocked) { listenCount=1; listenUnlocked=true; updateLessonUI(); } }); }
-    function playWordAudio() { playClip(`${currentLesson.key}_word0.mp3`); }
+    function playWordAudio() { playClip(currentWordClipName()); }
+    function setStep2Locked(locked) {
+      document.querySelectorAll('#step2Options .opt-card').forEach(b => b.classList.toggle('locked-choice', locked));
+    }
+    function playStep2Prompt() {
+      setStep2Locked(true);
+      const sp = document.getElementById('step2SpeakerBtn');
+      if (sp) sp.classList.add('playing');
+      playClip(`${currentLesson.key}_pick.mp3`, () => {
+        playClip(`${currentLesson.key}_phoneme.mp3`, () => {
+          if (sp) sp.classList.remove('playing');
+          setStep2Locked(false);
+        });
+      });
+    }
     function enterLessonStep2() {
       if (!listenUnlocked) { startListenSequence(); return; }
       document.getElementById('lessonStep1').classList.add('hidden'); document.getElementById('lessonStep2').classList.remove('hidden');
+      document.getElementById('step2NextBtn').classList.add('hidden');
+      document.getElementById('stPill1').className = 'step-pill done';
+      document.getElementById('stPill2').className = 'step-pill active';
       document.getElementById('step2Img').src = `../../assets/illustrations/card${currentLesson.card}.webp`;
-      document.getElementById('step2Prompt').textContent = `Con tìm chữ ${currentLesson.upper} ${currentLesson.lower} nào!`;
+      document.getElementById('step2Prompt').innerHTML = `Con tìm chữ <span class="focus-letter-pill">${currentLesson.upper} ${currentLesson.lower}</span> nào!`;
+      document.getElementById('step2FeedbackText').textContent = 'Con nghe cô đọc rồi chạm vào chữ đúng nhé!';
       const opts = [currentLesson, ...LESSONS.filter(x=>x.key!==currentLesson.key).sort(()=>0.5-Math.random()).slice(0,3)].sort(()=>0.5-Math.random());
       const g = document.getElementById('step2Options'); g.innerHTML = '';
       opts.forEach(o => {
-        const b = document.createElement('button'); b.className = 'opt-card'; b.textContent = `${o.upper} ${o.lower}`;
+        const b = document.createElement('button'); b.className = 'opt-card locked-choice'; b.textContent = `${o.upper} ${o.lower}`;
         b.onclick = () => {
-          if (o.key===currentLesson.key) { b.classList.add('correct'); completedKeys.add(o.key); document.getElementById('step2FeedbackText').textContent = `Giỏi quá! Đúng chữ ${o.upper} ${o.lower} rồi (+3 sao)!`; addStars(3); }
-          else { b.classList.add('wrong'); document.getElementById('step2FeedbackText').textContent = `Chữ này là ${o.upper} ${o.lower} rồi. Thử lại nhé!`; playClip(`${o.key}_phoneme.mp3`); }
+          if (o.key===currentLesson.key) {
+            playSfx('sfx_correct_chime.wav', 0.85);
+            b.classList.add('correct'); completedKeys.add(o.key);
+            document.getElementById('stPill2').className = 'step-pill done';
+            document.getElementById('stPill3').className = 'step-pill done';
+            document.getElementById('step2FeedbackText').textContent = `Giỏi quá! Đúng chữ ${o.upper} ${o.lower} rồi (+3 sao)!`;
+            document.getElementById('step2NextBtn').classList.remove('hidden');
+            addStars(3);
+            playClip('praise_correct0.mp3');
+          } else {
+            playSfx('sfx_wrong_soft.wav', 0.75);
+            b.classList.add('wrong');
+            document.getElementById('step2FeedbackText').textContent = `Chữ này là ${o.upper} ${o.lower} rồi. Thử lại nhé!`;
+            playClip(`wrong_${o.key}.mp3`);
+          }
         };
         g.appendChild(b);
       });
+      playStep2Prompt();
     }
 
-    /* Module 2: Bright Sky Stars */
-    let meteorScore = 0, meteorTarget = LESSONS[0];
-    function playMeteorTarget() { playClip(`${meteorTarget.key}_phoneme.mp3`); }
-    function spawnMeteorWave() {
-      const sky = document.getElementById('meteorSky'); sky.innerHTML = '';
-      meteorTarget = LESSONS[Math.floor(Math.random()*14)];
-      document.getElementById('meteorTargetText').textContent = `Chữ ${meteorTarget.upper} ${meteorTarget.lower} (${meteorTarget.word})`;
-      const list = [meteorTarget, ...LESSONS.filter(x=>x.key!==meteorTarget.key).sort(()=>0.5-Math.random()).slice(0,3)].sort(()=>0.5-Math.random());
-      list.forEach((it, i) => {
-        const s = document.createElement('button'); s.className = 'star-bubble'; s.textContent = it.upper;
-        s.style.left = (10 + i*22)+'%'; s.style.top = (15 + (i%2)*38)+'%'; s.style.animation = `floatBob ${2.3+i*0.3}s ease-in-out infinite`;
-        s.onclick = () => {
-          if (it.key===meteorTarget.key) { meteorScore+=10; document.getElementById('meteorScore').textContent=meteorScore; document.getElementById('meteorStatus').textContent=`Trúng rồi! Chữ ${it.upper} (+1 sao)`; addStars(1); setTimeout(spawnMeteorWave, 650); }
-          else { document.getElementById('meteorStatus').textContent=`Đó là chữ ${it.upper} rồi, tìm chữ ${meteorTarget.upper} nhé!`; playClip(`${it.key}_phoneme.mp3`); }
-        };
-        sky.appendChild(s);
+    /* Module 2: Unslopped Word & Star Harvest (3 Modes + Listen-Only + 5-Star Session) */
+    const CONFUSABLE_GROUPS = [
+      { label: 'Nhóm A · Ă · Â', keys: ['a', 'aw', 'aa', 'o'] },
+      { label: 'Nhóm O · Ô · Ơ', keys: ['o', 'oo', 'ow', 'a'] },
+      { label: 'Nhóm D · Đ · B · P', keys: ['d', 'dd', 'b', 'p'] },
+      { label: 'Nhóm E · Ê · C · G', keys: ['e', 'ee', 'c', 'g'] },
+      { label: 'Nhóm U · Ư · V · N', keys: ['u', 'uw', 'v', 'n'] },
+      { label: 'Nhóm I · Y · L · T', keys: ['i', 'y', 'l', 't'] }
+    ];
+    let wordsMode = 'stars'; // 'stars' | 'fill' | 'confuse'
+    let wordsListenOnly = false;
+    let wordsSessionStars = 0;
+    const WORDS_SESSION_GOAL = 5;
+    let meteorTarget = LESSONS[0];
+    let activeConfuseGroup = null;
+    let recentWordKeys = [];
+    let wordsWaveLocked = false;
+    let wordsAutoTimer = null;
+
+    function renderWordsProgress() {
+      const dotsEl = document.getElementById('wordsStarDots');
+      const countEl = document.getElementById('wordsSessionCount');
+      if (!dotsEl || !countEl) return;
+      dotsEl.innerHTML = '';
+      for (let i = 0; i < WORDS_SESSION_GOAL; i++) {
+        const filled = i < wordsSessionStars;
+        dotsEl.innerHTML += `<svg width="15" height="15" viewBox="0 0 24 24" fill="${filled ? '#F59E0B' : '#E2E8F0'}" stroke="${filled ? '#D97706' : '#CBD5E1'}" stroke-width="1.6"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+      }
+      countEl.textContent = `${wordsSessionStars}/${WORDS_SESSION_GOAL} sao`;
+    }
+
+    function setWordsMode(mode) {
+      wordsMode = mode;
+      document.querySelectorAll('.mode-tab[data-wmode]').forEach(b => b.classList.toggle('active', b.dataset.wmode === mode));
+      restartWordsSession();
+    }
+
+    function toggleListenOnly() {
+      wordsListenOnly = !wordsListenOnly;
+      const btn = document.getElementById('listenOnlyToggle');
+      btn.classList.toggle('on', wordsListenOnly);
+      btn.setAttribute('aria-pressed', String(wordsListenOnly));
+      document.getElementById('listenOnlyLabel').textContent = wordsListenOnly ? 'Đang: Chỉ nghe' : 'Chỉ nghe';
+      renderWordsPrompt(false);
+    }
+
+    function setWordsStarsLocked(locked) {
+      wordsWaveLocked = locked;
+      document.querySelectorAll('#meteorSky .star-choice').forEach(b => b.classList.toggle('locked-star', locked));
+    }
+
+    function playMeteorWord() {
+      const baseIdx = (typeof meteorTarget.wIdx === 'number') ? meteorTarget.wIdx : 0;
+      const sp = document.getElementById('wordsSpeakerBtn');
+      if (sp) sp.classList.add('playing');
+      playClip(`${meteorTarget.key}_word${baseIdx}.mp3`, () => {
+        if (sp) sp.classList.remove('playing');
       });
+    }
+
+    function playMeteorTarget() {
+      setWordsStarsLocked(true);
+      const sp = document.getElementById('wordsSpeakerBtn');
+      if (sp) sp.classList.add('playing');
+      const finish = () => {
+        if (sp) sp.classList.remove('playing');
+        setWordsStarsLocked(false);
+      };
+      playClip(`${meteorTarget.key}_pick.mp3`, () => {
+        playClip(`${meteorTarget.key}_phoneme.mp3`, finish);
+      });
+    }
+
+    function formatHighlightedWord(lesson) {
+      const w = lesson.word;
+      let idx = w.toLowerCase().indexOf(lesson.target.toLowerCase());
+      if (idx < 0) idx = w.toLowerCase().indexOf(lesson.lower.toLowerCase());
+      if (idx < 0) return w;
+      return w.slice(0, idx) + `<span class="target-char">${w.slice(idx, idx + 1)}</span>` + w.slice(idx + 1);
+    }
+
+    function formatBlankWord(lesson, filled) {
+      const w = lesson.word;
+      let idx = w.toLowerCase().indexOf(lesson.target.toLowerCase());
+      if (idx < 0) idx = w.toLowerCase().indexOf(lesson.lower.toLowerCase());
+      if (idx < 0) return w;
+      const ch = w.slice(idx, idx + 1);
+      const slot = filled
+        ? `<span class="word-blank-slot filled">${ch}</span>`
+        : `<span class="word-blank-slot">?</span>`;
+      return w.slice(0, idx) + slot + w.slice(idx + 1);
+    }
+
+    function renderWordsPrompt(isSolved) {
+      const imgEl = document.getElementById('meteorWordImg');
+      const textEl = document.getElementById('meteorTargetText');
+      const subEl = document.getElementById('meteorTargetSub');
+      const groupChip = document.getElementById('meteorGroupChip');
+      imgEl.src = `../../assets/illustrations/card${meteorTarget.card}.webp`;
+      imgEl.alt = meteorTarget.word;
+
+      if (wordsMode === 'confuse' && activeConfuseGroup) {
+        groupChip.textContent = activeConfuseGroup.label;
+        groupChip.classList.remove('hidden');
+      } else {
+        groupChip.classList.add('hidden');
+      }
+
+      if (wordsMode === 'fill') {
+        textEl.innerHTML = formatBlankWord(meteorTarget, isSolved);
+        subEl.textContent = isSolved
+          ? `Đúng rồi · ${meteorTarget.word}`
+          : (wordsListenOnly ? 'Nghe loa và ghép chữ còn thiếu' : `Tìm chữ ${meteorTarget.lower} để ghép thành từ`);
+      } else if (wordsListenOnly && !isSolved) {
+        textEl.textContent = meteorTarget.word;
+        subEl.textContent = 'Chế độ Chỉ nghe · Bấm loa rồi chọn ngôi sao đúng';
+      } else {
+        textEl.innerHTML = formatHighlightedWord(meteorTarget);
+        subEl.textContent = `Chữ ${meteorTarget.upper} ${meteorTarget.lower} · Chạm tranh để nghe từ`;
+      }
+    }
+
+    function restartWordsSession() {
+      clearTimeout(wordsAutoTimer);
+      wordsSessionStars = 0;
+      renderWordsProgress();
+      document.getElementById('wordsCompleteCard').classList.add('hidden');
+      document.getElementById('wordsActivePlay').classList.remove('hidden');
+      spawnMeteorWave(true);
+    }
+
+    function spawnMeteorWave(autoPlay = true) {
+      clearTimeout(wordsAutoTimer);
+      const sky = document.getElementById('meteorSky');
+      sky.innerHTML = '';
+
+      let list = [];
+      if (wordsMode === 'confuse') {
+        activeConfuseGroup = CONFUSABLE_GROUPS[Math.floor(Math.random() * CONFUSABLE_GROUPS.length)];
+        const groupLessons = activeConfuseGroup.keys.map(k => LESSONS.find(l => l.key === k)).filter(Boolean);
+        const candidates = groupLessons.filter(l => !recentWordKeys.includes(l.key));
+        meteorTarget = (candidates.length ? candidates : groupLessons)[Math.floor(Math.random() * (candidates.length || groupLessons.length))];
+        list = [...groupLessons].sort(() => 0.5 - Math.random());
+      } else {
+        activeConfuseGroup = null;
+        const pool = LESSONS.filter(l => !recentWordKeys.includes(l.key));
+        meteorTarget = (pool.length ? pool : LESSONS)[Math.floor(Math.random() * (pool.length || LESSONS.length))];
+        const distractors = LESSONS.filter(x => x.key !== meteorTarget.key).sort(() => 0.5 - Math.random()).slice(0, 3);
+        list = [meteorTarget, ...distractors].sort(() => 0.5 - Math.random());
+      }
+
+      recentWordKeys.push(meteorTarget.key);
+      if (recentWordKeys.length > 6) recentWordKeys.shift();
+
+      renderWordsPrompt(false);
+      document.getElementById('meteorStatus').textContent = wordsMode === 'fill'
+        ? `Bé ghép chữ còn thiếu cho từ "${meteorTarget.word}" nhé`
+        : 'Con nghe loa rồi chạm vào ngôi sao chứa chữ đúng nhé';
+
+      list.forEach((it, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'star-choice';
+        btn.style.animationDelay = `${i * 45}ms`;
+        const labelText = wordsMode === 'fill' ? it.lower : `${it.upper} ${it.lower}`;
+        btn.setAttribute('aria-label', `Ngôi sao chữ ${it.upper}`);
+        btn.innerHTML = `
+          <svg class="star-shape" viewBox="0 0 120 120" aria-hidden="true">
+            <path class="star-fill" d="M60 10 L73.5 39.2 L105.5 43.4 L82 65.5 L88 97.2 L60 81.8 L32 97.2 L38 65.5 L14.5 43.4 L46.5 39.2 Z" stroke-linejoin="round"/>
+          </svg>
+          <span class="star-choice-label">${labelText}</span>`;
+
+        btn.onclick = () => {
+          if (wordsWaveLocked) return;
+          if (it.key === meteorTarget.key) {
+            setWordsStarsLocked(true);
+            btn.classList.add('correct');
+            playSfx('sfx_star_pop.wav', 0.85);
+            wordsSessionStars = Math.min(WORDS_SESSION_GOAL, wordsSessionStars + 1);
+            renderWordsProgress();
+            renderWordsPrompt(true);
+            addStars(1);
+            document.getElementById('meteorStatus').textContent = wordsMode === 'fill'
+              ? `Giỏi quá, ghép đúng từ "${meteorTarget.word}" rồi`
+              : `Giỏi quá, con tìm đúng chữ ${it.upper} ${it.lower} rồi`;
+
+            if (wordsSessionStars >= WORDS_SESSION_GOAL) {
+              const flowerItem = SCENE_ITEMS.find(s => s.id === 'flower');
+              if (flowerItem) flowerItem.placed = true;
+              playClip('praise_correct0.mp3');
+              wordsAutoTimer = setTimeout(() => {
+                document.getElementById('wordsActivePlay').classList.add('hidden');
+                document.getElementById('wordsCompleteCard').classList.remove('hidden');
+              }, 900);
+            } else {
+              playMeteorWord();
+              wordsAutoTimer = setTimeout(() => spawnMeteorWave(true), 1200);
+            }
+          } else {
+            btn.classList.remove('wrong');
+            void btn.offsetWidth;
+            btn.classList.add('wrong');
+            playSfx('sfx_wrong_soft.wav', 0.75);
+            document.getElementById('meteorStatus').textContent = wordsListenOnly
+              ? `Chữ này là ${it.upper} ${it.lower} rồi, con nghe lại loa và thử lại nhé`
+              : `Chữ này là ${it.upper} ${it.lower} rồi, con tìm chữ ${meteorTarget.upper} ${meteorTarget.lower} nhé`;
+            playClip(`wrong_${it.key}.mp3`);
+          }
+        };
+        sky.appendChild(btn);
+      });
+
+      if (autoPlay) playMeteorTarget();
     }
 
     /* Module 3: Math Compare */
@@ -858,8 +1423,8 @@
     }
     function answerCompare(sign) {
       const ok = (mLeft < mRight && sign==='<') || (mLeft === mRight && sign==='=') || (mLeft > mRight && sign==='>');
-      if (ok) { document.getElementById('mathSignSlot').textContent = sign; document.getElementById('mathCompareFeedback').textContent = `Chính xác! ${mLeft} ${sign} ${mRight} (+2 sao)!`; addStars(2); setTimeout(initMathCompare, 1000); }
-      else { document.getElementById('mathCompareFeedback').textContent = 'Chưa đúng rồi, bé nhìn số khối hai bên và thử lại nhé!'; }
+      if (ok) { playSfx('sfx_correct_chime.wav', 0.85); playClip('game_correct.mp3'); document.getElementById('mathSignSlot').textContent = sign; document.getElementById('mathCompareFeedback').textContent = `Chính xác! ${mLeft} ${sign} ${mRight} (+2 sao)!`; addStars(2); setTimeout(initMathCompare, 1500); }
+      else { playSfx('sfx_wrong_soft.wav', 0.75); playClip('game_try.mp3'); document.getElementById('mathCompareFeedback').textContent = 'Chưa đúng rồi, bé nhìn số khối hai bên và thử lại nhé!'; }
     }
 
     /* Module 4: Calculation Stars */
@@ -876,8 +1441,8 @@
         const s = document.createElement('button'); s.className = 'star-bubble'; s.textContent = v;
         s.style.left = (10 + i*22)+'%'; s.style.top = (18 + (i%2)*36)+'%'; s.style.animation = `floatBob ${2.2+i*0.3}s ease-in-out infinite`;
         s.onclick = () => {
-          if (v===calcAns) { calcStreak++; document.getElementById('calcStreak').textContent=calcStreak; document.getElementById('calcStatus').textContent=`Chuẩn luôn! Kết quả là ${calcAns} (+2 sao)!`; addStars(2); setTimeout(spawnCalcQuestion, 750); }
-          else { calcStreak=0; document.getElementById('calcStreak').textContent=0; document.getElementById('calcStatus').textContent=`Chưa phải ${v} rồi, Cáo Nhỏ gợi ý bé đếm lại nhé!`; }
+          if (v===calcAns) { calcStreak++; playSfx(calcStreak>=3?'sfx_combo_3.wav':calcStreak===2?'sfx_combo_2.wav':'sfx_correct_chime.wav', 0.85); document.getElementById('calcStreak').textContent=calcStreak; document.getElementById('calcStatus').textContent=`Chuẩn luôn! Kết quả là ${calcAns} (+2 sao)!`; addStars(2); setTimeout(spawnCalcQuestion, 750); }
+          else { playSfx('sfx_wrong_soft.wav', 0.75); calcStreak=0; document.getElementById('calcStreak').textContent=0; document.getElementById('calcStatus').textContent=`Chưa phải ${v} rồi, Cáo Nhỏ gợi ý bé đếm lại nhé!`; }
         };
         sky.appendChild(s);
       });
@@ -904,12 +1469,13 @@
           const el = document.createElement('div'); el.className = 'scene-item';
           el.style.left = it.x+'%'; el.style.top = it.y+'%';
           el.innerHTML = `<img src="${it.img}" style="width:68px;height:68px;object-fit:contain;border-radius:18px;background:rgba(255,255,255,0.92);padding:5px;box-shadow:0 8px 20px rgba(31,52,88,0.16);"/>`;
-          el.onclick = () => { it.x = 12 + Math.floor(Math.random()*68); it.y = 26 + Math.floor(Math.random()*48); renderScene(); };
+          el.onclick = () => { playSfx('sfx_place_item.wav', 0.8); it.x = 12 + Math.floor(Math.random()*68); it.y = 26 + Math.floor(Math.random()*48); renderScene(); };
           canvas.appendChild(el);
         }
       });
     }
     function paintPart(el) {
+      playSfx('sfx_brush_paint.wav', 0.8);
       if (el.tagName === 'path' && el.getAttribute('fill') === 'none') el.setAttribute('stroke', activePaintColor);
       else el.setAttribute('fill', activePaintColor);
       burstConfetti();

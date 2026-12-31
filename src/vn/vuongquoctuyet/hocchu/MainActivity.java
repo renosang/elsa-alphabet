@@ -130,7 +130,7 @@ public final class MainActivity extends Activity {
     private int introState;
     private int announcedNextIndex = -1;
     private boolean skipIntroOnce;
-    private ToneGenerator effects;
+    private SoundManager soundFx;
     private Typeface mediumText, boldText;
     private int listenVersion;
     private TextView sampleStatus;
@@ -1633,8 +1633,7 @@ public final class MainActivity extends Activity {
         if (sampleStatus != null) sampleStatus.setText(fastReview
             ? "Bài ôn tập: nghe 1 lượt là mở trò chơi ngay."
             : "Cô sẽ đọc âm ba lần. Con nghe cùng cô nhé.");
-        String intro = introState == 2 ? lesson().key + "_review"
-            : introState == 1 ? lesson().key + "_next" + promptVariant : lesson().key + "_intro";
+        String intro = introState == 2 ? lesson().key + "_review" : lesson().key + "_intro";
         voice(intro, 1f, () -> scheduleSample(version, 260, () -> playSample(version)));
     }
 
@@ -1686,11 +1685,12 @@ public final class MainActivity extends Activity {
     private void playExampleAfterCount(int version) {
         if (!active || scene != LISTEN || version != listenVersion) return;
         boolean fastReview = QuestEngine.isFastReview(progress.getBoolean(lesson().key + "_done", false));
+        String upper = lesson().letter.toUpperCase(Lesson.VI);
         if (sampleStatus != null) sampleStatus.setText(fastReview
-            ? "Đã ôn xong 1/1 lượt · Cô đọc tên hình nhé!"
-            : "Đã nghe đủ 3/3 lần · Cô đọc tên hình nhé!");
+            ? "Âm " + upper + " có trong từ nào nhỉ? Cùng nghe nhé!"
+            : "Đã nghe đủ 3/3 lần · Âm " + upper + " có trong từ nào nhỉ?");
         if (samplePicture != null) pulse(samplePicture);
-        voice(wordAudio(), 1f, () -> {
+        voice(lesson().key + "_sample" + exampleIndex, 1f, () -> {
             if (version != listenVersion || scene != LISTEN) return;
             listenComplete = true;
             if (sampleStatus != null) sampleStatus.setText("Giỏi quá! Con bấm Bắt đầu chơi để tìm chữ nhé!");
@@ -1899,7 +1899,7 @@ public final class MainActivity extends Activity {
                     armHint();
                 });
             });
-        } else voiceSequence("study_listen_choose", lesson().key + "_letter");
+        } else voiceSequence("study_listen_choose", lesson().key + "_phoneme");
     }
 
     private void continueAnswer() {
@@ -2506,24 +2506,23 @@ public final class MainActivity extends Activity {
         }
     }
 
-    void playTapSfx() { tone(ToneGenerator.TONE_PROP_BEEP, 35); }
+    private SoundManager sfx() {
+        if (soundFx == null) soundFx = new SoundManager(this);
+        return soundFx;
+    }
+
+    void playTapSfx() { sfx().play(SoundManager.TAP_CLAY, 0.78f); }
 
     void playFeedbackSfx(boolean correct, int streak) {
-        tone(correct ? ToneGenerator.TONE_PROP_ACK : ToneGenerator.TONE_PROP_NACK, correct ? 105 : 85);
-        if (correct && streak >= 2)
-            handler.postDelayed(() -> tone(ToneGenerator.TONE_PROP_BEEP, 90), 105);
+        if (correct) sfx().playCorrectCombo(streak);
+        else sfx().play(SoundManager.WRONG_SOFT, 0.80f);
     }
 
-    private void tone(int type, int duration) {
-        try {
-            if (effects == null) effects = new ToneGenerator(AudioManager.STREAM_MUSIC, 48);
-            effects.startTone(type, duration);
-        } catch (RuntimeException ignored) { }
-    }
+    void playUnlockSfx() { sfx().play(SoundManager.UNLOCK_GIFT, 0.92f); }
 
     @Override protected void onDestroy() {
         stopVoice();
-        if (effects != null) { effects.release(); effects = null; }
+        if (soundFx != null) { soundFx.release(); soundFx = null; }
         super.onDestroy();
     }
 

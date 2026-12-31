@@ -8,4 +8,6 @@ vendor/
 .idea/
 *.iml
 local.properties
+.env
+assets/voice_sample/
 

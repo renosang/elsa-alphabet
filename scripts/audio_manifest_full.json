@@ -1,0 +1,2761 @@
+{
+  "project": "Làng Chibi Chữ & Số",
+  "engine": "gemini-2.5-flash-preview-tts",
+  "total_clips": 392,
+  "voices": {
+    "teacher_south": {
+      "gemini_voice": "Aoede",
+      "director_prompt": "Đọc bằng giọng nữ miền Nam Việt Nam ấm áp, dịu dàng như cô giáo mầm non đang dạy bé 5 tuổi. Tốc độ chậm rãi, tròn vành rõ chữ, phát âm chuẩn tiếng Việt, không ngân nga quá đà."
+    },
+    "coach_fox": {
+      "gemini_voice": "Leda",
+      "director_prompt": "Đọc bằng giọng nữ miền Nam Việt Nam trẻ trung, vui tươi, lanh lợi và trìu mến như bạn Cáo Nhỏ 3D Chibi đang cổ vũ bé 5 đến 10 tuổi học bài. Tự nhiên, truyền cảm, giàu năng lượng tích cực."
+    }
+  },
+  "clips": [
+    {
+      "id": "a_phoneme",
+      "path": "assets/voice/a_phoneme.mp3",
+      "voice": "teacher_south",
+      "text": "Âm a.",
+      "style": "Đọc thật chậm, tròn vành rõ chữ, nghỉ nhẹ cuối âm."
+    },
+    {
+      "id": "a_word0",
+      "path": "assets/voice/a_word0.mp3",
+      "voice": "teacher_south",
+      "text": "quả táo.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "a_word1",
+      "path": "assets/voice/a_word1.mp3",
+      "voice": "teacher_south",
+      "text": "quả cam.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "a_sample0",
+      "path": "assets/voice/a_sample0.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm a có trong từ nào nè? Đó là từ quả táo!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "a_sample1",
+      "path": "assets/voice/a_sample1.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm a có trong từ nào nè? Đó là từ quả cam!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "a_intro",
+      "path": "assets/voice/a_intro.mp3",
+      "voice": "coach_fox",
+      "text": "Chào bé! Hôm nay mình cùng làm quen với chữ a nhé!",
+      "style": "Giọng Cáo Nhỏ vui tươi, thân thiện."
+    },
+    {
+      "id": "a_review",
+      "path": "assets/voice/a_review.mp3",
+      "voice": "coach_fox",
+      "text": "Mình cùng ôn nhanh lại chữ a nhé bé!",
+      "style": "Giọng Cáo Nhỏ nhanh nhẹn, hào hứng."
+    },
+    {
+      "id": "a_pick",
+      "path": "assets/voice/a_pick.mp3",
+      "voice": "coach_fox",
+      "text": "Con tìm âm a nào!",
+      "style": "Giọng vui tươi, nhấn rõ âm mục tiêu."
+    },
+    {
+      "id": "a_bridge",
+      "path": "assets/voice/a_bridge.mp3",
+      "voice": "coach_fox",
+      "text": "Giỏi quá! Tiếp theo mình cùng khám phá chữ a nha!",
+      "style": "Giọng khích lệ."
+    },
+    {
+      "id": "wrong_a",
+      "path": "assets/voice/wrong_a.mp3",
+      "voice": "coach_fox",
+      "text": "Chữ này là âm a rồi. Suýt đúng rồi, con thử lại nhé!",
+      "style": "Giọng dịu dàng, động viên, tuyệt đối không trách mắng."
+    },
+    {
+      "id": "aw_phoneme",
+      "path": "assets/voice/aw_phoneme.mp3",
+      "voice": "teacher_south",
+      "text": "Âm á.",
+      "style": "Đọc thật chậm, tròn vành rõ chữ, nghỉ nhẹ cuối âm."
+    },
+    {
+      "id": "aw_word0",
+      "path": "assets/voice/aw_word0.mp3",
+      "voice": "teacher_south",
+      "text": "cái khăn.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "aw_word1",
+      "path": "assets/voice/aw_word1.mp3",
+      "voice": "teacher_south",
+      "text": "mặt trăng.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "aw_sample0",
+      "path": "assets/voice/aw_sample0.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm á có trong từ nào nè? Đó là từ cái khăn!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "aw_sample1",
+      "path": "assets/voice/aw_sample1.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm á có trong từ nào nè? Đó là từ mặt trăng!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "aw_intro",
+      "path": "assets/voice/aw_intro.mp3",
+      "voice": "coach_fox",
+      "text": "Chào bé! Hôm nay mình cùng làm quen với chữ á nhé!",
+      "style": "Giọng Cáo Nhỏ vui tươi, thân thiện."
+    },
+    {
+      "id": "aw_review",
+      "path": "assets/voice/aw_review.mp3",
+      "voice": "coach_fox",
+      "text": "Mình cùng ôn nhanh lại chữ á nhé bé!",
+      "style": "Giọng Cáo Nhỏ nhanh nhẹn, hào hứng."
+    },
+    {
+      "id": "aw_pick",
+      "path": "assets/voice/aw_pick.mp3",
+      "voice": "coach_fox",
+      "text": "Con tìm âm á nào!",
+      "style": "Giọng vui tươi, nhấn rõ âm mục tiêu."
+    },
+    {
+      "id": "aw_bridge",
+      "path": "assets/voice/aw_bridge.mp3",
+      "voice": "coach_fox",
+      "text": "Giỏi quá! Tiếp theo mình cùng khám phá chữ á nha!",
+      "style": "Giọng khích lệ."
+    },
+    {
+      "id": "wrong_aw",
+      "path": "assets/voice/wrong_aw.mp3",
+      "voice": "coach_fox",
+      "text": "Chữ này là âm á rồi. Suýt đúng rồi, con thử lại nhé!",
+      "style": "Giọng dịu dàng, động viên, tuyệt đối không trách mắng."
+    },
+    {
+      "id": "aa_phoneme",
+      "path": "assets/voice/aa_phoneme.mp3",
+      "voice": "teacher_south",
+      "text": "Âm ớ.",
+      "style": "Đọc thật chậm, tròn vành rõ chữ, nghỉ nhẹ cuối âm."
+    },
+    {
+      "id": "aa_word0",
+      "path": "assets/voice/aa_word0.mp3",
+      "voice": "teacher_south",
+      "text": "cái cân.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "aa_word1",
+      "path": "assets/voice/aa_word1.mp3",
+      "voice": "teacher_south",
+      "text": "sân chơi.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "aa_sample0",
+      "path": "assets/voice/aa_sample0.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm ớ có trong từ nào nè? Đó là từ cái cân!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "aa_sample1",
+      "path": "assets/voice/aa_sample1.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm ớ có trong từ nào nè? Đó là từ sân chơi!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "aa_intro",
+      "path": "assets/voice/aa_intro.mp3",
+      "voice": "coach_fox",
+      "text": "Chào bé! Hôm nay mình cùng làm quen với chữ ớ nhé!",
+      "style": "Giọng Cáo Nhỏ vui tươi, thân thiện."
+    },
+    {
+      "id": "aa_review",
+      "path": "assets/voice/aa_review.mp3",
+      "voice": "coach_fox",
+      "text": "Mình cùng ôn nhanh lại chữ ớ nhé bé!",
+      "style": "Giọng Cáo Nhỏ nhanh nhẹn, hào hứng."
+    },
+    {
+      "id": "aa_pick",
+      "path": "assets/voice/aa_pick.mp3",
+      "voice": "coach_fox",
+      "text": "Con tìm âm ớ nào!",
+      "style": "Giọng vui tươi, nhấn rõ âm mục tiêu."
+    },
+    {
+      "id": "aa_bridge",
+      "path": "assets/voice/aa_bridge.mp3",
+      "voice": "coach_fox",
+      "text": "Giỏi quá! Tiếp theo mình cùng khám phá chữ ớ nha!",
+      "style": "Giọng khích lệ."
+    },
+    {
+      "id": "wrong_aa",
+      "path": "assets/voice/wrong_aa.mp3",
+      "voice": "coach_fox",
+      "text": "Chữ này là âm ớ rồi. Suýt đúng rồi, con thử lại nhé!",
+      "style": "Giọng dịu dàng, động viên, tuyệt đối không trách mắng."
+    },
+    {
+      "id": "b_phoneme",
+      "path": "assets/voice/b_phoneme.mp3",
+      "voice": "teacher_south",
+      "text": "Âm bờ.",
+      "style": "Đọc thật chậm, tròn vành rõ chữ, nghỉ nhẹ cuối âm."
+    },
+    {
+      "id": "b_word0",
+      "path": "assets/voice/b_word0.mp3",
+      "voice": "teacher_south",
+      "text": "bánh mì.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "b_word1",
+      "path": "assets/voice/b_word1.mp3",
+      "voice": "teacher_south",
+      "text": "quả bóng.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "b_sample0",
+      "path": "assets/voice/b_sample0.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm bờ có trong từ nào nè? Đó là từ bánh mì!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "b_sample1",
+      "path": "assets/voice/b_sample1.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm bờ có trong từ nào nè? Đó là từ quả bóng!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "b_intro",
+      "path": "assets/voice/b_intro.mp3",
+      "voice": "coach_fox",
+      "text": "Chào bé! Hôm nay mình cùng làm quen với chữ bờ nhé!",
+      "style": "Giọng Cáo Nhỏ vui tươi, thân thiện."
+    },
+    {
+      "id": "b_review",
+      "path": "assets/voice/b_review.mp3",
+      "voice": "coach_fox",
+      "text": "Mình cùng ôn nhanh lại chữ bờ nhé bé!",
+      "style": "Giọng Cáo Nhỏ nhanh nhẹn, hào hứng."
+    },
+    {
+      "id": "b_pick",
+      "path": "assets/voice/b_pick.mp3",
+      "voice": "coach_fox",
+      "text": "Con tìm âm bờ nào!",
+      "style": "Giọng vui tươi, nhấn rõ âm mục tiêu."
+    },
+    {
+      "id": "b_bridge",
+      "path": "assets/voice/b_bridge.mp3",
+      "voice": "coach_fox",
+      "text": "Giỏi quá! Tiếp theo mình cùng khám phá chữ bờ nha!",
+      "style": "Giọng khích lệ."
+    },
+    {
+      "id": "wrong_b",
+      "path": "assets/voice/wrong_b.mp3",
+      "voice": "coach_fox",
+      "text": "Chữ này là âm bờ rồi. Suýt đúng rồi, con thử lại nhé!",
+      "style": "Giọng dịu dàng, động viên, tuyệt đối không trách mắng."
+    },
+    {
+      "id": "c_phoneme",
+      "path": "assets/voice/c_phoneme.mp3",
+      "voice": "teacher_south",
+      "text": "Âm cờ.",
+      "style": "Đọc thật chậm, tròn vành rõ chữ, nghỉ nhẹ cuối âm."
+    },
+    {
+      "id": "c_word0",
+      "path": "assets/voice/c_word0.mp3",
+      "voice": "teacher_south",
+      "text": "con cá.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "c_word1",
+      "path": "assets/voice/c_word1.mp3",
+      "voice": "teacher_south",
+      "text": "con cáo.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "c_sample0",
+      "path": "assets/voice/c_sample0.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm cờ có trong từ nào nè? Đó là từ con cá!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "c_sample1",
+      "path": "assets/voice/c_sample1.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm cờ có trong từ nào nè? Đó là từ con cáo!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "c_intro",
+      "path": "assets/voice/c_intro.mp3",
+      "voice": "coach_fox",
+      "text": "Chào bé! Hôm nay mình cùng làm quen với chữ cờ nhé!",
+      "style": "Giọng Cáo Nhỏ vui tươi, thân thiện."
+    },
+    {
+      "id": "c_review",
+      "path": "assets/voice/c_review.mp3",
+      "voice": "coach_fox",
+      "text": "Mình cùng ôn nhanh lại chữ cờ nhé bé!",
+      "style": "Giọng Cáo Nhỏ nhanh nhẹn, hào hứng."
+    },
+    {
+      "id": "c_pick",
+      "path": "assets/voice/c_pick.mp3",
+      "voice": "coach_fox",
+      "text": "Con tìm âm cờ nào!",
+      "style": "Giọng vui tươi, nhấn rõ âm mục tiêu."
+    },
+    {
+      "id": "c_bridge",
+      "path": "assets/voice/c_bridge.mp3",
+      "voice": "coach_fox",
+      "text": "Giỏi quá! Tiếp theo mình cùng khám phá chữ cờ nha!",
+      "style": "Giọng khích lệ."
+    },
+    {
+      "id": "wrong_c",
+      "path": "assets/voice/wrong_c.mp3",
+      "voice": "coach_fox",
+      "text": "Chữ này là âm cờ rồi. Suýt đúng rồi, con thử lại nhé!",
+      "style": "Giọng dịu dàng, động viên, tuyệt đối không trách mắng."
+    },
+    {
+      "id": "d_phoneme",
+      "path": "assets/voice/d_phoneme.mp3",
+      "voice": "teacher_south",
+      "text": "Âm dờ.",
+      "style": "Đọc thật chậm, tròn vành rõ chữ, nghỉ nhẹ cuối âm."
+    },
+    {
+      "id": "d_word0",
+      "path": "assets/voice/d_word0.mp3",
+      "voice": "teacher_south",
+      "text": "quả dừa.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "d_word1",
+      "path": "assets/voice/d_word1.mp3",
+      "voice": "teacher_south",
+      "text": "con dê.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "d_sample0",
+      "path": "assets/voice/d_sample0.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm dờ có trong từ nào nè? Đó là từ quả dừa!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "d_sample1",
+      "path": "assets/voice/d_sample1.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm dờ có trong từ nào nè? Đó là từ con dê!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "d_intro",
+      "path": "assets/voice/d_intro.mp3",
+      "voice": "coach_fox",
+      "text": "Chào bé! Hôm nay mình cùng làm quen với chữ dờ nhé!",
+      "style": "Giọng Cáo Nhỏ vui tươi, thân thiện."
+    },
+    {
+      "id": "d_review",
+      "path": "assets/voice/d_review.mp3",
+      "voice": "coach_fox",
+      "text": "Mình cùng ôn nhanh lại chữ dờ nhé bé!",
+      "style": "Giọng Cáo Nhỏ nhanh nhẹn, hào hứng."
+    },
+    {
+      "id": "d_pick",
+      "path": "assets/voice/d_pick.mp3",
+      "voice": "coach_fox",
+      "text": "Con tìm âm dờ nào!",
+      "style": "Giọng vui tươi, nhấn rõ âm mục tiêu."
+    },
+    {
+      "id": "d_bridge",
+      "path": "assets/voice/d_bridge.mp3",
+      "voice": "coach_fox",
+      "text": "Giỏi quá! Tiếp theo mình cùng khám phá chữ dờ nha!",
+      "style": "Giọng khích lệ."
+    },
+    {
+      "id": "wrong_d",
+      "path": "assets/voice/wrong_d.mp3",
+      "voice": "coach_fox",
+      "text": "Chữ này là âm dờ rồi. Suýt đúng rồi, con thử lại nhé!",
+      "style": "Giọng dịu dàng, động viên, tuyệt đối không trách mắng."
+    },
+    {
+      "id": "dd_phoneme",
+      "path": "assets/voice/dd_phoneme.mp3",
+      "voice": "teacher_south",
+      "text": "Âm đờ.",
+      "style": "Đọc thật chậm, tròn vành rõ chữ, nghỉ nhẹ cuối âm."
+    },
+    {
+      "id": "dd_word0",
+      "path": "assets/voice/dd_word0.mp3",
+      "voice": "teacher_south",
+      "text": "cái đèn.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "dd_word1",
+      "path": "assets/voice/dd_word1.mp3",
+      "voice": "teacher_south",
+      "text": "đôi đũa.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "dd_sample0",
+      "path": "assets/voice/dd_sample0.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm đờ có trong từ nào nè? Đó là từ cái đèn!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "dd_sample1",
+      "path": "assets/voice/dd_sample1.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm đờ có trong từ nào nè? Đó là từ đôi đũa!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "dd_intro",
+      "path": "assets/voice/dd_intro.mp3",
+      "voice": "coach_fox",
+      "text": "Chào bé! Hôm nay mình cùng làm quen với chữ đờ nhé!",
+      "style": "Giọng Cáo Nhỏ vui tươi, thân thiện."
+    },
+    {
+      "id": "dd_review",
+      "path": "assets/voice/dd_review.mp3",
+      "voice": "coach_fox",
+      "text": "Mình cùng ôn nhanh lại chữ đờ nhé bé!",
+      "style": "Giọng Cáo Nhỏ nhanh nhẹn, hào hứng."
+    },
+    {
+      "id": "dd_pick",
+      "path": "assets/voice/dd_pick.mp3",
+      "voice": "coach_fox",
+      "text": "Con tìm âm đờ nào!",
+      "style": "Giọng vui tươi, nhấn rõ âm mục tiêu."
+    },
+    {
+      "id": "dd_bridge",
+      "path": "assets/voice/dd_bridge.mp3",
+      "voice": "coach_fox",
+      "text": "Giỏi quá! Tiếp theo mình cùng khám phá chữ đờ nha!",
+      "style": "Giọng khích lệ."
+    },
+    {
+      "id": "wrong_dd",
+      "path": "assets/voice/wrong_dd.mp3",
+      "voice": "coach_fox",
+      "text": "Chữ này là âm đờ rồi. Suýt đúng rồi, con thử lại nhé!",
+      "style": "Giọng dịu dàng, động viên, tuyệt đối không trách mắng."
+    },
+    {
+      "id": "e_phoneme",
+      "path": "assets/voice/e_phoneme.mp3",
+      "voice": "teacher_south",
+      "text": "Âm e.",
+      "style": "Đọc thật chậm, tròn vành rõ chữ, nghỉ nhẹ cuối âm."
+    },
+    {
+      "id": "e_word0",
+      "path": "assets/voice/e_word0.mp3",
+      "voice": "teacher_south",
+      "text": "xe đạp.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "e_word1",
+      "path": "assets/voice/e_word1.mp3",
+      "voice": "teacher_south",
+      "text": "cái kẹo.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "e_sample0",
+      "path": "assets/voice/e_sample0.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm e có trong từ nào nè? Đó là từ xe đạp!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "e_sample1",
+      "path": "assets/voice/e_sample1.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm e có trong từ nào nè? Đó là từ cái kẹo!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "e_intro",
+      "path": "assets/voice/e_intro.mp3",
+      "voice": "coach_fox",
+      "text": "Chào bé! Hôm nay mình cùng làm quen với chữ e nhé!",
+      "style": "Giọng Cáo Nhỏ vui tươi, thân thiện."
+    },
+    {
+      "id": "e_review",
+      "path": "assets/voice/e_review.mp3",
+      "voice": "coach_fox",
+      "text": "Mình cùng ôn nhanh lại chữ e nhé bé!",
+      "style": "Giọng Cáo Nhỏ nhanh nhẹn, hào hứng."
+    },
+    {
+      "id": "e_pick",
+      "path": "assets/voice/e_pick.mp3",
+      "voice": "coach_fox",
+      "text": "Con tìm âm e nào!",
+      "style": "Giọng vui tươi, nhấn rõ âm mục tiêu."
+    },
+    {
+      "id": "e_bridge",
+      "path": "assets/voice/e_bridge.mp3",
+      "voice": "coach_fox",
+      "text": "Giỏi quá! Tiếp theo mình cùng khám phá chữ e nha!",
+      "style": "Giọng khích lệ."
+    },
+    {
+      "id": "wrong_e",
+      "path": "assets/voice/wrong_e.mp3",
+      "voice": "coach_fox",
+      "text": "Chữ này là âm e rồi. Suýt đúng rồi, con thử lại nhé!",
+      "style": "Giọng dịu dàng, động viên, tuyệt đối không trách mắng."
+    },
+    {
+      "id": "ee_phoneme",
+      "path": "assets/voice/ee_phoneme.mp3",
+      "voice": "teacher_south",
+      "text": "Âm ê.",
+      "style": "Đọc thật chậm, tròn vành rõ chữ, nghỉ nhẹ cuối âm."
+    },
+    {
+      "id": "ee_word0",
+      "path": "assets/voice/ee_word0.mp3",
+      "voice": "teacher_south",
+      "text": "con dê.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "ee_word1",
+      "path": "assets/voice/ee_word1.mp3",
+      "voice": "teacher_south",
+      "text": "cái ghế.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "ee_sample0",
+      "path": "assets/voice/ee_sample0.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm ê có trong từ nào nè? Đó là từ con dê!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "ee_sample1",
+      "path": "assets/voice/ee_sample1.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm ê có trong từ nào nè? Đó là từ cái ghế!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "ee_intro",
+      "path": "assets/voice/ee_intro.mp3",
+      "voice": "coach_fox",
+      "text": "Chào bé! Hôm nay mình cùng làm quen với chữ ê nhé!",
+      "style": "Giọng Cáo Nhỏ vui tươi, thân thiện."
+    },
+    {
+      "id": "ee_review",
+      "path": "assets/voice/ee_review.mp3",
+      "voice": "coach_fox",
+      "text": "Mình cùng ôn nhanh lại chữ ê nhé bé!",
+      "style": "Giọng Cáo Nhỏ nhanh nhẹn, hào hứng."
+    },
+    {
+      "id": "ee_pick",
+      "path": "assets/voice/ee_pick.mp3",
+      "voice": "coach_fox",
+      "text": "Con tìm âm ê nào!",
+      "style": "Giọng vui tươi, nhấn rõ âm mục tiêu."
+    },
+    {
+      "id": "ee_bridge",
+      "path": "assets/voice/ee_bridge.mp3",
+      "voice": "coach_fox",
+      "text": "Giỏi quá! Tiếp theo mình cùng khám phá chữ ê nha!",
+      "style": "Giọng khích lệ."
+    },
+    {
+      "id": "wrong_ee",
+      "path": "assets/voice/wrong_ee.mp3",
+      "voice": "coach_fox",
+      "text": "Chữ này là âm ê rồi. Suýt đúng rồi, con thử lại nhé!",
+      "style": "Giọng dịu dàng, động viên, tuyệt đối không trách mắng."
+    },
+    {
+      "id": "g_phoneme",
+      "path": "assets/voice/g_phoneme.mp3",
+      "voice": "teacher_south",
+      "text": "Âm gờ.",
+      "style": "Đọc thật chậm, tròn vành rõ chữ, nghỉ nhẹ cuối âm."
+    },
+    {
+      "id": "g_word0",
+      "path": "assets/voice/g_word0.mp3",
+      "voice": "teacher_south",
+      "text": "con gà.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "g_word1",
+      "path": "assets/voice/g_word1.mp3",
+      "voice": "teacher_south",
+      "text": "con gấu.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "g_sample0",
+      "path": "assets/voice/g_sample0.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm gờ có trong từ nào nè? Đó là từ con gà!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "g_sample1",
+      "path": "assets/voice/g_sample1.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm gờ có trong từ nào nè? Đó là từ con gấu!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "g_intro",
+      "path": "assets/voice/g_intro.mp3",
+      "voice": "coach_fox",
+      "text": "Chào bé! Hôm nay mình cùng làm quen với chữ gờ nhé!",
+      "style": "Giọng Cáo Nhỏ vui tươi, thân thiện."
+    },
+    {
+      "id": "g_review",
+      "path": "assets/voice/g_review.mp3",
+      "voice": "coach_fox",
+      "text": "Mình cùng ôn nhanh lại chữ gờ nhé bé!",
+      "style": "Giọng Cáo Nhỏ nhanh nhẹn, hào hứng."
+    },
+    {
+      "id": "g_pick",
+      "path": "assets/voice/g_pick.mp3",
+      "voice": "coach_fox",
+      "text": "Con tìm âm gờ nào!",
+      "style": "Giọng vui tươi, nhấn rõ âm mục tiêu."
+    },
+    {
+      "id": "g_bridge",
+      "path": "assets/voice/g_bridge.mp3",
+      "voice": "coach_fox",
+      "text": "Giỏi quá! Tiếp theo mình cùng khám phá chữ gờ nha!",
+      "style": "Giọng khích lệ."
+    },
+    {
+      "id": "wrong_g",
+      "path": "assets/voice/wrong_g.mp3",
+      "voice": "coach_fox",
+      "text": "Chữ này là âm gờ rồi. Suýt đúng rồi, con thử lại nhé!",
+      "style": "Giọng dịu dàng, động viên, tuyệt đối không trách mắng."
+    },
+    {
+      "id": "h_phoneme",
+      "path": "assets/voice/h_phoneme.mp3",
+      "voice": "teacher_south",
+      "text": "Âm hờ.",
+      "style": "Đọc thật chậm, tròn vành rõ chữ, nghỉ nhẹ cuối âm."
+    },
+    {
+      "id": "h_word0",
+      "path": "assets/voice/h_word0.mp3",
+      "voice": "teacher_south",
+      "text": "bông hoa.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "h_word1",
+      "path": "assets/voice/h_word1.mp3",
+      "voice": "teacher_south",
+      "text": "cái hộp.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "h_sample0",
+      "path": "assets/voice/h_sample0.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm hờ có trong từ nào nè? Đó là từ bông hoa!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "h_sample1",
+      "path": "assets/voice/h_sample1.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm hờ có trong từ nào nè? Đó là từ cái hộp!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "h_intro",
+      "path": "assets/voice/h_intro.mp3",
+      "voice": "coach_fox",
+      "text": "Chào bé! Hôm nay mình cùng làm quen với chữ hờ nhé!",
+      "style": "Giọng Cáo Nhỏ vui tươi, thân thiện."
+    },
+    {
+      "id": "h_review",
+      "path": "assets/voice/h_review.mp3",
+      "voice": "coach_fox",
+      "text": "Mình cùng ôn nhanh lại chữ hờ nhé bé!",
+      "style": "Giọng Cáo Nhỏ nhanh nhẹn, hào hứng."
+    },
+    {
+      "id": "h_pick",
+      "path": "assets/voice/h_pick.mp3",
+      "voice": "coach_fox",
+      "text": "Con tìm âm hờ nào!",
+      "style": "Giọng vui tươi, nhấn rõ âm mục tiêu."
+    },
+    {
+      "id": "h_bridge",
+      "path": "assets/voice/h_bridge.mp3",
+      "voice": "coach_fox",
+      "text": "Giỏi quá! Tiếp theo mình cùng khám phá chữ hờ nha!",
+      "style": "Giọng khích lệ."
+    },
+    {
+      "id": "wrong_h",
+      "path": "assets/voice/wrong_h.mp3",
+      "voice": "coach_fox",
+      "text": "Chữ này là âm hờ rồi. Suýt đúng rồi, con thử lại nhé!",
+      "style": "Giọng dịu dàng, động viên, tuyệt đối không trách mắng."
+    },
+    {
+      "id": "i_phoneme",
+      "path": "assets/voice/i_phoneme.mp3",
+      "voice": "teacher_south",
+      "text": "Âm i.",
+      "style": "Đọc thật chậm, tròn vành rõ chữ, nghỉ nhẹ cuối âm."
+    },
+    {
+      "id": "i_word0",
+      "path": "assets/voice/i_word0.mp3",
+      "voice": "teacher_south",
+      "text": "cái kim.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "i_word1",
+      "path": "assets/voice/i_word1.mp3",
+      "voice": "teacher_south",
+      "text": "bút chì.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "i_sample0",
+      "path": "assets/voice/i_sample0.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm i có trong từ nào nè? Đó là từ cái kim!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "i_sample1",
+      "path": "assets/voice/i_sample1.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm i có trong từ nào nè? Đó là từ bút chì!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "i_intro",
+      "path": "assets/voice/i_intro.mp3",
+      "voice": "coach_fox",
+      "text": "Chào bé! Hôm nay mình cùng làm quen với chữ i nhé!",
+      "style": "Giọng Cáo Nhỏ vui tươi, thân thiện."
+    },
+    {
+      "id": "i_review",
+      "path": "assets/voice/i_review.mp3",
+      "voice": "coach_fox",
+      "text": "Mình cùng ôn nhanh lại chữ i nhé bé!",
+      "style": "Giọng Cáo Nhỏ nhanh nhẹn, hào hứng."
+    },
+    {
+      "id": "i_pick",
+      "path": "assets/voice/i_pick.mp3",
+      "voice": "coach_fox",
+      "text": "Con tìm âm i nào!",
+      "style": "Giọng vui tươi, nhấn rõ âm mục tiêu."
+    },
+    {
+      "id": "i_bridge",
+      "path": "assets/voice/i_bridge.mp3",
+      "voice": "coach_fox",
+      "text": "Giỏi quá! Tiếp theo mình cùng khám phá chữ i nha!",
+      "style": "Giọng khích lệ."
+    },
+    {
+      "id": "wrong_i",
+      "path": "assets/voice/wrong_i.mp3",
+      "voice": "coach_fox",
+      "text": "Chữ này là âm i rồi. Suýt đúng rồi, con thử lại nhé!",
+      "style": "Giọng dịu dàng, động viên, tuyệt đối không trách mắng."
+    },
+    {
+      "id": "k_phoneme",
+      "path": "assets/voice/k_phoneme.mp3",
+      "voice": "teacher_south",
+      "text": "Âm ca.",
+      "style": "Đọc thật chậm, tròn vành rõ chữ, nghỉ nhẹ cuối âm."
+    },
+    {
+      "id": "k_word0",
+      "path": "assets/voice/k_word0.mp3",
+      "voice": "teacher_south",
+      "text": "thước kẻ.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "k_word1",
+      "path": "assets/voice/k_word1.mp3",
+      "voice": "teacher_south",
+      "text": "cái kéo.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "k_sample0",
+      "path": "assets/voice/k_sample0.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm ca có trong từ nào nè? Đó là từ thước kẻ!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "k_sample1",
+      "path": "assets/voice/k_sample1.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm ca có trong từ nào nè? Đó là từ cái kéo!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "k_intro",
+      "path": "assets/voice/k_intro.mp3",
+      "voice": "coach_fox",
+      "text": "Chào bé! Hôm nay mình cùng làm quen với chữ ca nhé!",
+      "style": "Giọng Cáo Nhỏ vui tươi, thân thiện."
+    },
+    {
+      "id": "k_review",
+      "path": "assets/voice/k_review.mp3",
+      "voice": "coach_fox",
+      "text": "Mình cùng ôn nhanh lại chữ ca nhé bé!",
+      "style": "Giọng Cáo Nhỏ nhanh nhẹn, hào hứng."
+    },
+    {
+      "id": "k_pick",
+      "path": "assets/voice/k_pick.mp3",
+      "voice": "coach_fox",
+      "text": "Con tìm âm ca nào!",
+      "style": "Giọng vui tươi, nhấn rõ âm mục tiêu."
+    },
+    {
+      "id": "k_bridge",
+      "path": "assets/voice/k_bridge.mp3",
+      "voice": "coach_fox",
+      "text": "Giỏi quá! Tiếp theo mình cùng khám phá chữ ca nha!",
+      "style": "Giọng khích lệ."
+    },
+    {
+      "id": "wrong_k",
+      "path": "assets/voice/wrong_k.mp3",
+      "voice": "coach_fox",
+      "text": "Chữ này là âm ca rồi. Suýt đúng rồi, con thử lại nhé!",
+      "style": "Giọng dịu dàng, động viên, tuyệt đối không trách mắng."
+    },
+    {
+      "id": "l_phoneme",
+      "path": "assets/voice/l_phoneme.mp3",
+      "voice": "teacher_south",
+      "text": "Âm lờ.",
+      "style": "Đọc thật chậm, tròn vành rõ chữ, nghỉ nhẹ cuối âm."
+    },
+    {
+      "id": "l_word0",
+      "path": "assets/voice/l_word0.mp3",
+      "voice": "teacher_south",
+      "text": "quả lê.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "l_word1",
+      "path": "assets/voice/l_word1.mp3",
+      "voice": "teacher_south",
+      "text": "con lợn.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "l_sample0",
+      "path": "assets/voice/l_sample0.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm lờ có trong từ nào nè? Đó là từ quả lê!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "l_sample1",
+      "path": "assets/voice/l_sample1.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm lờ có trong từ nào nè? Đó là từ con lợn!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "l_intro",
+      "path": "assets/voice/l_intro.mp3",
+      "voice": "coach_fox",
+      "text": "Chào bé! Hôm nay mình cùng làm quen với chữ lờ nhé!",
+      "style": "Giọng Cáo Nhỏ vui tươi, thân thiện."
+    },
+    {
+      "id": "l_review",
+      "path": "assets/voice/l_review.mp3",
+      "voice": "coach_fox",
+      "text": "Mình cùng ôn nhanh lại chữ lờ nhé bé!",
+      "style": "Giọng Cáo Nhỏ nhanh nhẹn, hào hứng."
+    },
+    {
+      "id": "l_pick",
+      "path": "assets/voice/l_pick.mp3",
+      "voice": "coach_fox",
+      "text": "Con tìm âm lờ nào!",
+      "style": "Giọng vui tươi, nhấn rõ âm mục tiêu."
+    },
+    {
+      "id": "l_bridge",
+      "path": "assets/voice/l_bridge.mp3",
+      "voice": "coach_fox",
+      "text": "Giỏi quá! Tiếp theo mình cùng khám phá chữ lờ nha!",
+      "style": "Giọng khích lệ."
+    },
+    {
+      "id": "wrong_l",
+      "path": "assets/voice/wrong_l.mp3",
+      "voice": "coach_fox",
+      "text": "Chữ này là âm lờ rồi. Suýt đúng rồi, con thử lại nhé!",
+      "style": "Giọng dịu dàng, động viên, tuyệt đối không trách mắng."
+    },
+    {
+      "id": "m_phoneme",
+      "path": "assets/voice/m_phoneme.mp3",
+      "voice": "teacher_south",
+      "text": "Âm mờ.",
+      "style": "Đọc thật chậm, tròn vành rõ chữ, nghỉ nhẹ cuối âm."
+    },
+    {
+      "id": "m_word0",
+      "path": "assets/voice/m_word0.mp3",
+      "voice": "teacher_south",
+      "text": "con mèo.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "m_word1",
+      "path": "assets/voice/m_word1.mp3",
+      "voice": "teacher_south",
+      "text": "con mực.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "m_sample0",
+      "path": "assets/voice/m_sample0.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm mờ có trong từ nào nè? Đó là từ con mèo!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "m_sample1",
+      "path": "assets/voice/m_sample1.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm mờ có trong từ nào nè? Đó là từ con mực!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "m_intro",
+      "path": "assets/voice/m_intro.mp3",
+      "voice": "coach_fox",
+      "text": "Chào bé! Hôm nay mình cùng làm quen với chữ mờ nhé!",
+      "style": "Giọng Cáo Nhỏ vui tươi, thân thiện."
+    },
+    {
+      "id": "m_review",
+      "path": "assets/voice/m_review.mp3",
+      "voice": "coach_fox",
+      "text": "Mình cùng ôn nhanh lại chữ mờ nhé bé!",
+      "style": "Giọng Cáo Nhỏ nhanh nhẹn, hào hứng."
+    },
+    {
+      "id": "m_pick",
+      "path": "assets/voice/m_pick.mp3",
+      "voice": "coach_fox",
+      "text": "Con tìm âm mờ nào!",
+      "style": "Giọng vui tươi, nhấn rõ âm mục tiêu."
+    },
+    {
+      "id": "m_bridge",
+      "path": "assets/voice/m_bridge.mp3",
+      "voice": "coach_fox",
+      "text": "Giỏi quá! Tiếp theo mình cùng khám phá chữ mờ nha!",
+      "style": "Giọng khích lệ."
+    },
+    {
+      "id": "wrong_m",
+      "path": "assets/voice/wrong_m.mp3",
+      "voice": "coach_fox",
+      "text": "Chữ này là âm mờ rồi. Suýt đúng rồi, con thử lại nhé!",
+      "style": "Giọng dịu dàng, động viên, tuyệt đối không trách mắng."
+    },
+    {
+      "id": "n_phoneme",
+      "path": "assets/voice/n_phoneme.mp3",
+      "voice": "teacher_south",
+      "text": "Âm nờ.",
+      "style": "Đọc thật chậm, tròn vành rõ chữ, nghỉ nhẹ cuối âm."
+    },
+    {
+      "id": "n_word0",
+      "path": "assets/voice/n_word0.mp3",
+      "voice": "teacher_south",
+      "text": "cái nón.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "n_word1",
+      "path": "assets/voice/n_word1.mp3",
+      "voice": "teacher_south",
+      "text": "quả na.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "n_sample0",
+      "path": "assets/voice/n_sample0.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm nờ có trong từ nào nè? Đó là từ cái nón!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "n_sample1",
+      "path": "assets/voice/n_sample1.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm nờ có trong từ nào nè? Đó là từ quả na!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "n_intro",
+      "path": "assets/voice/n_intro.mp3",
+      "voice": "coach_fox",
+      "text": "Chào bé! Hôm nay mình cùng làm quen với chữ nờ nhé!",
+      "style": "Giọng Cáo Nhỏ vui tươi, thân thiện."
+    },
+    {
+      "id": "n_review",
+      "path": "assets/voice/n_review.mp3",
+      "voice": "coach_fox",
+      "text": "Mình cùng ôn nhanh lại chữ nờ nhé bé!",
+      "style": "Giọng Cáo Nhỏ nhanh nhẹn, hào hứng."
+    },
+    {
+      "id": "n_pick",
+      "path": "assets/voice/n_pick.mp3",
+      "voice": "coach_fox",
+      "text": "Con tìm âm nờ nào!",
+      "style": "Giọng vui tươi, nhấn rõ âm mục tiêu."
+    },
+    {
+      "id": "n_bridge",
+      "path": "assets/voice/n_bridge.mp3",
+      "voice": "coach_fox",
+      "text": "Giỏi quá! Tiếp theo mình cùng khám phá chữ nờ nha!",
+      "style": "Giọng khích lệ."
+    },
+    {
+      "id": "wrong_n",
+      "path": "assets/voice/wrong_n.mp3",
+      "voice": "coach_fox",
+      "text": "Chữ này là âm nờ rồi. Suýt đúng rồi, con thử lại nhé!",
+      "style": "Giọng dịu dàng, động viên, tuyệt đối không trách mắng."
+    },
+    {
+      "id": "o_phoneme",
+      "path": "assets/voice/o_phoneme.mp3",
+      "voice": "teacher_south",
+      "text": "Âm o. Ò ó o. Âm o.",
+      "style": "Đọc thật chậm, tròn vành rõ chữ, nghỉ nhẹ cuối âm."
+    },
+    {
+      "id": "o_word0",
+      "path": "assets/voice/o_word0.mp3",
+      "voice": "teacher_south",
+      "text": "con ong.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "o_word1",
+      "path": "assets/voice/o_word1.mp3",
+      "voice": "teacher_south",
+      "text": "con bò.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "o_sample0",
+      "path": "assets/voice/o_sample0.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm o tròn có trong từ nào nè? Đó là từ con ong!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "o_sample1",
+      "path": "assets/voice/o_sample1.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm o tròn có trong từ nào nè? Đó là từ con bò!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "o_intro",
+      "path": "assets/voice/o_intro.mp3",
+      "voice": "coach_fox",
+      "text": "Chào bé! Hôm nay mình cùng làm quen với chữ o tròn nhé!",
+      "style": "Giọng Cáo Nhỏ vui tươi, thân thiện."
+    },
+    {
+      "id": "o_review",
+      "path": "assets/voice/o_review.mp3",
+      "voice": "coach_fox",
+      "text": "Mình cùng ôn nhanh lại chữ o tròn nhé bé!",
+      "style": "Giọng Cáo Nhỏ nhanh nhẹn, hào hứng."
+    },
+    {
+      "id": "o_pick",
+      "path": "assets/voice/o_pick.mp3",
+      "voice": "coach_fox",
+      "text": "Con tìm âm o tròn nào!",
+      "style": "Giọng vui tươi, nhấn rõ âm mục tiêu."
+    },
+    {
+      "id": "o_bridge",
+      "path": "assets/voice/o_bridge.mp3",
+      "voice": "coach_fox",
+      "text": "Giỏi quá! Tiếp theo mình cùng khám phá chữ o tròn nha!",
+      "style": "Giọng khích lệ."
+    },
+    {
+      "id": "wrong_o",
+      "path": "assets/voice/wrong_o.mp3",
+      "voice": "coach_fox",
+      "text": "Chữ này là âm o tròn rồi. Suýt đúng rồi, con thử lại nhé!",
+      "style": "Giọng dịu dàng, động viên, tuyệt đối không trách mắng."
+    },
+    {
+      "id": "oo_phoneme",
+      "path": "assets/voice/oo_phoneme.mp3",
+      "voice": "teacher_south",
+      "text": "Âm ô.",
+      "style": "Đọc thật chậm, tròn vành rõ chữ, nghỉ nhẹ cuối âm."
+    },
+    {
+      "id": "oo_word0",
+      "path": "assets/voice/oo_word0.mp3",
+      "voice": "teacher_south",
+      "text": "cái ô.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "oo_word1",
+      "path": "assets/voice/oo_word1.mp3",
+      "voice": "teacher_south",
+      "text": "con ốc.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "oo_sample0",
+      "path": "assets/voice/oo_sample0.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm ô có trong từ nào nè? Đó là từ cái ô!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "oo_sample1",
+      "path": "assets/voice/oo_sample1.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm ô có trong từ nào nè? Đó là từ con ốc!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "oo_intro",
+      "path": "assets/voice/oo_intro.mp3",
+      "voice": "coach_fox",
+      "text": "Chào bé! Hôm nay mình cùng làm quen với chữ ô nhé!",
+      "style": "Giọng Cáo Nhỏ vui tươi, thân thiện."
+    },
+    {
+      "id": "oo_review",
+      "path": "assets/voice/oo_review.mp3",
+      "voice": "coach_fox",
+      "text": "Mình cùng ôn nhanh lại chữ ô nhé bé!",
+      "style": "Giọng Cáo Nhỏ nhanh nhẹn, hào hứng."
+    },
+    {
+      "id": "oo_pick",
+      "path": "assets/voice/oo_pick.mp3",
+      "voice": "coach_fox",
+      "text": "Con tìm âm ô nào!",
+      "style": "Giọng vui tươi, nhấn rõ âm mục tiêu."
+    },
+    {
+      "id": "oo_bridge",
+      "path": "assets/voice/oo_bridge.mp3",
+      "voice": "coach_fox",
+      "text": "Giỏi quá! Tiếp theo mình cùng khám phá chữ ô nha!",
+      "style": "Giọng khích lệ."
+    },
+    {
+      "id": "wrong_oo",
+      "path": "assets/voice/wrong_oo.mp3",
+      "voice": "coach_fox",
+      "text": "Chữ này là âm ô rồi. Suýt đúng rồi, con thử lại nhé!",
+      "style": "Giọng dịu dàng, động viên, tuyệt đối không trách mắng."
+    },
+    {
+      "id": "ow_phoneme",
+      "path": "assets/voice/ow_phoneme.mp3",
+      "voice": "teacher_south",
+      "text": "Âm ơ.",
+      "style": "Đọc thật chậm, tròn vành rõ chữ, nghỉ nhẹ cuối âm."
+    },
+    {
+      "id": "ow_word0",
+      "path": "assets/voice/ow_word0.mp3",
+      "voice": "teacher_south",
+      "text": "quả mơ.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "ow_word1",
+      "path": "assets/voice/ow_word1.mp3",
+      "voice": "teacher_south",
+      "text": "quả bơ.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "ow_sample0",
+      "path": "assets/voice/ow_sample0.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm ơ có trong từ nào nè? Đó là từ quả mơ!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "ow_sample1",
+      "path": "assets/voice/ow_sample1.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm ơ có trong từ nào nè? Đó là từ quả bơ!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "ow_intro",
+      "path": "assets/voice/ow_intro.mp3",
+      "voice": "coach_fox",
+      "text": "Chào bé! Hôm nay mình cùng làm quen với chữ ơ nhé!",
+      "style": "Giọng Cáo Nhỏ vui tươi, thân thiện."
+    },
+    {
+      "id": "ow_review",
+      "path": "assets/voice/ow_review.mp3",
+      "voice": "coach_fox",
+      "text": "Mình cùng ôn nhanh lại chữ ơ nhé bé!",
+      "style": "Giọng Cáo Nhỏ nhanh nhẹn, hào hứng."
+    },
+    {
+      "id": "ow_pick",
+      "path": "assets/voice/ow_pick.mp3",
+      "voice": "coach_fox",
+      "text": "Con tìm âm ơ nào!",
+      "style": "Giọng vui tươi, nhấn rõ âm mục tiêu."
+    },
+    {
+      "id": "ow_bridge",
+      "path": "assets/voice/ow_bridge.mp3",
+      "voice": "coach_fox",
+      "text": "Giỏi quá! Tiếp theo mình cùng khám phá chữ ơ nha!",
+      "style": "Giọng khích lệ."
+    },
+    {
+      "id": "wrong_ow",
+      "path": "assets/voice/wrong_ow.mp3",
+      "voice": "coach_fox",
+      "text": "Chữ này là âm ơ rồi. Suýt đúng rồi, con thử lại nhé!",
+      "style": "Giọng dịu dàng, động viên, tuyệt đối không trách mắng."
+    },
+    {
+      "id": "p_phoneme",
+      "path": "assets/voice/p_phoneme.mp3",
+      "voice": "teacher_south",
+      "text": "Âm pờ.",
+      "style": "Đọc thật chậm, tròn vành rõ chữ, nghỉ nhẹ cuối âm."
+    },
+    {
+      "id": "p_word0",
+      "path": "assets/voice/p_word0.mp3",
+      "voice": "teacher_south",
+      "text": "viên pin.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "p_word1",
+      "path": "assets/voice/p_word1.mp3",
+      "voice": "teacher_south",
+      "text": "đèn pin.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "p_sample0",
+      "path": "assets/voice/p_sample0.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm pờ có trong từ nào nè? Đó là từ viên pin!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "p_sample1",
+      "path": "assets/voice/p_sample1.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm pờ có trong từ nào nè? Đó là từ đèn pin!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "p_intro",
+      "path": "assets/voice/p_intro.mp3",
+      "voice": "coach_fox",
+      "text": "Chào bé! Hôm nay mình cùng làm quen với chữ pờ nhé!",
+      "style": "Giọng Cáo Nhỏ vui tươi, thân thiện."
+    },
+    {
+      "id": "p_review",
+      "path": "assets/voice/p_review.mp3",
+      "voice": "coach_fox",
+      "text": "Mình cùng ôn nhanh lại chữ pờ nhé bé!",
+      "style": "Giọng Cáo Nhỏ nhanh nhẹn, hào hứng."
+    },
+    {
+      "id": "p_pick",
+      "path": "assets/voice/p_pick.mp3",
+      "voice": "coach_fox",
+      "text": "Con tìm âm pờ nào!",
+      "style": "Giọng vui tươi, nhấn rõ âm mục tiêu."
+    },
+    {
+      "id": "p_bridge",
+      "path": "assets/voice/p_bridge.mp3",
+      "voice": "coach_fox",
+      "text": "Giỏi quá! Tiếp theo mình cùng khám phá chữ pờ nha!",
+      "style": "Giọng khích lệ."
+    },
+    {
+      "id": "wrong_p",
+      "path": "assets/voice/wrong_p.mp3",
+      "voice": "coach_fox",
+      "text": "Chữ này là âm pờ rồi. Suýt đúng rồi, con thử lại nhé!",
+      "style": "Giọng dịu dàng, động viên, tuyệt đối không trách mắng."
+    },
+    {
+      "id": "q_phoneme",
+      "path": "assets/voice/q_phoneme.mp3",
+      "voice": "teacher_south",
+      "text": "Âm quờ.",
+      "style": "Đọc thật chậm, tròn vành rõ chữ, nghỉ nhẹ cuối âm."
+    },
+    {
+      "id": "q_word0",
+      "path": "assets/voice/q_word0.mp3",
+      "voice": "teacher_south",
+      "text": "cái quạt.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "q_word1",
+      "path": "assets/voice/q_word1.mp3",
+      "voice": "teacher_south",
+      "text": "quả quýt.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "q_sample0",
+      "path": "assets/voice/q_sample0.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm quờ có trong từ nào nè? Đó là từ cái quạt!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "q_sample1",
+      "path": "assets/voice/q_sample1.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm quờ có trong từ nào nè? Đó là từ quả quýt!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "q_intro",
+      "path": "assets/voice/q_intro.mp3",
+      "voice": "coach_fox",
+      "text": "Chào bé! Hôm nay mình cùng làm quen với chữ quờ nhé!",
+      "style": "Giọng Cáo Nhỏ vui tươi, thân thiện."
+    },
+    {
+      "id": "q_review",
+      "path": "assets/voice/q_review.mp3",
+      "voice": "coach_fox",
+      "text": "Mình cùng ôn nhanh lại chữ quờ nhé bé!",
+      "style": "Giọng Cáo Nhỏ nhanh nhẹn, hào hứng."
+    },
+    {
+      "id": "q_pick",
+      "path": "assets/voice/q_pick.mp3",
+      "voice": "coach_fox",
+      "text": "Con tìm âm quờ nào!",
+      "style": "Giọng vui tươi, nhấn rõ âm mục tiêu."
+    },
+    {
+      "id": "q_bridge",
+      "path": "assets/voice/q_bridge.mp3",
+      "voice": "coach_fox",
+      "text": "Giỏi quá! Tiếp theo mình cùng khám phá chữ quờ nha!",
+      "style": "Giọng khích lệ."
+    },
+    {
+      "id": "wrong_q",
+      "path": "assets/voice/wrong_q.mp3",
+      "voice": "coach_fox",
+      "text": "Chữ này là âm quờ rồi. Suýt đúng rồi, con thử lại nhé!",
+      "style": "Giọng dịu dàng, động viên, tuyệt đối không trách mắng."
+    },
+    {
+      "id": "r_phoneme",
+      "path": "assets/voice/r_phoneme.mp3",
+      "voice": "teacher_south",
+      "text": "Âm rờ.",
+      "style": "Đọc thật chậm, tròn vành rõ chữ, nghỉ nhẹ cuối âm."
+    },
+    {
+      "id": "r_word0",
+      "path": "assets/voice/r_word0.mp3",
+      "voice": "teacher_south",
+      "text": "con rắn.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "r_word1",
+      "path": "assets/voice/r_word1.mp3",
+      "voice": "teacher_south",
+      "text": "củ cà rốt.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "r_sample0",
+      "path": "assets/voice/r_sample0.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm rờ có trong từ nào nè? Đó là từ con rắn!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "r_sample1",
+      "path": "assets/voice/r_sample1.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm rờ có trong từ nào nè? Đó là từ củ cà rốt!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "r_intro",
+      "path": "assets/voice/r_intro.mp3",
+      "voice": "coach_fox",
+      "text": "Chào bé! Hôm nay mình cùng làm quen với chữ rờ nhé!",
+      "style": "Giọng Cáo Nhỏ vui tươi, thân thiện."
+    },
+    {
+      "id": "r_review",
+      "path": "assets/voice/r_review.mp3",
+      "voice": "coach_fox",
+      "text": "Mình cùng ôn nhanh lại chữ rờ nhé bé!",
+      "style": "Giọng Cáo Nhỏ nhanh nhẹn, hào hứng."
+    },
+    {
+      "id": "r_pick",
+      "path": "assets/voice/r_pick.mp3",
+      "voice": "coach_fox",
+      "text": "Con tìm âm rờ nào!",
+      "style": "Giọng vui tươi, nhấn rõ âm mục tiêu."
+    },
+    {
+      "id": "r_bridge",
+      "path": "assets/voice/r_bridge.mp3",
+      "voice": "coach_fox",
+      "text": "Giỏi quá! Tiếp theo mình cùng khám phá chữ rờ nha!",
+      "style": "Giọng khích lệ."
+    },
+    {
+      "id": "wrong_r",
+      "path": "assets/voice/wrong_r.mp3",
+      "voice": "coach_fox",
+      "text": "Chữ này là âm rờ rồi. Suýt đúng rồi, con thử lại nhé!",
+      "style": "Giọng dịu dàng, động viên, tuyệt đối không trách mắng."
+    },
+    {
+      "id": "s_phoneme",
+      "path": "assets/voice/s_phoneme.mp3",
+      "voice": "teacher_south",
+      "text": "Âm sờ.",
+      "style": "Đọc thật chậm, tròn vành rõ chữ, nghỉ nhẹ cuối âm."
+    },
+    {
+      "id": "s_word0",
+      "path": "assets/voice/s_word0.mp3",
+      "voice": "teacher_south",
+      "text": "ngôi sao.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "s_word1",
+      "path": "assets/voice/s_word1.mp3",
+      "voice": "teacher_south",
+      "text": "hoa sen.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "s_sample0",
+      "path": "assets/voice/s_sample0.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm sờ có trong từ nào nè? Đó là từ ngôi sao!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "s_sample1",
+      "path": "assets/voice/s_sample1.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm sờ có trong từ nào nè? Đó là từ hoa sen!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "s_intro",
+      "path": "assets/voice/s_intro.mp3",
+      "voice": "coach_fox",
+      "text": "Chào bé! Hôm nay mình cùng làm quen với chữ sờ nhé!",
+      "style": "Giọng Cáo Nhỏ vui tươi, thân thiện."
+    },
+    {
+      "id": "s_review",
+      "path": "assets/voice/s_review.mp3",
+      "voice": "coach_fox",
+      "text": "Mình cùng ôn nhanh lại chữ sờ nhé bé!",
+      "style": "Giọng Cáo Nhỏ nhanh nhẹn, hào hứng."
+    },
+    {
+      "id": "s_pick",
+      "path": "assets/voice/s_pick.mp3",
+      "voice": "coach_fox",
+      "text": "Con tìm âm sờ nào!",
+      "style": "Giọng vui tươi, nhấn rõ âm mục tiêu."
+    },
+    {
+      "id": "s_bridge",
+      "path": "assets/voice/s_bridge.mp3",
+      "voice": "coach_fox",
+      "text": "Giỏi quá! Tiếp theo mình cùng khám phá chữ sờ nha!",
+      "style": "Giọng khích lệ."
+    },
+    {
+      "id": "wrong_s",
+      "path": "assets/voice/wrong_s.mp3",
+      "voice": "coach_fox",
+      "text": "Chữ này là âm sờ rồi. Suýt đúng rồi, con thử lại nhé!",
+      "style": "Giọng dịu dàng, động viên, tuyệt đối không trách mắng."
+    },
+    {
+      "id": "t_phoneme",
+      "path": "assets/voice/t_phoneme.mp3",
+      "voice": "teacher_south",
+      "text": "Âm tờ.",
+      "style": "Đọc thật chậm, tròn vành rõ chữ, nghỉ nhẹ cuối âm."
+    },
+    {
+      "id": "t_word0",
+      "path": "assets/voice/t_word0.mp3",
+      "voice": "teacher_south",
+      "text": "con tôm.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "t_word1",
+      "path": "assets/voice/t_word1.mp3",
+      "voice": "teacher_south",
+      "text": "con thỏ.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "t_sample0",
+      "path": "assets/voice/t_sample0.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm tờ có trong từ nào nè? Đó là từ con tôm!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "t_sample1",
+      "path": "assets/voice/t_sample1.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm tờ có trong từ nào nè? Đó là từ con thỏ!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "t_intro",
+      "path": "assets/voice/t_intro.mp3",
+      "voice": "coach_fox",
+      "text": "Chào bé! Hôm nay mình cùng làm quen với chữ tờ nhé!",
+      "style": "Giọng Cáo Nhỏ vui tươi, thân thiện."
+    },
+    {
+      "id": "t_review",
+      "path": "assets/voice/t_review.mp3",
+      "voice": "coach_fox",
+      "text": "Mình cùng ôn nhanh lại chữ tờ nhé bé!",
+      "style": "Giọng Cáo Nhỏ nhanh nhẹn, hào hứng."
+    },
+    {
+      "id": "t_pick",
+      "path": "assets/voice/t_pick.mp3",
+      "voice": "coach_fox",
+      "text": "Con tìm âm tờ nào!",
+      "style": "Giọng vui tươi, nhấn rõ âm mục tiêu."
+    },
+    {
+      "id": "t_bridge",
+      "path": "assets/voice/t_bridge.mp3",
+      "voice": "coach_fox",
+      "text": "Giỏi quá! Tiếp theo mình cùng khám phá chữ tờ nha!",
+      "style": "Giọng khích lệ."
+    },
+    {
+      "id": "wrong_t",
+      "path": "assets/voice/wrong_t.mp3",
+      "voice": "coach_fox",
+      "text": "Chữ này là âm tờ rồi. Suýt đúng rồi, con thử lại nhé!",
+      "style": "Giọng dịu dàng, động viên, tuyệt đối không trách mắng."
+    },
+    {
+      "id": "u_phoneme",
+      "path": "assets/voice/u_phoneme.mp3",
+      "voice": "teacher_south",
+      "text": "Âm u.",
+      "style": "Đọc thật chậm, tròn vành rõ chữ, nghỉ nhẹ cuối âm."
+    },
+    {
+      "id": "u_word0",
+      "path": "assets/voice/u_word0.mp3",
+      "voice": "teacher_south",
+      "text": "ống hút.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "u_word1",
+      "path": "assets/voice/u_word1.mp3",
+      "voice": "teacher_south",
+      "text": "cái lu.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "u_sample0",
+      "path": "assets/voice/u_sample0.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm u có trong từ nào nè? Đó là từ ống hút!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "u_sample1",
+      "path": "assets/voice/u_sample1.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm u có trong từ nào nè? Đó là từ cái lu!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "u_intro",
+      "path": "assets/voice/u_intro.mp3",
+      "voice": "coach_fox",
+      "text": "Chào bé! Hôm nay mình cùng làm quen với chữ u nhé!",
+      "style": "Giọng Cáo Nhỏ vui tươi, thân thiện."
+    },
+    {
+      "id": "u_review",
+      "path": "assets/voice/u_review.mp3",
+      "voice": "coach_fox",
+      "text": "Mình cùng ôn nhanh lại chữ u nhé bé!",
+      "style": "Giọng Cáo Nhỏ nhanh nhẹn, hào hứng."
+    },
+    {
+      "id": "u_pick",
+      "path": "assets/voice/u_pick.mp3",
+      "voice": "coach_fox",
+      "text": "Con tìm âm u nào!",
+      "style": "Giọng vui tươi, nhấn rõ âm mục tiêu."
+    },
+    {
+      "id": "u_bridge",
+      "path": "assets/voice/u_bridge.mp3",
+      "voice": "coach_fox",
+      "text": "Giỏi quá! Tiếp theo mình cùng khám phá chữ u nha!",
+      "style": "Giọng khích lệ."
+    },
+    {
+      "id": "wrong_u",
+      "path": "assets/voice/wrong_u.mp3",
+      "voice": "coach_fox",
+      "text": "Chữ này là âm u rồi. Suýt đúng rồi, con thử lại nhé!",
+      "style": "Giọng dịu dàng, động viên, tuyệt đối không trách mắng."
+    },
+    {
+      "id": "uw_phoneme",
+      "path": "assets/voice/uw_phoneme.mp3",
+      "voice": "teacher_south",
+      "text": "Âm ư.",
+      "style": "Đọc thật chậm, tròn vành rõ chữ, nghỉ nhẹ cuối âm."
+    },
+    {
+      "id": "uw_word0",
+      "path": "assets/voice/uw_word0.mp3",
+      "voice": "teacher_south",
+      "text": "con cừu.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "uw_word1",
+      "path": "assets/voice/uw_word1.mp3",
+      "voice": "teacher_south",
+      "text": "sư tử.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "uw_sample0",
+      "path": "assets/voice/uw_sample0.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm ư có trong từ nào nè? Đó là từ con cừu!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "uw_sample1",
+      "path": "assets/voice/uw_sample1.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm ư có trong từ nào nè? Đó là từ sư tử!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "uw_intro",
+      "path": "assets/voice/uw_intro.mp3",
+      "voice": "coach_fox",
+      "text": "Chào bé! Hôm nay mình cùng làm quen với chữ ư nhé!",
+      "style": "Giọng Cáo Nhỏ vui tươi, thân thiện."
+    },
+    {
+      "id": "uw_review",
+      "path": "assets/voice/uw_review.mp3",
+      "voice": "coach_fox",
+      "text": "Mình cùng ôn nhanh lại chữ ư nhé bé!",
+      "style": "Giọng Cáo Nhỏ nhanh nhẹn, hào hứng."
+    },
+    {
+      "id": "uw_pick",
+      "path": "assets/voice/uw_pick.mp3",
+      "voice": "coach_fox",
+      "text": "Con tìm âm ư nào!",
+      "style": "Giọng vui tươi, nhấn rõ âm mục tiêu."
+    },
+    {
+      "id": "uw_bridge",
+      "path": "assets/voice/uw_bridge.mp3",
+      "voice": "coach_fox",
+      "text": "Giỏi quá! Tiếp theo mình cùng khám phá chữ ư nha!",
+      "style": "Giọng khích lệ."
+    },
+    {
+      "id": "wrong_uw",
+      "path": "assets/voice/wrong_uw.mp3",
+      "voice": "coach_fox",
+      "text": "Chữ này là âm ư rồi. Suýt đúng rồi, con thử lại nhé!",
+      "style": "Giọng dịu dàng, động viên, tuyệt đối không trách mắng."
+    },
+    {
+      "id": "v_phoneme",
+      "path": "assets/voice/v_phoneme.mp3",
+      "voice": "teacher_south",
+      "text": "Âm vờ.",
+      "style": "Đọc thật chậm, tròn vành rõ chữ, nghỉ nhẹ cuối âm."
+    },
+    {
+      "id": "v_word0",
+      "path": "assets/voice/v_word0.mp3",
+      "voice": "teacher_south",
+      "text": "cuộn vải.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "v_word1",
+      "path": "assets/voice/v_word1.mp3",
+      "voice": "teacher_south",
+      "text": "con vịt.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "v_sample0",
+      "path": "assets/voice/v_sample0.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm vờ có trong từ nào nè? Đó là từ cuộn vải!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "v_sample1",
+      "path": "assets/voice/v_sample1.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm vờ có trong từ nào nè? Đó là từ con vịt!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "v_intro",
+      "path": "assets/voice/v_intro.mp3",
+      "voice": "coach_fox",
+      "text": "Chào bé! Hôm nay mình cùng làm quen với chữ vờ nhé!",
+      "style": "Giọng Cáo Nhỏ vui tươi, thân thiện."
+    },
+    {
+      "id": "v_review",
+      "path": "assets/voice/v_review.mp3",
+      "voice": "coach_fox",
+      "text": "Mình cùng ôn nhanh lại chữ vờ nhé bé!",
+      "style": "Giọng Cáo Nhỏ nhanh nhẹn, hào hứng."
+    },
+    {
+      "id": "v_pick",
+      "path": "assets/voice/v_pick.mp3",
+      "voice": "coach_fox",
+      "text": "Con tìm âm vờ nào!",
+      "style": "Giọng vui tươi, nhấn rõ âm mục tiêu."
+    },
+    {
+      "id": "v_bridge",
+      "path": "assets/voice/v_bridge.mp3",
+      "voice": "coach_fox",
+      "text": "Giỏi quá! Tiếp theo mình cùng khám phá chữ vờ nha!",
+      "style": "Giọng khích lệ."
+    },
+    {
+      "id": "wrong_v",
+      "path": "assets/voice/wrong_v.mp3",
+      "voice": "coach_fox",
+      "text": "Chữ này là âm vờ rồi. Suýt đúng rồi, con thử lại nhé!",
+      "style": "Giọng dịu dàng, động viên, tuyệt đối không trách mắng."
+    },
+    {
+      "id": "x_phoneme",
+      "path": "assets/voice/x_phoneme.mp3",
+      "voice": "teacher_south",
+      "text": "Âm xờ.",
+      "style": "Đọc thật chậm, tròn vành rõ chữ, nghỉ nhẹ cuối âm."
+    },
+    {
+      "id": "x_word0",
+      "path": "assets/voice/x_word0.mp3",
+      "voice": "teacher_south",
+      "text": "máy xúc.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "x_word1",
+      "path": "assets/voice/x_word1.mp3",
+      "voice": "teacher_south",
+      "text": "xích đu.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "x_sample0",
+      "path": "assets/voice/x_sample0.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm xờ có trong từ nào nè? Đó là từ máy xúc!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "x_sample1",
+      "path": "assets/voice/x_sample1.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm xờ có trong từ nào nè? Đó là từ xích đu!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "x_intro",
+      "path": "assets/voice/x_intro.mp3",
+      "voice": "coach_fox",
+      "text": "Chào bé! Hôm nay mình cùng làm quen với chữ xờ nhé!",
+      "style": "Giọng Cáo Nhỏ vui tươi, thân thiện."
+    },
+    {
+      "id": "x_review",
+      "path": "assets/voice/x_review.mp3",
+      "voice": "coach_fox",
+      "text": "Mình cùng ôn nhanh lại chữ xờ nhé bé!",
+      "style": "Giọng Cáo Nhỏ nhanh nhẹn, hào hứng."
+    },
+    {
+      "id": "x_pick",
+      "path": "assets/voice/x_pick.mp3",
+      "voice": "coach_fox",
+      "text": "Con tìm âm xờ nào!",
+      "style": "Giọng vui tươi, nhấn rõ âm mục tiêu."
+    },
+    {
+      "id": "x_bridge",
+      "path": "assets/voice/x_bridge.mp3",
+      "voice": "coach_fox",
+      "text": "Giỏi quá! Tiếp theo mình cùng khám phá chữ xờ nha!",
+      "style": "Giọng khích lệ."
+    },
+    {
+      "id": "wrong_x",
+      "path": "assets/voice/wrong_x.mp3",
+      "voice": "coach_fox",
+      "text": "Chữ này là âm xờ rồi. Suýt đúng rồi, con thử lại nhé!",
+      "style": "Giọng dịu dàng, động viên, tuyệt đối không trách mắng."
+    },
+    {
+      "id": "y_phoneme",
+      "path": "assets/voice/y_phoneme.mp3",
+      "voice": "teacher_south",
+      "text": "Âm i dài.",
+      "style": "Đọc thật chậm, tròn vành rõ chữ, nghỉ nhẹ cuối âm."
+    },
+    {
+      "id": "y_word0",
+      "path": "assets/voice/y_word0.mp3",
+      "voice": "teacher_south",
+      "text": "y tá.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "y_word1",
+      "path": "assets/voice/y_word1.mp3",
+      "voice": "teacher_south",
+      "text": "chim yến.",
+      "style": "Đọc rõ từng tiếng, tự nhiên, ấm áp."
+    },
+    {
+      "id": "y_sample0",
+      "path": "assets/voice/y_sample0.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm i dài có trong từ nào nè? Đó là từ y tá!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "y_sample1",
+      "path": "assets/voice/y_sample1.mp3",
+      "voice": "teacher_south",
+      "text": "Đố bé âm i dài có trong từ nào nè? Đó là từ chim yến!",
+      "style": "Ngắt nhịp nhẹ trước đáp án, giọng vui tươi dẫn dắt trẻ."
+    },
+    {
+      "id": "y_intro",
+      "path": "assets/voice/y_intro.mp3",
+      "voice": "coach_fox",
+      "text": "Chào bé! Hôm nay mình cùng làm quen với chữ i dài nhé!",
+      "style": "Giọng Cáo Nhỏ vui tươi, thân thiện."
+    },
+    {
+      "id": "y_review",
+      "path": "assets/voice/y_review.mp3",
+      "voice": "coach_fox",
+      "text": "Mình cùng ôn nhanh lại chữ i dài nhé bé!",
+      "style": "Giọng Cáo Nhỏ nhanh nhẹn, hào hứng."
+    },
+    {
+      "id": "y_pick",
+      "path": "assets/voice/y_pick.mp3",
+      "voice": "coach_fox",
+      "text": "Con tìm âm i dài nào!",
+      "style": "Giọng vui tươi, nhấn rõ âm mục tiêu."
+    },
+    {
+      "id": "y_bridge",
+      "path": "assets/voice/y_bridge.mp3",
+      "voice": "coach_fox",
+      "text": "Giỏi quá! Tiếp theo mình cùng khám phá chữ i dài nha!",
+      "style": "Giọng khích lệ."
+    },
+    {
+      "id": "wrong_y",
+      "path": "assets/voice/wrong_y.mp3",
+      "voice": "coach_fox",
+      "text": "Chữ này là âm i dài rồi. Suýt đúng rồi, con thử lại nhé!",
+      "style": "Giọng dịu dàng, động viên, tuyệt đối không trách mắng."
+    },
+    {
+      "id": "world_welcome",
+      "path": "assets/voice/world_welcome.mp3",
+      "voice": "coach_fox",
+      "text": "Chào bé đến với Làng Chibi Chữ và Số! Hôm nay mình cùng học và sưu tầm quà cho Khu Vườn nhé!",
+      "style": ""
+    },
+    {
+      "id": "home",
+      "path": "assets/voice/home.mp3",
+      "voice": "coach_fox",
+      "text": "Con muốn chọn chữ nào trong Bảng 29 chữ cái nào?",
+      "style": ""
+    },
+    {
+      "id": "mentor_home",
+      "path": "assets/voice/mentor_home.mp3",
+      "voice": "coach_fox",
+      "text": "Cáo Nhỏ ở đây nè! Con bấm vào chữ cái hoặc trò chơi để mình cùng khám phá nha!",
+      "style": ""
+    },
+    {
+      "id": "study_ready",
+      "path": "assets/voice/study_ready.mp3",
+      "voice": "coach_fox",
+      "text": "Giỏi quá! Con bấm Bắt đầu chơi để tìm chữ nhé!",
+      "style": ""
+    },
+    {
+      "id": "study_listen_choose",
+      "path": "assets/voice/study_listen_choose.mp3",
+      "voice": "coach_fox",
+      "text": "Con lắng nghe kỹ rồi chọn đúng chữ nhé!",
+      "style": ""
+    },
+    {
+      "id": "study_stay",
+      "path": "assets/voice/study_stay.mp3",
+      "voice": "coach_fox",
+      "text": "Mình cùng nghe lại một lần nữa nha bé!",
+      "style": ""
+    },
+    {
+      "id": "found",
+      "path": "assets/voice/found.mp3",
+      "voice": "coach_fox",
+      "text": "Đúng rồi! Bé tìm chuẩn quá đi thôi!",
+      "style": ""
+    },
+    {
+      "id": "celebrate",
+      "path": "assets/voice/celebrate.mp3",
+      "voice": "coach_fox",
+      "text": "Hoan hô! Bé hoàn thành bài học xuất sắc luôn!",
+      "style": ""
+    },
+    {
+      "id": "gift_celebrate",
+      "path": "assets/voice/gift_celebrate.mp3",
+      "voice": "coach_fox",
+      "text": "Chúc mừng bé! Thêm một món quà xinh xắn cho Khu Vườn Chibi của bé rồi!",
+      "style": ""
+    },
+    {
+      "id": "world_reward",
+      "path": "assets/voice/world_reward.mp3",
+      "voice": "coach_fox",
+      "text": "Tuyệt vời! Bé vừa nhận được ngôi sao và quà mới cho Khu Vườn rồi!",
+      "style": ""
+    },
+    {
+      "id": "chapter_done",
+      "path": "assets/voice/chapter_done.mp3",
+      "voice": "coach_fox",
+      "text": "Siêu quá! Bé đã chinh phục trọn vẹn chặng này và mở khóa vật phẩm mới!",
+      "style": ""
+    },
+    {
+      "id": "chapter_story0",
+      "path": "assets/voice/chapter_story0.mp3",
+      "voice": "coach_fox",
+      "text": "Chào mừng đến Đồi Nắng Mai! Hoàn thành 5 chữ đầu tiên để mở khóa Nhà Nấm Pastel nhé!",
+      "style": ""
+    },
+    {
+      "id": "chapter_story1",
+      "path": "assets/voice/chapter_story1.mp3",
+      "voice": "coach_fox",
+      "text": "Đây là Thung Lũng Hoa rực rỡ! Học tiếp để rước Cầu Vồng Nhỏ về Khu Vườn nha!",
+      "style": ""
+    },
+    {
+      "id": "chapter_story2",
+      "path": "assets/voice/chapter_story2.mp3",
+      "voice": "coach_fox",
+      "text": "Khu Rừng Xanh có Bạn Cừu Chibi đang chờ bé khám phá đó!",
+      "style": ""
+    },
+    {
+      "id": "chapter_story3",
+      "path": "assets/voice/chapter_story3.mp3",
+      "voice": "coach_fox",
+      "text": "Đỉnh Ngôi Sao lấp lánh! Cố lên nhà thám hiểm nhí, sắp hoàn thành hết 29 chữ rồi!",
+      "style": ""
+    },
+    {
+      "id": "world_pairs",
+      "path": "assets/voice/world_pairs.mp3",
+      "voice": "coach_fox",
+      "text": "Mình cùng chơi nối chữ hoa với chữ thường nha bé!",
+      "style": ""
+    },
+    {
+      "id": "world_fill",
+      "path": "assets/voice/world_fill.mp3",
+      "voice": "coach_fox",
+      "text": "Đố bé tìm đúng chữ còn thiếu để ghép thành từ hoàn chỉnh nhé!",
+      "style": ""
+    },
+    {
+      "id": "world_words",
+      "path": "assets/voice/world_words.mp3",
+      "voice": "coach_fox",
+      "text": "Nghe tên hình thật kỹ rồi chạm vào ngôi sao chứa chữ đúng nha!",
+      "style": ""
+    },
+    {
+      "id": "world_hint",
+      "path": "assets/voice/world_hint.mp3",
+      "voice": "coach_fox",
+      "text": "Cáo Nhỏ gợi ý nè: bé nhìn kỹ hình và nghe lại âm thanh nhé!",
+      "style": ""
+    },
+    {
+      "id": "world_hint_fill",
+      "path": "assets/voice/world_hint_fill.mp3",
+      "voice": "coach_fox",
+      "text": "Bé nghe lại từ này để tìm chữ còn thiếu nha!",
+      "style": ""
+    },
+    {
+      "id": "praise_correct0",
+      "path": "assets/voice/praise_correct0.mp3",
+      "voice": "coach_fox",
+      "text": "Giỏi quá! Chính xác luôn!",
+      "style": ""
+    },
+    {
+      "id": "praise_correct1",
+      "path": "assets/voice/praise_correct1.mp3",
+      "voice": "coach_fox",
+      "text": "Cáo Nhỏ vỗ tay khen bé nè! Đúng rồi!",
+      "style": ""
+    },
+    {
+      "id": "praise_correct2",
+      "path": "assets/voice/praise_correct2.mp3",
+      "voice": "coach_fox",
+      "text": "Siêu quá đi! Bé nhận ra nhanh thật đó!",
+      "style": ""
+    },
+    {
+      "id": "praise_streak3",
+      "path": "assets/voice/praise_streak3.mp3",
+      "voice": "coach_fox",
+      "text": "Đỉnh quá! Bé trả lời đúng ba câu liên tiếp luôn rồi!",
+      "style": ""
+    },
+    {
+      "id": "praise_wrong0",
+      "path": "assets/voice/praise_wrong0.mp3",
+      "voice": "coach_fox",
+      "text": "Suýt đúng rồi! Bé nhìn kỹ lại một chút rồi thử lại nha!",
+      "style": ""
+    },
+    {
+      "id": "praise_wrong1",
+      "path": "assets/voice/praise_wrong1.mp3",
+      "voice": "coach_fox",
+      "text": "Không sao đâu nè, mình thử lại lần nữa nhé bé!",
+      "style": ""
+    },
+    {
+      "id": "praise_wrong2",
+      "path": "assets/voice/praise_wrong2.mp3",
+      "voice": "coach_fox",
+      "text": "Gần đúng rồi đó, con nghe lại rồi chọn nha!",
+      "style": ""
+    },
+    {
+      "id": "world_scene",
+      "path": "assets/voice/world_scene.mp3",
+      "voice": "coach_fox",
+      "text": "Chào mừng đến Khu Vườn Chibi của bé! Chạm vào vật phẩm để trang trí theo ý thích nhé!",
+      "style": ""
+    },
+    {
+      "id": "world_scene_pick",
+      "path": "assets/voice/world_scene_pick.mp3",
+      "voice": "coach_fox",
+      "text": "Bé chọn một món đồ xinh rồi chạm vào vị trí muốn đặt trong Khu Vườn nha!",
+      "style": ""
+    },
+    {
+      "id": "world_pick_place",
+      "path": "assets/voice/world_pick_place.mp3",
+      "voice": "coach_fox",
+      "text": "Bây giờ bé chạm vào chỗ đẹp nhất trong Khu Vườn để đặt món đồ này nhé!",
+      "style": ""
+    },
+    {
+      "id": "world_scene_placed",
+      "path": "assets/voice/world_scene_placed.mp3",
+      "voice": "coach_fox",
+      "text": "Đẹp quá! Khu Vườn của bé càng lúc càng rực rỡ rồi!",
+      "style": ""
+    },
+    {
+      "id": "game_count",
+      "path": "assets/voice/game_count.mp3",
+      "voice": "coach_fox",
+      "text": "Bé Thỏ đố con: chạm vào từng khối để đếm rồi chọn số đúng nhé!",
+      "style": ""
+    },
+    {
+      "id": "game_compare",
+      "path": "assets/voice/game_compare.mp3",
+      "voice": "coach_fox",
+      "text": "Bé Thỏ hỏi nè: bên nào có nhiều khối hơn? Con chọn dấu bé hơn, bằng nhau hay lớn hơn nhé!",
+      "style": ""
+    },
+    {
+      "id": "game_pattern",
+      "path": "assets/voice/game_pattern.mp3",
+      "voice": "coach_fox",
+      "text": "Bé nhìn quy luật dãy hình rồi chọn hình đứng tiếp theo nhé!",
+      "style": ""
+    },
+    {
+      "id": "game_odd",
+      "path": "assets/voice/game_odd.mp3",
+      "voice": "coach_fox",
+      "text": "Tinh mắt tìm xem hình nào khác với các hình còn lại nha bé!",
+      "style": ""
+    },
+    {
+      "id": "game_memory",
+      "path": "assets/voice/game_memory.mp3",
+      "voice": "coach_fox",
+      "text": "Mình cùng lật các thẻ để tìm hai hình giống nhau nhé!",
+      "style": ""
+    },
+    {
+      "id": "game_correct",
+      "path": "assets/voice/game_correct.mp3",
+      "voice": "coach_fox",
+      "text": "Chính xác luôn! Bé Thỏ khen con giỏi quá!",
+      "style": ""
+    },
+    {
+      "id": "game_try",
+      "path": "assets/voice/game_try.mp3",
+      "voice": "coach_fox",
+      "text": "Chưa đúng rồi, bé đếm chậm lại một chút rồi thử lại nha!",
+      "style": ""
+    },
+    {
+      "id": "game_hint",
+      "path": "assets/voice/game_hint.mp3",
+      "voice": "coach_fox",
+      "text": "Gợi ý nhỏ nè: bé chạm vào từng hình để đếm cho thật chắc nhé!",
+      "style": ""
+    },
+    {
+      "id": "game_pair",
+      "path": "assets/voice/game_pair.mp3",
+      "voice": "coach_fox",
+      "text": "Trúng phóc! Tìm được một cặp giống nhau rồi!",
+      "style": ""
+    },
+    {
+      "id": "game_more_pair",
+      "path": "assets/voice/game_more_pair.mp3",
+      "voice": "coach_fox",
+      "text": "Hai hình này chưa giống nhau, bé nhớ vị trí để lật cặp khác nha!",
+      "style": ""
+    },
+    {
+      "id": "game_complete",
+      "path": "assets/voice/game_complete.mp3",
+      "voice": "coach_fox",
+      "text": "Hoan hô! Bé hoàn thành trò chơi xuất sắc quá!",
+      "style": ""
+    },
+    {
+      "id": "coach_welcome_0",
+      "path": "assets/voice/coach/coach_welcome_0.mp3",
+      "voice": "coach_fox",
+      "text": "Chào bé đến với Làng Chibi! Hôm nay mình cùng khám phá một nhiệm vụ nhỏ nhé!",
+      "style": ""
+    },
+    {
+      "id": "coach_welcome_1",
+      "path": "assets/voice/coach/coach_welcome_1.mp3",
+      "voice": "coach_fox",
+      "text": "Cáo Nhỏ chờ bé nãy giờ rồi! Mình bắt đầu học và sưu tầm quà cho Khu Vườn nha!",
+      "style": ""
+    },
+    {
+      "id": "coach_welcome_2",
+      "path": "assets/voice/coach/coach_welcome_2.mp3",
+      "voice": "coach_fox",
+      "text": "Sẵn sàng chưa nào? Chỉ cần vài phút thôi là bé lại mở thêm món quà mới đó!",
+      "style": ""
+    },
+    {
+      "id": "coach_fast_review",
+      "path": "assets/voice/coach/coach_fast_review.mp3",
+      "voice": "coach_fox",
+      "text": "Chữ này bé học rồi nè! Nghe lại một lượt là chơi trò chơi được ngay nhé!",
+      "style": ""
+    },
+    {
+      "id": "coach_word_bridge",
+      "path": "assets/voice/coach/coach_word_bridge.mp3",
+      "voice": "coach_fox",
+      "text": "Đố bé biết âm vừa rồi có trong từ nào nhỉ? Mình cùng nghe tên hình nhé!",
+      "style": ""
+    },
+    {
+      "id": "coach_trace_intro",
+      "path": "assets/voice/coach/coach_trace_intro.mp3",
+      "voice": "coach_fox",
+      "text": "Bé dùng ngón tay tô theo nét chữ mờ cùng Cáo Nhỏ nào!",
+      "style": ""
+    },
+    {
+      "id": "coach_trace_great",
+      "path": "assets/voice/coach/coach_trace_great.mp3",
+      "voice": "coach_fox",
+      "text": "Bé viết đẹp quá! Nét chữ rất rõ ràng luôn!",
+      "style": ""
+    },
+    {
+      "id": "coach_rest_eyes",
+      "path": "assets/voice/coach/coach_rest_eyes.mp3",
+      "voice": "coach_fox",
+      "text": "Bé học chăm chỉ lắm rồi! Mình cho mắt nghỉ ngơi một chút rồi mai học tiếp nhé!",
+      "style": ""
+    },
+    {
+      "id": "hint_o_oo_ow",
+      "path": "assets/voice/coach/hint_o_oo_ow.mp3",
+      "voice": "coach_fox",
+      "text": "Mẹo nhỏ nè: chữ O tròn như quả trứng, chữ Ô đội chiếc mũ nhỏ, còn chữ Ơ có chiếc râu xinh nhé!",
+      "style": ""
+    },
+    {
+      "id": "hint_a_aw_aa",
+      "path": "assets/voice/coach/hint_a_aw_aa.mp3",
+      "voice": "coach_fox",
+      "text": "Bé nhìn kỹ nhé: chữ A không có mũ, chữ Ă có mặt trăng nhỏ, còn chữ Â đội chiếc mũ nhọn!",
+      "style": ""
+    },
+    {
+      "id": "hint_d_dd",
+      "path": "assets/voice/coach/hint_d_dd.mp3",
+      "voice": "coach_fox",
+      "text": "Chữ D không có gạch ngang, còn chữ Đ có một nét gạch ngang ở thân đó bé!",
+      "style": ""
+    },
+    {
+      "id": "hint_e_ee",
+      "path": "assets/voice/coach/hint_e_ee.mp3",
+      "voice": "coach_fox",
+      "text": "Chữ E không có mũ, còn chữ Ê đội thêm chiếc mũ xinh ở trên đầu nhé!",
+      "style": ""
+    },
+    {
+      "id": "hint_u_uw",
+      "path": "assets/voice/coach/hint_u_uw.mp3",
+      "voice": "coach_fox",
+      "text": "Chữ U trơn láng, còn chữ Ư có thêm chiếc râu nhỏ bên phải nè!",
+      "style": ""
+    },
+    {
+      "id": "hint_tone_sac",
+      "path": "assets/voice/coach/hint_tone_sac.mp3",
+      "voice": "coach_fox",
+      "text": "Dấu sắc đi lên cao, đọc nghe thật sắc nét nhé bé!",
+      "style": ""
+    },
+    {
+      "id": "hint_tone_huyen",
+      "path": "assets/voice/coach/hint_tone_huyen.mp3",
+      "voice": "coach_fox",
+      "text": "Dấu huyền đi xuống thấp, đọc nhẹ nhàng trầm xuống nha!",
+      "style": ""
+    },
+    {
+      "id": "hint_tone_hoi",
+      "path": "assets/voice/coach/hint_tone_hoi.mp3",
+      "voice": "coach_fox",
+      "text": "Dấu hỏi giống như chiếc móc nhỏ, đọc hơi uốn giọng lên nhé!",
+      "style": ""
+    },
+    {
+      "id": "hint_tone_nga",
+      "path": "assets/voice/coach/hint_tone_nga.mp3",
+      "voice": "coach_fox",
+      "text": "Dấu ngã cong như làn sóng, đọc ngắt nhẹ rồi lên cao nè!",
+      "style": ""
+    },
+    {
+      "id": "hint_tone_nang",
+      "path": "assets/voice/coach/hint_tone_nang.mp3",
+      "voice": "coach_fox",
+      "text": "Dấu nặng là một chấm tròn nằm dưới chân chữ đó bé!",
+      "style": ""
+    },
+    {
+      "id": "unlock_1_mushroom",
+      "path": "assets/voice/coach/unlock_1_mushroom.mp3",
+      "voice": "coach_fox",
+      "text": "Tuyệt vời! Bé hoàn thành chặng 1 và mở khóa Nhà Nấm Pastel cho Khu Vườn rồi!",
+      "style": ""
+    },
+    {
+      "id": "unlock_2_rainbow",
+      "path": "assets/voice/coach/unlock_2_rainbow.mp3",
+      "voice": "coach_fox",
+      "text": "Hoan hô! Bé đã mở khóa Cầu Vồng Nhỏ rực rỡ cho Khu Vườn Chibi!",
+      "style": ""
+    },
+    {
+      "id": "unlock_3_sheep",
+      "path": "assets/voice/coach/unlock_3_sheep.mp3",
+      "voice": "coach_fox",
+      "text": "Giỏi quá! Bạn Cừu Chibi dễ thương đã về chơi trong Khu Vườn của bé rồi!",
+      "style": ""
+    },
+    {
+      "id": "unlock_4_duckpond",
+      "path": "assets/voice/coach/unlock_4_duckpond.mp3",
+      "voice": "coach_fox",
+      "text": "Siêu quá! Bé vừa mở khóa Ao Vịt Xanh mát lành cho Khu Vườn!",
+      "style": ""
+    },
+    {
+      "id": "unlock_5_swing",
+      "path": "assets/voice/coach/unlock_5_swing.mp3",
+      "voice": "coach_fox",
+      "text": "Xuất sắc! Đu Quay Gỗ đã sẵn sàng trong Khu Vườn Chibi rồi nè!",
+      "style": ""
+    },
+    {
+      "id": "unlock_6_startree",
+      "path": "assets/voice/coach/unlock_6_startree.mp3",
+      "voice": "coach_fox",
+      "text": "Chúc mừng nhà thám hiểm nhí! Bé đã thuộc hết 29 chữ cái và mở khóa Cây Hoa Sao lấp lánh!",
+      "style": ""
+    },
+    {
+      "id": "praise_fox_0",
+      "path": "assets/voice/coach/praise_fox_0.mp3",
+      "voice": "coach_fox",
+      "text": "Cáo Nhỏ vỗ tay khen bé nè! Chính xác luôn!",
+      "style": ""
+    },
+    {
+      "id": "praise_fox_1",
+      "path": "assets/voice/coach/praise_fox_1.mp3",
+      "voice": "coach_fox",
+      "text": "Quá siêu! Bé nhận ra nhanh thật đó!",
+      "style": ""
+    },
+    {
+      "id": "praise_fox_2",
+      "path": "assets/voice/coach/praise_fox_2.mp3",
+      "voice": "coach_fox",
+      "text": "Đúng rồi! Tặng bé thêm ngôi sao lấp lánh nha!",
+      "style": ""
+    },
+    {
+      "id": "nudge_idle_0",
+      "path": "assets/voice/coach/nudge_idle_0.mp3",
+      "voice": "coach_fox",
+      "text": "Bé bấm vào nút loa màu xanh để nghe lại nhé!",
+      "style": ""
+    },
+    {
+      "id": "nudge_idle_1",
+      "path": "assets/voice/coach/nudge_idle_1.mp3",
+      "voice": "coach_fox",
+      "text": "Cáo Nhỏ đang đợi bé chạm vào đáp án đúng đó!",
+      "style": ""
+    },
+    {
+      "id": "num_0",
+      "path": "assets/voice/math/num_0.mp3",
+      "voice": "teacher_south",
+      "text": "Không",
+      "style": ""
+    },
+    {
+      "id": "num_1",
+      "path": "assets/voice/math/num_1.mp3",
+      "voice": "teacher_south",
+      "text": "Một",
+      "style": ""
+    },
+    {
+      "id": "num_2",
+      "path": "assets/voice/math/num_2.mp3",
+      "voice": "teacher_south",
+      "text": "Hai",
+      "style": ""
+    },
+    {
+      "id": "num_3",
+      "path": "assets/voice/math/num_3.mp3",
+      "voice": "teacher_south",
+      "text": "Ba",
+      "style": ""
+    },
+    {
+      "id": "num_4",
+      "path": "assets/voice/math/num_4.mp3",
+      "voice": "teacher_south",
+      "text": "Bốn",
+      "style": ""
+    },
+    {
+      "id": "num_5",
+      "path": "assets/voice/math/num_5.mp3",
+      "voice": "teacher_south",
+      "text": "Năm",
+      "style": ""
+    },
+    {
+      "id": "num_6",
+      "path": "assets/voice/math/num_6.mp3",
+      "voice": "teacher_south",
+      "text": "Sáu",
+      "style": ""
+    },
+    {
+      "id": "num_7",
+      "path": "assets/voice/math/num_7.mp3",
+      "voice": "teacher_south",
+      "text": "Bảy",
+      "style": ""
+    },
+    {
+      "id": "num_8",
+      "path": "assets/voice/math/num_8.mp3",
+      "voice": "teacher_south",
+      "text": "Tám",
+      "style": ""
+    },
+    {
+      "id": "num_9",
+      "path": "assets/voice/math/num_9.mp3",
+      "voice": "teacher_south",
+      "text": "Chín",
+      "style": ""
+    },
+    {
+      "id": "num_10",
+      "path": "assets/voice/math/num_10.mp3",
+      "voice": "teacher_south",
+      "text": "Mười",
+      "style": ""
+    },
+    {
+      "id": "num_11",
+      "path": "assets/voice/math/num_11.mp3",
+      "voice": "teacher_south",
+      "text": "Mười một",
+      "style": ""
+    },
+    {
+      "id": "num_12",
+      "path": "assets/voice/math/num_12.mp3",
+      "voice": "teacher_south",
+      "text": "Mười hai",
+      "style": ""
+    },
+    {
+      "id": "num_13",
+      "path": "assets/voice/math/num_13.mp3",
+      "voice": "teacher_south",
+      "text": "Mười ba",
+      "style": ""
+    },
+    {
+      "id": "num_14",
+      "path": "assets/voice/math/num_14.mp3",
+      "voice": "teacher_south",
+      "text": "Mười bốn",
+      "style": ""
+    },
+    {
+      "id": "num_15",
+      "path": "assets/voice/math/num_15.mp3",
+      "voice": "teacher_south",
+      "text": "Mười lăm",
+      "style": ""
+    },
+    {
+      "id": "num_16",
+      "path": "assets/voice/math/num_16.mp3",
+      "voice": "teacher_south",
+      "text": "Mười sáu",
+      "style": ""
+    },
+    {
+      "id": "num_17",
+      "path": "assets/voice/math/num_17.mp3",
+      "voice": "teacher_south",
+      "text": "Mười bảy",
+      "style": ""
+    },
+    {
+      "id": "num_18",
+      "path": "assets/voice/math/num_18.mp3",
+      "voice": "teacher_south",
+      "text": "Mười tám",
+      "style": ""
+    },
+    {
+      "id": "num_19",
+      "path": "assets/voice/math/num_19.mp3",
+      "voice": "teacher_south",
+      "text": "Mười chín",
+      "style": ""
+    },
+    {
+      "id": "num_20",
+      "path": "assets/voice/math/num_20.mp3",
+      "voice": "teacher_south",
+      "text": "Hai mươi",
+      "style": ""
+    },
+    {
+      "id": "math_plus",
+      "path": "assets/voice/math/math_plus.mp3",
+      "voice": "teacher_south",
+      "text": "cộng",
+      "style": ""
+    },
+    {
+      "id": "math_minus",
+      "path": "assets/voice/math/math_minus.mp3",
+      "voice": "teacher_south",
+      "text": "trừ",
+      "style": ""
+    },
+    {
+      "id": "math_equals_ask",
+      "path": "assets/voice/math/math_equals_ask.mp3",
+      "voice": "teacher_south",
+      "text": "bằng mấy nào?",
+      "style": ""
+    },
+    {
+      "id": "math_compare_ask",
+      "path": "assets/voice/math/math_compare_ask.mp3",
+      "voice": "coach_fox",
+      "text": "Bên nào có nhiều khối hơn? Bé chọn dấu bé hơn, bằng nhau hay lớn hơn nhé!",
+      "style": ""
+    },
+    {
+      "id": "math_lt",
+      "path": "assets/voice/math/math_lt.mp3",
+      "voice": "teacher_south",
+      "text": "bé hơn",
+      "style": ""
+    },
+    {
+      "id": "math_gt",
+      "path": "assets/voice/math/math_gt.mp3",
+      "voice": "teacher_south",
+      "text": "lớn hơn",
+      "style": ""
+    },
+    {
+      "id": "math_eq",
+      "path": "assets/voice/math/math_eq.mp3",
+      "voice": "teacher_south",
+      "text": "bằng",
+      "style": ""
+    },
+    {
+      "id": "math_hint_count",
+      "path": "assets/voice/math/math_hint_count.mp3",
+      "voice": "coach_fox",
+      "text": "Bé chạm vào từng khối để đếm cùng Cáo Nhỏ nha!",
+      "style": ""
+    },
+    {
+      "id": "math_hint_add",
+      "path": "assets/voice/math/math_hint_add.mp3",
+      "voice": "coach_fox",
+      "text": "Mẹo tính nhanh: mình giữ số lớn hơn rồi đếm thêm nhé!",
+      "style": ""
+    },
+    {
+      "id": "math_hint_sub",
+      "path": "assets/voice/math/math_hint_sub.mp3",
+      "voice": "coach_fox",
+      "text": "Mình bớt đi từng khối rồi đếm phần còn lại nha bé!",
+      "style": ""
+    }
+  ]
+}

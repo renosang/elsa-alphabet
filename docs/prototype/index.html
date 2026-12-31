@@ -840,6 +840,125 @@
     .sticker-card.placed .sticker-badge { background: #22B573; color: #FFFFFF; border-color: transparent; }
     .sticker-card.locked .sticker-badge { background: var(--sunny-soft); color: #A16207; border-color: rgba(245, 158, 11, 0.3); }
 
+    /* Module 6: Unslopped Creative Art Studio */
+    .studio-layout {
+      display: flex; flex-direction: column; gap: 12px; flex: 1; min-height: 0;
+    }
+    .device-frame.tablet .studio-layout {
+      display: grid; grid-template-columns: 1.7fr 264px; gap: 16px; align-items: stretch;
+    }
+    .studio-paper {
+      position: relative; background: #FFFFFF; border: 1px solid var(--border-soft);
+      border-radius: var(--r-xl); box-shadow: var(--shadow-soft); padding: 16px;
+      display: flex; align-items: center; justify-content: center; flex: 1; min-height: 310px; overflow: hidden;
+    }
+    .device-frame.tablet .studio-paper { min-height: 440px; padding: 20px; }
+    .coloring-svg { width: 100%; height: 100%; max-height: 420px; cursor: pointer; user-select: none; }
+    .coloring-svg .paintable { transition: fill 0.14s ease, stroke 0.14s ease; }
+    .coloring-svg .paintable:hover { filter: brightness(0.96); }
+    .freehand-canvas {
+      width: 100%; height: 100%; max-width: 100%; max-height: 100%; border-radius: 16px;
+      background: #FFFEFC; border: 1.5px dashed rgba(30, 52, 90, 0.12);
+      touch-action: none; cursor: crosshair; display: block;
+    }
+    .studio-sidebar {
+      background: #FFFFFF; border: 1px solid var(--border-soft); border-radius: var(--r-xl);
+      padding: 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow-soft);
+      overflow: hidden; justify-content: flex-start;
+    }
+    .device-frame.phone .studio-sidebar { overflow: visible; }
+    .icon-action-btn {
+      width: 44px; height: 44px; border-radius: 14px; border: 1px solid var(--border-soft);
+      background: #FFFFFF; color: var(--ink-1); cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 3px 10px rgba(31, 52, 88, 0.05);
+      transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+    .icon-action-btn:hover { background: var(--sky-soft); color: #1D4ED8; transform: translateY(-1px); }
+    .icon-action-btn:active { transform: scale(0.95); }
+    .swatch-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; justify-items: center; }
+    .swatch-btn {
+      width: 34px; height: 34px; border-radius: 999px; border: 2px solid #FFFFFF; cursor: pointer;
+      box-shadow: 0 2px 5px rgba(30, 52, 90, 0.14);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .swatch-btn:hover { transform: translateY(-2px); }
+    .swatch-btn.active {
+      transform: scale(1.12); box-shadow: 0 0 0 2.5px var(--ink-1), 0 4px 10px rgba(30, 52, 90, 0.18);
+    }
+    .theme-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .theme-tab {
+      height: 44px; border-radius: 12px; border: 1.5px solid var(--border-soft);
+      background: #F4F7FB; color: var(--ink-2); cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+    .theme-tab.active { background: var(--sky-soft); color: #1D4ED8; border-color: var(--sky); }
+    .template-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .device-frame.phone .template-grid { grid-template-columns: repeat(3, 1fr); }
+    .template-thumb-btn {
+      height: 78px; padding: 4px; border-radius: 14px; border: 2px solid var(--border-soft);
+      background: #FAFBFD; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; transition: border-color 0.14s ease, background-color 0.14s ease, transform 0.14s ease;
+    }
+    .template-thumb-btn:hover { transform: translateY(-1px); border-color: rgba(59, 130, 246, 0.45); }
+    .template-thumb-btn.active { background: var(--sky-soft); border-color: var(--sky); box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.18); }
+    .template-thumb-btn svg { width: 100%; height: 100%; pointer-events: none; }
+    .visual-tool-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .visual-tool-btn {
+      height: 44px; border-radius: 12px; border: 1.5px solid var(--border-soft);
+      background: #FAFBFD; color: var(--ink-1); cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.14s ease;
+    }
+    .visual-tool-btn:hover { background: var(--sky-soft); }
+    .visual-tool-btn.active { background: var(--sky-soft); border-color: var(--sky); box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.16); }
+    .size-dot-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .size-dot-btn {
+      height: 40px; border-radius: 12px; border: 1.5px solid var(--border-soft);
+      background: #FAFBFD; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .size-dot-btn.active { background: var(--sky-soft); border-color: var(--sky); }
+    .size-dot-circle { border-radius: 999px; background: var(--ink-1); transition: background-color 0.14s ease; }
+    .paper-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .paper-btn {
+      height: 36px; border-radius: 12px; border: 1.5px solid var(--border-soft); cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .paper-btn.active { box-shadow: 0 0 0 2px var(--sky); border-color: var(--sky); }
+    .tool-chip-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .tool-chip {
+      min-height: 40px; padding: 6px 8px; border-radius: 10px; border: 1.5px solid var(--border-soft);
+      background: #FAFBFD; color: var(--ink-2); font-family: var(--font); font-size: 12px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .tool-chip.active { background: var(--sky-soft); border-color: var(--sky); color: #1D4ED8; }
+    .studio-toast {
+      position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+      background: var(--ink-1); color: #FFFFFF; padding: 8px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease; z-index: 12;
+    }
+    .studio-toast.show { opacity: 1; transform: translateX(-50%) translateY(-4px); }
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; width: 100%; align-content: start;
+    }
+    .device-frame.tablet .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+    .gallery-card {
+      background: #FFFFFF; border: 1px solid var(--border-soft); border-radius: 18px;
+      padding: 12px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow-soft);
+    }
+    .gallery-thumb {
+      width: 100%; height: 150px; object-fit: contain; background: #FAFBFD;
+      border-radius: 12px; border: 1px solid var(--border-soft); padding: 6px;
+    }
+    .gallery-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .gallery-empty {
+      flex: 1; background: #FFFFFF; border: 1px solid var(--border-soft); border-radius: var(--r-xl);
+      padding: 28px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 12px; text-align: center; box-shadow: var(--shadow-soft);
+    }
+
     .parent-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
     .device-frame.tablet .parent-grid { grid-template-columns: 1fr 1fr; gap: 18px; }
     .parent-box { background: #FFFFFF; border-radius: var(--r-lg); padding: 18px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-soft); }
@@ -1536,29 +1655,135 @@
         </div>
       </div>
 
-      <!-- ===================== MODULE 6: CREATIVE COLORING ===================== -->
+      <!-- ===================== MODULE 6: CREATIVE COLORING & DRAWING STUDIO ===================== -->
       <div class="app-viewport hidden" id="screen-creative">
         <div class="app-topbar">
-          <button class="btn-clay soft" style="min-height:42px;padding:6px 14px;font-size:14px;" onclick="showScreen('home')">← Trang chủ</button>
-          <div class="brand-title">Module 6 · Vẽ Sáng tạo &amp; Tô màu 3D</div>
-          <button class="btn-clay mint" style="min-height:42px;padding:6px 16px;font-size:14px;" onclick="burstConfetti();alert('Đã lưu tranh vào Phòng tranh trong Khu Vườn của bé!')">Lưu tranh</button>
+          <button class="btn-clay soft" style="min-height:44px;padding:8px 16px;font-size:14px;" onclick="showScreen('home')">← Trang chủ</button>
+          <div class="brand-title">Vẽ &amp; Tô màu</div>
+          <button class="btn-clay coral" id="studioSaveBtn" style="min-height:44px;padding:8px 16px;font-size:14px;" onclick="saveStudioArtwork()">Lưu tranh</button>
         </div>
-        <div class="clay-card" style="flex:1;justify-content:center;">
-          <div style="font-size:15px;font-weight:700;">Chọn màu bút sáp rồi chạm vào ngôi nhà nấm &amp; cầu vồng để tô nhé!</div>
-          <svg width="260" height="190" viewBox="0 0 240 180" style="cursor:pointer;">
-            <path onclick="paintPart(this)" d="M30 140 Q120 30 210 140" fill="none" stroke="#E2E8F0" stroke-width="18" stroke-linecap="round"/>
-            <rect onclick="paintPart(this)" x="85" y="100" width="70" height="58" rx="16" fill="#F8FAFC" stroke="#1E293B" stroke-width="3"/>
-            <path onclick="paintPart(this)" d="M68 106 C68 62 172 62 172 106 Z" fill="#F1F5F9" stroke="#1E293B" stroke-width="3"/>
-            <rect onclick="paintPart(this)" x="108" y="122" width="24" height="36" rx="10" fill="#E2E8F0" stroke="#1E293B" stroke-width="2.5"/>
-          </svg>
-          <div style="display:flex;gap:12px;">
-            <button onclick="activePaintColor='#FF7849'" style="width:44px;height:44px;border-radius:999px;background:#FF7849;border:3px solid #FFF;box-shadow:0 6px 14px rgba(255,120,73,0.3);cursor:pointer;"></button>
-            <button onclick="activePaintColor='#F59E0B'" style="width:44px;height:44px;border-radius:999px;background:#F59E0B;border:3px solid #FFF;box-shadow:0 6px 14px rgba(245,158,11,0.3);cursor:pointer;"></button>
-            <button onclick="activePaintColor='#3B82F6'" style="width:44px;height:44px;border-radius:999px;background:#3B82F6;border:3px solid #FFF;box-shadow:0 6px 14px rgba(59,130,246,0.3);cursor:pointer;"></button>
-            <button onclick="activePaintColor='#22B573'" style="width:44px;height:44px;border-radius:999px;background:#22B573;border:3px solid #FFF;box-shadow:0 6px 14px rgba(34,181,115,0.3);cursor:pointer;"></button>
-            <button onclick="activePaintColor='#7C66F5'" style="width:44px;height:44px;border-radius:999px;background:#7C66F5;border:3px solid #FFF;box-shadow:0 6px 14px rgba(124,102,245,0.3);cursor:pointer;"></button>
+
+        <div class="words-toolbar">
+          <div class="mode-segment" role="tablist" aria-label="Chế độ xưởng vẽ">
+            <button class="mode-tab active" data-artmode="color" onclick="setStudioMode('color')">Tô màu</button>
+            <button class="mode-tab" data-artmode="draw" onclick="setStudioMode('draw')">Vẽ tự do</button>
+            <button class="mode-tab" data-artmode="gallery" onclick="setStudioMode('gallery')" id="galleryTabBtn">Phòng tranh (0)</button>
+          </div>
+          <div class="math-controls-right" id="studioQuickActions">
+            <button class="icon-action-btn" id="studioMagicBtn" onclick="autoFillColoring()" title="Phối màu vui" aria-label="Phối màu vui">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4-1 1 5 5 1-1a2.8 2.8 0 0 0-5-5Z"/><path d="M13 6 3 16v4h4L17 10"/><path d="M9 2v3"/><path d="M4 7H1"/><path d="M21 15v3"/><path d="M23 17h-3"/></svg>
+            </button>
+            <button class="icon-action-btn" onclick="undoStudioAction()" title="Hoàn tác" aria-label="Hoàn tác">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
+            </button>
+            <button class="icon-action-btn" id="studioRedoBtn" onclick="redoStudioAction()" title="Làm lại" aria-label="Làm lại">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"/></svg>
+            </button>
+            <button class="icon-action-btn" onclick="clearStudioWork()" title="Làm mới" aria-label="Làm mới">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+            </button>
           </div>
         </div>
+
+        <div class="studio-layout" id="studioWorkArea">
+          <div class="studio-paper">
+            <div id="coloringContainer" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;"></div>
+            <canvas id="freehandCanvas" class="freehand-canvas hidden" width="640" height="420"></canvas>
+            <div class="studio-toast" id="studioToast">Đã lưu tranh vào Phòng tranh</div>
+          </div>
+
+          <div class="studio-sidebar">
+            <div class="swatch-grid" id="studioSwatches" aria-label="Hộp 12 bút màu"></div>
+
+            <div id="studioColorPanel" style="display:flex;flex-direction:column;gap:10px;flex:1;">
+              <div class="visual-tool-grid" style="grid-template-columns:1fr 1fr;">
+                <button class="visual-tool-btn active" data-ctool="fill" onclick="setColorTool('fill')" title="Tô màu" aria-label="Tô màu">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 11-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2c.8.8 2 .8 2.8 0L19 11Z"/><path d="m5 2 5 5"/><path d="M2 13h15"/><path d="M22 20a2 2 0 1 1-4 0c0-1.6 1.7-2.4 2-4 .3 1.6 2 2.4 2 4Z" fill="#3B82F6" stroke="#3B82F6"/></svg>
+                </button>
+                <button class="visual-tool-btn" data-ctool="erase" onclick="setColorTool('erase')" title="Tẩy mảng" aria-label="Tẩy mảng">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21" fill="#FCE7F3"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
+                </button>
+              </div>
+              <div class="theme-tabs" id="studioThemeTabs" role="tablist" aria-label="Chủ đề tranh">
+                <button class="theme-tab active" data-theme="nature" onclick="setColorTheme('nature')" title="Thiên nhiên" aria-label="Thiên nhiên">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-7"/><path d="M12 15c-4.5 0-7-2.8-7-6.5C5 5.2 8 3 12 3s7 2.2 7 5.5c0 3.7-2.5 6.5-7 6.5Z" fill="#BBF7D0"/></svg>
+                </button>
+                <button class="theme-tab" data-theme="animals" onclick="setColorTheme('animals')" title="Động vật" aria-label="Động vật">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 12c.9-3.5 4.4-6 8.5-6 3 0 5.5 1.5 7 3.5L22 12l-1 2.5C19.5 16.5 17 18 14 18c-4.1 0-7.6-2.5-8.5-6Z" fill="#BAE6FD"/><path d="M6.5 12 2 8v8l4.5-4Z" fill="#7DD3FC"/><circle cx="16" cy="11" r="1" fill="currentColor"/></svg>
+                </button>
+                <button class="theme-tab" data-theme="vehicles" onclick="setColorTheme('vehicles')" title="Phương tiện" aria-label="Phương tiện">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18 10l-2-4H8L6 10l-2.5 1.1C2.7 11.3 2 12.1 2 13v3c0 .6.4 1 1 1h2" fill="#FED7AA"/><circle cx="7" cy="17" r="2" fill="#FFFFFF"/><circle cx="17" cy="17" r="2" fill="#FFFFFF"/></svg>
+                </button>
+                <button class="theme-tab" data-theme="festive" onclick="setColorTheme('festive')" title="Lễ hội" aria-label="Lễ hội">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2" fill="#FBCFE8"/><path d="M12 11V7"/><path d="M12 4c1 1.2 1 2.2 0 3-1-.8-1-1.8 0-3Z" fill="#F59E0B" stroke="#F59E0B"/><path d="M4 15h16"/></svg>
+                </button>
+              </div>
+              <div class="template-grid" id="studioTemplates"></div>
+            </div>
+
+            <div id="studioDrawPanel" class="hidden" style="display:flex;flex-direction:column;gap:10px;flex:1;">
+              <div class="visual-tool-grid" aria-label="6 loại bút">
+                <button class="visual-tool-btn active" data-dtool="brush" onclick="setDrawTool('brush')" title="Cọ mịn" aria-label="Cọ mịn">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18.5 2.5 3 3L11 16l-4 1 1-4Z" fill="#BFDBFE"/><path d="M7 17c-2 0-3 1.5-3 3 2.5 0 4.5-1 5-3"/></svg>
+                </button>
+                <button class="visual-tool-btn" data-dtool="crayon" onclick="setDrawTool('crayon')" title="Bút sáp" aria-label="Bút sáp">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 0 1 4 4L8 20l-5 1 1-5Z" fill="#FDE68A"/><path d="m14 6 4 4"/><path d="m10 10 4 4"/></svg>
+                </button>
+                <button class="visual-tool-btn" data-dtool="rainbow" onclick="setDrawTool('rainbow')" title="Bút cầu vồng" aria-label="Bút cầu vồng">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round"><path d="M3 17a9 9 0 0 1 18 0" stroke="#EF4444"/><path d="M6 17a6 6 0 0 1 12 0" stroke="#F59E0B"/><path d="M9 17a3 3 0 0 1 6 0" stroke="#3B82F6"/></svg>
+                </button>
+                <button class="visual-tool-btn" data-dtool="sparkle" onclick="setDrawTool('sparkle')" title="Bút kim tuyến" aria-label="Bút kim tuyến">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="#FDE047" stroke="#D97706" stroke-width="1.6"><path d="M12 2 14.4 9.6 22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4Z"/><circle cx="19" cy="5" r="1.5" fill="#3B82F6" stroke="none"/></svg>
+                </button>
+                <button class="visual-tool-btn" data-dtool="bucket" onclick="setDrawTool('bucket')" title="Đổ màu nền" aria-label="Đổ màu nền">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 11-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2c.8.8 2 .8 2.8 0L19 11Z"/><path d="M22 20a2 2 0 1 1-4 0c0-1.6 1.7-2.4 2-4 .3 1.6 2 2.4 2 4Z" fill="#22B573" stroke="#22B573"/></svg>
+                </button>
+                <button class="visual-tool-btn" data-dtool="eraser" onclick="setDrawTool('eraser')" title="Tẩy" aria-label="Tẩy">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21" fill="#FCE7F3"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
+                </button>
+              </div>
+
+              <div class="size-dot-row" id="studioSizeRow" aria-label="Cỡ nét vẽ">
+                <button class="size-dot-btn" data-bsize="5" onclick="setBrushSize(5)" title="Nét nhỏ" aria-label="Nét nhỏ"><span class="size-dot-circle" style="width:7px;height:7px;"></span></button>
+                <button class="size-dot-btn active" data-bsize="12" onclick="setBrushSize(12)" title="Nét vừa" aria-label="Nét vừa"><span class="size-dot-circle" style="width:12px;height:12px;"></span></button>
+                <button class="size-dot-btn" data-bsize="22" onclick="setBrushSize(22)" title="Nét to" aria-label="Nét to"><span class="size-dot-circle" style="width:17px;height:17px;"></span></button>
+                <button class="size-dot-btn" data-bsize="34" onclick="setBrushSize(34)" title="Nét lớn" aria-label="Nét lớn"><span class="size-dot-circle" style="width:22px;height:22px;"></span></button>
+              </div>
+
+              <div class="visual-tool-grid" aria-label="6 dấu đóng hình">
+                <button class="visual-tool-btn" data-stamp="star" onclick="setStampTool('star')" title="Ngôi sao" aria-label="Ngôi sao">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="#FDE047" stroke="#1E293B" stroke-width="1.8"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg>
+                </button>
+                <button class="visual-tool-btn" data-stamp="heart" onclick="setStampTool('heart')" title="Trái tim" aria-label="Trái tim">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="#F472B6" stroke="#1E293B" stroke-width="1.8"><path d="M12 21s-7-4.5-9-9.2C1.6 8.3 3.8 5 7.2 5c2 0 3.7 1.1 4.8 2.8C13.1 6.1 14.8 5 16.8 5 20.2 5 22.4 8.3 21 11.8 19 16.5 12 21 12 21Z"/></svg>
+                </button>
+                <button class="visual-tool-btn" data-stamp="sun" onclick="setStampTool('sun')" title="Mặt trời" aria-label="Mặt trời">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="#FBBF24" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                </button>
+                <button class="visual-tool-btn" data-stamp="flower" onclick="setStampTool('flower')" title="Bông hoa" aria-label="Bông hoa">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="#F9A8D4" stroke="#1E293B" stroke-width="1.6"><circle cx="12" cy="6.5" r="3.2"/><circle cx="17.2" cy="10.2" r="3.2"/><circle cx="15.2" cy="16.2" r="3.2"/><circle cx="8.8" cy="16.2" r="3.2"/><circle cx="6.8" cy="10.2" r="3.2"/><circle cx="12" cy="12" r="3" fill="#FDE047"/></svg>
+                </button>
+                <button class="visual-tool-btn" data-stamp="cloud" onclick="setStampTool('cloud')" title="Đám mây" aria-label="Đám mây">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="#E0F2FE" stroke="#1E293B" stroke-width="1.8"><path d="M6.5 18h11a4 4 0 0 0 .5-7.9A5.5 5.5 0 0 0 7.2 8.8 4.2 4.2 0 0 0 6.5 18Z"/></svg>
+                </button>
+                <button class="visual-tool-btn" data-stamp="rainbow" onclick="setStampTool('rainbow')" title="Cầu vồng" aria-label="Cầu vồng">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M3 17a9 9 0 0 1 18 0" stroke="#EF4444"/><path d="M6 17a6 6 0 0 1 12 0" stroke="#22B573"/><path d="M9 17a3 3 0 0 1 6 0" stroke="#3B82F6"/></svg>
+                </button>
+              </div>
+
+              <div class="paper-row" id="studioPaperRow" aria-label="Màu giấy vẽ">
+                <button class="paper-btn active" data-paper="#FFFEFC" style="background:#FFFEFC;" onclick="setCanvasPaper('#FFFEFC')" title="Giấy trắng" aria-label="Giấy trắng"></button>
+                <button class="paper-btn" data-paper="#FFF9E8" style="background:#FFF9E8;" onclick="setCanvasPaper('#FFF9E8')" title="Giấy kem" aria-label="Giấy kem"></button>
+                <button class="paper-btn" data-paper="#ECF6FF" style="background:#ECF6FF;" onclick="setCanvasPaper('#ECF6FF')" title="Giấy xanh trời" aria-label="Giấy xanh trời"></button>
+                <button class="paper-btn" data-paper="#16233F" style="background:#16233F;" onclick="setCanvasPaper('#16233F')" title="Giấy đêm sao" aria-label="Giấy đêm sao">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#FDE047"><path d="M12 3a7 7 0 1 0 9 9 6 6 0 1 1-9-9Z"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="studioGalleryArea" class="hidden" style="display:flex;flex-direction:column;flex:1;min-height:0;overflow-y:auto;"></div>
       </div>
 
       <!-- ===================== PARENT AREA ===================== -->
@@ -1660,6 +1885,7 @@
       if (name==='math') { mathSessionStars = 0; renderMathProgress(); openMathModeView(); playMathCoachAudio(); }
       if (name==='calc') { restartCalcSession(); playCalcCoachAudio(); }
       if (name==='scene') { renderScene(); playClip('world_scene.mp3'); }
+      if (name==='creative') initStudio();
     }
 
     function renderAlphabet() {
@@ -2893,11 +3119,654 @@
 
       renderSceneItemBar();
     }
+    /* Module 6: Unslopped Art Studio (12 Themed Coloring Templates + 6 Brushes + 6 Stamps + 4 Papers + Undo/Redo + Real Gallery) */
+    const STUDIO_COLORS = [
+      '#FF7849', '#F59E0B', '#FDE047', '#EF4444', '#EC4899', '#7C66F5',
+      '#3B82F6', '#7DD3FC', '#14B8A6', '#22B573', '#92400E', '#FFFFFF'
+    ];
+    const COLORING_THEMES = {
+      nature:   ['house', 'butterfly', 'tree'],
+      animals:  ['fish', 'turtle', 'bird'],
+      vehicles: ['boat', 'car', 'rocket'],
+      festive:  ['cake', 'castle', 'icecream']
+    };
+    const COLORING_TEMPLATES = {
+      house: {
+        title: 'Nhà Nấm & Cầu Vồng', short: 'Nhà Nấm',
+        svg: `<svg class="coloring-svg" id="activeColorSvg" viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="420" height="290" rx="18" fill="#FAFBFD"/>
+          <path class="paintable" onclick="paintPart(this)" d="M40 230 Q210 20 380 230" fill="none" stroke="#E2E8F0" stroke-width="18" stroke-linecap="round"/>
+          <path class="paintable" onclick="paintPart(this)" d="M62 230 Q210 52 358 230" fill="none" stroke="#CBD5E1" stroke-width="16" stroke-linecap="round"/>
+          <path class="paintable" onclick="paintPart(this)" d="M84 230 Q210 84 336 230" fill="none" stroke="#E2E8F0" stroke-width="14" stroke-linecap="round"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="68" cy="54" r="24" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.2"/>
+          <path class="paintable" onclick="paintPart(this)" d="M316 66 C316 54 328 48 338 52 C345 42 362 44 366 56 C376 56 382 64 380 72 C378 80 370 84 362 84 L326 84 C318 84 314 76 316 66 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+          <path class="paintable" onclick="paintPart(this)" d="M16 246 Q210 204 404 246 L404 282 L16 282 Z" fill="#F1F5F9" stroke="#1E293B" stroke-width="3"/>
+          <rect class="paintable" onclick="paintPart(this)" x="150" y="156" width="120" height="90" rx="22" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <path class="paintable" onclick="paintPart(this)" d="M122 164 C122 92 298 92 298 164 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="176" cy="134" r="14" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.8"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="244" cy="134" r="14" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.8"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="210" cy="116" r="11" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.8"/>
+          <rect class="paintable" onclick="paintPart(this)" x="190" y="190" width="40" height="56" rx="16" fill="#F1F5F9" stroke="#1E293B" stroke-width="3"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="168" cy="196" r="12" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.6"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="252" cy="196" r="12" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.6"/>
+        </svg>`
+      },
+      butterfly: {
+        title: 'Bướm & Bông Hoa', short: 'Bướm & Hoa',
+        svg: `<svg class="coloring-svg" id="activeColorSvg" viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="420" height="290" rx="18" fill="#FAFBFD"/>
+          <path class="paintable" onclick="paintPart(this)" d="M196 122 C136 40 62 66 78 130 C90 176 154 166 196 144 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <path class="paintable" onclick="paintPart(this)" d="M224 122 C284 40 358 66 342 130 C330 176 266 166 224 144 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <path class="paintable" onclick="paintPart(this)" d="M196 150 C142 154 102 204 134 232 C164 256 194 214 200 176 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <path class="paintable" onclick="paintPart(this)" d="M224 150 C278 154 318 204 286 232 C256 256 226 214 220 176 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="132" cy="116" r="18" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.8"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="288" cy="116" r="18" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.8"/>
+          <rect class="paintable" onclick="paintPart(this)" x="196" y="108" width="28" height="92" rx="14" fill="#F1F5F9" stroke="#1E293B" stroke-width="3.5"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="210" cy="92" r="20" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <path d="M200 74 Q184 46 172 52 M220 74 Q236 46 248 52" fill="none" stroke="#1E293B" stroke-width="3.2" stroke-linecap="round"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="348" cy="222" r="15" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.8"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="328" cy="236" r="15" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.8"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="368" cy="236" r="15" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.8"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="348" cy="252" r="15" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.8"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="348" cy="236" r="12" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.8"/>
+        </svg>`
+      },
+      tree: {
+        title: 'Cây Táo & Nắng Sáng', short: 'Cây Táo',
+        svg: `<svg class="coloring-svg" id="activeColorSvg" viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="420" height="290" rx="18" fill="#FAFBFD"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="68" cy="58" r="26" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.2"/>
+          <path class="paintable" onclick="paintPart(this)" d="M300 66 C300 54 314 48 326 54 C334 42 354 46 358 58 C370 58 376 68 372 76 C368 84 358 86 350 86 L312 86 C302 86 298 76 300 66 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+          <path class="paintable" onclick="paintPart(this)" d="M16 244 Q210 208 404 244 L404 282 L16 282 Z" fill="#F1F5F9" stroke="#1E293B" stroke-width="3"/>
+          <rect class="paintable" onclick="paintPart(this)" x="184" y="156" width="52" height="92" rx="12" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="152" cy="128" r="46" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="268" cy="128" r="46" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="210" cy="88" r="54" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="164" cy="128" r="15" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.8"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="214" cy="86" r="15" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.8"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="258" cy="130" r="15" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.8"/>
+        </svg>`
+      },
+      fish: {
+        title: 'Chú Cá Đại Dương', short: 'Chú Cá',
+        svg: `<svg class="coloring-svg" id="activeColorSvg" viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="420" height="290" rx="18" fill="#FAFBFD"/>
+          <path class="paintable" onclick="paintPart(this)" d="M16 244 Q120 226 220 244 T404 244 L404 282 L16 282 Z" fill="#F1F5F9" stroke="#1E293B" stroke-width="3"/>
+          <polygon class="paintable" onclick="paintPart(this)" points="274,148 352,96 340,148 352,200" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+          <path class="paintable" onclick="paintPart(this)" d="M160 88 Q206 42 246 92 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+          <path class="paintable" onclick="paintPart(this)" d="M166 202 Q204 238 238 198 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+          <ellipse class="paintable" onclick="paintPart(this)" cx="190" cy="148" rx="96" ry="62" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <path class="paintable" onclick="paintPart(this)" d="M180 88 Q202 148 180 208 L210 206 Q230 148 210 90 Z" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.8"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="136" cy="134" r="14" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+          <circle cx="132" cy="134" r="6" fill="#1E293B"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="76" cy="96" r="12" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.6"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="60" cy="64" r="9" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.6"/>
+        </svg>`
+      },
+      turtle: {
+        title: 'Bạn Rùa Con', short: 'Bạn Rùa',
+        svg: `<svg class="coloring-svg" id="activeColorSvg" viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="420" height="290" rx="18" fill="#FAFBFD"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="64" cy="56" r="24" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.2"/>
+          <path class="paintable" onclick="paintPart(this)" d="M16 244 Q210 220 404 244 L404 282 L16 282 Z" fill="#F1F5F9" stroke="#1E293B" stroke-width="3"/>
+          <rect class="paintable" onclick="paintPart(this)" x="122" y="198" width="38" height="44" rx="16" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <rect class="paintable" onclick="paintPart(this)" x="234" y="198" width="38" height="44" rx="16" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="314" cy="176" r="34" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <circle cx="324" cy="168" r="5" fill="#1E293B"/>
+          <path d="M312 186 Q324 196 334 186" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+          <path class="paintable" onclick="paintPart(this)" d="M98 202 C98 98 296 98 296 202 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <polygon class="paintable" onclick="paintPart(this)" points="197,120 232,144 220,184 174,184 162,144" fill="#F8FAFC" stroke="#1E293B" stroke-width="3"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="132" cy="176" r="16" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.8"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="262" cy="176" r="16" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.8"/>
+        </svg>`
+      },
+      bird: {
+        title: 'Chú Chim Hót Vui', short: 'Chú Chim',
+        svg: `<svg class="coloring-svg" id="activeColorSvg" viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="420" height="290" rx="18" fill="#FAFBFD"/>
+          <path d="M36 226 Q210 212 384 226" fill="none" stroke="#1E293B" stroke-width="6" stroke-linecap="round"/>
+          <polygon class="paintable" onclick="paintPart(this)" points="146,162 82,130 98,176 80,204 150,188" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+          <polygon class="paintable" onclick="paintPart(this)" points="274,116 322,128 274,144" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+          <ellipse class="paintable" onclick="paintPart(this)" cx="206" cy="156" rx="76" ry="62" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <path class="paintable" onclick="paintPart(this)" d="M168 156 C168 122 232 126 238 164 C216 184 176 182 168 156 Z" fill="#F8FAFC" stroke="#1E293B" stroke-width="3"/>
+          <circle cx="246" cy="128" r="6" fill="#1E293B"/>
+          <ellipse class="paintable" onclick="paintPart(this)" cx="332" cy="206" rx="22" ry="11" transform="rotate(-24 332 206)" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+          <ellipse class="paintable" onclick="paintPart(this)" cx="84" cy="240" rx="22" ry="11" transform="rotate(20 84 240)" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+        </svg>`
+      },
+      boat: {
+        title: 'Thuyền Buồm Trên Biển', short: 'Thuyền Buồm',
+        svg: `<svg class="coloring-svg" id="activeColorSvg" viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="420" height="290" rx="18" fill="#FAFBFD"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="348" cy="58" r="26" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.2"/>
+          <path class="paintable" onclick="paintPart(this)" d="M52 72 C52 60 66 52 78 58 C86 46 106 50 110 62 C122 62 128 72 124 80 C120 88 110 90 102 90 L64 90 C54 90 50 82 52 72 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+          <line x1="208" y1="54" x2="208" y2="188" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+          <polygon class="paintable" onclick="paintPart(this)" points="208,54 246,68 208,82" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+          <path class="paintable" onclick="paintPart(this)" d="M204 86 L124 178 L204 178 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+          <path class="paintable" onclick="paintPart(this)" d="M214 78 L302 178 L214 178 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+          <path class="paintable" onclick="paintPart(this)" d="M104 186 L316 186 L288 232 L132 232 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="174" cy="208" r="10" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.6"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="210" cy="208" r="10" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.6"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="246" cy="208" r="10" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.6"/>
+          <path class="paintable" onclick="paintPart(this)" d="M16 232 Q72 216 128 232 T240 232 T352 232 T404 232 L404 282 L16 282 Z" fill="#F1F5F9" stroke="#1E293B" stroke-width="3"/>
+        </svg>`
+      },
+      car: {
+        title: 'Ô Tô Chibi', short: 'Ô Tô Nhỏ',
+        svg: `<svg class="coloring-svg" id="activeColorSvg" viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="420" height="290" rx="18" fill="#FAFBFD"/>
+          <rect class="paintable" onclick="paintPart(this)" x="16" y="236" width="388" height="44" rx="10" fill="#F1F5F9" stroke="#1E293B" stroke-width="3"/>
+          <path class="paintable" onclick="paintPart(this)" d="M126 142 C140 94 274 94 292 142 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <rect class="paintable" onclick="paintPart(this)" x="82" y="142" width="256" height="72" rx="26" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <path class="paintable" onclick="paintPart(this)" d="M144 136 C152 108 198 108 202 136 Z" fill="#F8FAFC" stroke="#1E293B" stroke-width="3"/>
+          <path class="paintable" onclick="paintPart(this)" d="M214 136 C218 108 266 108 274 136 Z" fill="#F8FAFC" stroke="#1E293B" stroke-width="3"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="324" cy="176" r="11" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.6"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="144" cy="214" r="30" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="144" cy="214" r="13" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.8"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="276" cy="214" r="30" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="276" cy="214" r="13" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.8"/>
+        </svg>`
+      },
+      rocket: {
+        title: 'Tên Lửa & Ngôi Sao', short: 'Tên Lửa',
+        svg: `<svg class="coloring-svg" id="activeColorSvg" viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="420" height="290" rx="18" fill="#FAFBFD"/>
+          <polygon class="paintable" onclick="paintPart(this)" points="84,48 92,68 114,70 98,84 102,106 84,94 66,106 70,84 54,70 76,68" fill="#FFFFFF" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+          <polygon class="paintable" onclick="paintPart(this)" points="342,74 348,90 366,92 352,102 356,118 342,110 328,118 332,102 318,92 336,90" fill="#FFFFFF" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="336" cy="214" r="24" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.2"/>
+          <ellipse cx="336" cy="214" rx="40" ry="10" fill="none" stroke="#1E293B" stroke-width="2.8" transform="rotate(-18 336 214)"/>
+          <path class="paintable" onclick="paintPart(this)" d="M174 170 L138 214 L176 206 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+          <path class="paintable" onclick="paintPart(this)" d="M246 170 L282 214 L244 206 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+          <path class="paintable" onclick="paintPart(this)" d="M210 34 C178 68 168 116 172 198 L248 198 C252 116 242 68 210 34 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <path class="paintable" onclick="paintPart(this)" d="M210 34 C190 56 180 76 176 96 L244 96 C240 76 230 56 210 34 Z" fill="#F1F5F9" stroke="#1E293B" stroke-width="3.5"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="210" cy="138" r="22" fill="#F8FAFC" stroke="#1E293B" stroke-width="3.5"/>
+          <path class="paintable" onclick="paintPart(this)" d="M188 198 L232 198 L224 216 L196 216 Z" fill="#F1F5F9" stroke="#1E293B" stroke-width="3"/>
+          <path class="paintable" onclick="paintPart(this)" d="M196 216 Q210 268 224 216 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.2"/>
+        </svg>`
+      },
+      cake: {
+        title: 'Bánh Sinh Nhật', short: 'Bánh Kem',
+        svg: `<svg class="coloring-svg" id="activeColorSvg" viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="420" height="290" rx="18" fill="#FAFBFD"/>
+          <ellipse class="paintable" onclick="paintPart(this)" cx="76" cy="96" rx="22" ry="28" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+          <ellipse class="paintable" onclick="paintPart(this)" cx="346" cy="92" rx="22" ry="28" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+          <ellipse class="paintable" onclick="paintPart(this)" cx="210" cy="248" rx="126" ry="18" fill="#F1F5F9" stroke="#1E293B" stroke-width="3"/>
+          <rect class="paintable" onclick="paintPart(this)" x="116" y="176" width="188" height="68" rx="16" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <rect class="paintable" onclick="paintPart(this)" x="148" y="118" width="124" height="58" rx="14" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <rect class="paintable" onclick="paintPart(this)" x="172" y="76" width="14" height="42" rx="5" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.8"/>
+          <rect class="paintable" onclick="paintPart(this)" x="203" y="70" width="14" height="48" rx="5" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.8"/>
+          <rect class="paintable" onclick="paintPart(this)" x="234" y="76" width="14" height="42" rx="5" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.8"/>
+          <path class="paintable" onclick="paintPart(this)" d="M179 48 Q190 64 179 74 Q168 64 179 48 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.6"/>
+          <path class="paintable" onclick="paintPart(this)" d="M210 42 Q221 58 210 68 Q199 58 210 42 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.6"/>
+          <path class="paintable" onclick="paintPart(this)" d="M241 48 Q252 64 241 74 Q230 64 241 48 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.6"/>
+        </svg>`
+      },
+      castle: {
+        title: 'Lâu Đài Cổ Tích', short: 'Lâu Đài',
+        svg: `<svg class="coloring-svg" id="activeColorSvg" viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="420" height="290" rx="18" fill="#FAFBFD"/>
+          <rect class="paintable" onclick="paintPart(this)" x="132" y="138" width="156" height="116" rx="8" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <rect class="paintable" onclick="paintPart(this)" x="84" y="114" width="52" height="140" rx="8" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <rect class="paintable" onclick="paintPart(this)" x="284" y="114" width="52" height="140" rx="8" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <rect class="paintable" onclick="paintPart(this)" x="180" y="88" width="60" height="54" rx="6" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <polygon class="paintable" onclick="paintPart(this)" points="110,58 76,114 144,114" fill="#F8FAFC" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+          <polygon class="paintable" onclick="paintPart(this)" points="310,58 276,114 344,114" fill="#F8FAFC" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+          <polygon class="paintable" onclick="paintPart(this)" points="210,32 172,88 248,88" fill="#F8FAFC" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+          <path class="paintable" onclick="paintPart(this)" d="M182 254 L182 200 C182 178 238 178 238 200 L238 254 Z" fill="#F1F5F9" stroke="#1E293B" stroke-width="3.2"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="110" cy="156" r="11" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.6"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="310" cy="156" r="11" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.6"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="210" cy="116" r="12" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.6"/>
+        </svg>`
+      },
+      icecream: {
+        title: 'Kem Ốc Quế', short: 'Kem Ốc Quế',
+        svg: `<svg class="coloring-svg" id="activeColorSvg" viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="420" height="290" rx="18" fill="#FAFBFD"/>
+          <polygon class="paintable" onclick="paintPart(this)" points="154,158 266,158 210,268" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="176" cy="134" r="34" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="244" cy="134" r="34" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="210" cy="88" r="36" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <circle class="paintable" onclick="paintPart(this)" cx="210" cy="44" r="14" fill="#F8FAFC" stroke="#1E293B" stroke-width="3"/>
+          <polygon class="paintable" onclick="paintPart(this)" points="92,86 98,100 114,102 102,112 105,126 92,118 79,126 82,112 70,102 86,100" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+          <polygon class="paintable" onclick="paintPart(this)" points="330,96 336,110 352,112 340,122 343,136 330,128 317,136 320,122 308,112 324,110" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+        </svg>`
+      }
+    };
+
+    let studioInited = false;
+    let studioMode = 'color'; // 'color' | 'draw' | 'gallery'
+    let activeColorTheme = 'nature';
+    let activeTemplateKey = 'house';
+    let colorTool = 'fill'; // 'fill' | 'erase'
+    let colorUndoStack = [], colorRedoStack = [];
+    let drawTool = 'brush'; // 'brush' | 'crayon' | 'rainbow' | 'sparkle' | 'bucket' | 'eraser' | 'stamp'
+    let activeStamp = null;
+    let drawBrushSize = 12;
+    let canvasPaperColor = '#FFFEFC';
+    let rainbowHue = 0;
+    let drawUndoStack = [], drawRedoStack = [];
+    let savedArtworks = [];
+    let studioToastTimer = null;
+
+    function initStudio() {
+      if (studioInited) {
+        if (studioMode === 'gallery') renderStudioGallery();
+        return;
+      }
+      studioInited = true;
+      renderStudioSwatches();
+      setColorTheme('nature');
+      initFreehandCanvas();
+      setStudioMode('color');
+    }
+
+    function showStudioToast(msg) {
+      const t = document.getElementById('studioToast');
+      if (!t) return;
+      clearTimeout(studioToastTimer);
+      t.textContent = msg;
+      t.classList.add('show');
+      studioToastTimer = setTimeout(() => t.classList.remove('show'), 2000);
+    }
+
+    function updateSizeDotColor() {
+      const col = activePaintColor === '#FFFFFF' ? '#1D2D44' : activePaintColor;
+      document.querySelectorAll('#studioSizeRow .size-dot-circle').forEach(d => { d.style.background = col; });
+    }
+
+    function renderStudioSwatches() {
+      const wrap = document.getElementById('studioSwatches');
+      if (!wrap) return;
+      wrap.innerHTML = '';
+      STUDIO_COLORS.forEach(hex => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `swatch-btn${hex === activePaintColor ? ' active' : ''}`;
+        b.style.background = hex;
+        if (hex === '#FFFFFF') b.style.borderColor = '#CBD5E1';
+        b.setAttribute('aria-label', `Màu ${hex}`);
+        b.onclick = () => {
+          activePaintColor = hex;
+          if (colorTool === 'erase') setColorTool('fill');
+          if (drawTool === 'eraser') setDrawTool('brush');
+          playSfx('sfx_tap_clay.wav', 0.5);
+          renderStudioSwatches();
+        };
+        wrap.appendChild(b);
+      });
+      updateSizeDotColor();
+    }
+
+    function setStudioMode(mode) {
+      studioMode = mode;
+      document.querySelectorAll('.mode-tab[data-artmode]').forEach(b => b.classList.toggle('active', b.dataset.artmode === mode));
+      const isGallery = mode === 'gallery';
+      document.getElementById('studioWorkArea').classList.toggle('hidden', isGallery);
+      document.getElementById('studioGalleryArea').classList.toggle('hidden', !isGallery);
+      document.getElementById('studioQuickActions').classList.toggle('hidden', isGallery);
+      document.getElementById('studioSaveBtn').classList.toggle('hidden', isGallery);
+      document.getElementById('studioMagicBtn').classList.toggle('hidden', mode !== 'color');
+      document.getElementById('coloringContainer').classList.toggle('hidden', mode !== 'color');
+      document.getElementById('freehandCanvas').classList.toggle('hidden', mode !== 'draw');
+      document.getElementById('studioColorPanel').classList.toggle('hidden', mode !== 'color');
+      document.getElementById('studioDrawPanel').classList.toggle('hidden', mode !== 'draw');
+      if (isGallery) renderStudioGallery();
+    }
+
+    function setColorTool(t) {
+      colorTool = t;
+      document.querySelectorAll('[data-ctool]').forEach(b => b.classList.toggle('active', b.dataset.ctool === t));
+    }
+
+    function setColorTheme(themeKey) {
+      activeColorTheme = themeKey;
+      document.querySelectorAll('#studioThemeTabs .theme-tab').forEach(b => b.classList.toggle('active', b.dataset.theme === themeKey));
+      const keys = COLORING_THEMES[themeKey] || COLORING_THEMES.nature;
+      const wrap = document.getElementById('studioTemplates');
+      wrap.innerHTML = '';
+      keys.forEach(k => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `template-thumb-btn${k === activeTemplateKey ? ' active' : ''}`;
+        btn.dataset.tpl = k;
+        btn.title = COLORING_TEMPLATES[k].title;
+        btn.setAttribute('aria-label', COLORING_TEMPLATES[k].title);
+        btn.innerHTML = COLORING_TEMPLATES[k].svg.replace(/id="activeColorSvg"/g, '').replace(/onclick="paintPart\(this\)"/g, '');
+        btn.onclick = () => loadColoringTemplate(k);
+        wrap.appendChild(btn);
+      });
+      if (!keys.includes(activeTemplateKey)) loadColoringTemplate(keys[0]);
+      else loadColoringTemplate(activeTemplateKey);
+    }
+
+    function loadColoringTemplate(key) {
+      activeTemplateKey = key;
+      colorUndoStack = [];
+      colorRedoStack = [];
+      document.getElementById('coloringContainer').innerHTML = COLORING_TEMPLATES[key].svg;
+      document.querySelectorAll('#studioTemplates .template-thumb-btn').forEach(b => b.classList.toggle('active', b.dataset.tpl === key));
+    }
+
     function paintPart(el) {
       playSfx('sfx_brush_paint.wav', 0.8);
-      if (el.tagName === 'path' && el.getAttribute('fill') === 'none') el.setAttribute('stroke', activePaintColor);
-      else el.setAttribute('fill', activePaintColor);
+      const isStrokeOnly = el.getAttribute('fill') === 'none';
+      const attr = isStrokeOnly ? 'stroke' : 'fill';
+      const nextColor = colorTool === 'erase' ? (isStrokeOnly ? '#E2E8F0' : '#FFFFFF') : activePaintColor;
+      colorUndoStack.push({ el, attr, prev: el.getAttribute(attr), next: nextColor });
+      colorRedoStack = [];
+      el.setAttribute(attr, nextColor);
+    }
+
+    function autoFillColoring() {
+      const svg = document.getElementById('activeColorSvg');
+      if (!svg) return;
+      const parts = svg.querySelectorAll('.paintable');
+      const happyPalette = ['#FF7849', '#F59E0B', '#3B82F6', '#22B573', '#EC4899', '#14B8A6', '#7C66F5', '#FDE047'];
+      parts.forEach((el, idx) => {
+        const isStrokeOnly = el.getAttribute('fill') === 'none';
+        const attr = isStrokeOnly ? 'stroke' : 'fill';
+        const nextColor = happyPalette[idx % happyPalette.length];
+        colorUndoStack.push({ el, attr, prev: el.getAttribute(attr), next: nextColor });
+        el.setAttribute(attr, nextColor);
+      });
+      colorRedoStack = [];
+      playSfx('sfx_confetti_burst.wav', 0.7);
       burstConfetti();
+    }
+
+    function setDrawTool(tool) {
+      drawTool = tool;
+      activeStamp = null;
+      document.querySelectorAll('[data-dtool]').forEach(b => b.classList.toggle('active', b.dataset.dtool === tool));
+      document.querySelectorAll('[data-stamp]').forEach(b => b.classList.remove('active'));
+    }
+
+    function setBrushSize(sz) {
+      drawBrushSize = sz;
+      document.querySelectorAll('[data-bsize]').forEach(b => b.classList.toggle('active', Number(b.dataset.bsize) === sz));
+    }
+
+    function setStampTool(stamp) {
+      drawTool = 'stamp';
+      activeStamp = stamp;
+      document.querySelectorAll('[data-dtool]').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('[data-stamp]').forEach(b => b.classList.toggle('active', b.dataset.stamp === stamp));
+    }
+
+    function setCanvasPaper(hex) {
+      canvasPaperColor = hex;
+      document.querySelectorAll('#studioPaperRow .paper-btn').forEach(b => b.classList.toggle('active', b.dataset.paper === hex));
+      const cv = document.getElementById('freehandCanvas');
+      const ctx = cv.getContext('2d');
+      drawUndoStack.push(ctx.getImageData(0, 0, cv.width, cv.height));
+      drawRedoStack = [];
+      ctx.fillStyle = hex;
+      ctx.fillRect(0, 0, cv.width, cv.height);
+      playSfx('sfx_tap_clay.wav', 0.55);
+    }
+
+    function drawStampOnCanvas(ctx, x, y, type, color) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.fillStyle = color;
+      ctx.strokeStyle = canvasPaperColor === '#16233F' ? '#FFFFFF' : '#1E293B';
+      ctx.lineWidth = 2.5;
+      if (type === 'star') {
+        ctx.beginPath();
+        for (let i = 0; i < 10; i++) {
+          const r = i % 2 === 0 ? 24 : 11;
+          const a = (Math.PI * i) / 5 - Math.PI / 2;
+          if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+          else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+        }
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (type === 'heart') {
+        ctx.beginPath();
+        ctx.moveTo(0, 18);
+        ctx.bezierCurveTo(-28, -2, -22, -24, 0, -8);
+        ctx.bezierCurveTo(22, -24, 28, -2, 0, 18);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (type === 'sun') {
+        ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        for (let i = 0; i < 8; i++) {
+          const a = (Math.PI * 2 * i) / 8;
+          ctx.beginPath(); ctx.moveTo(Math.cos(a) * 19, Math.sin(a) * 19); ctx.lineTo(Math.cos(a) * 26, Math.sin(a) * 26); ctx.stroke();
+        }
+      } else if (type === 'cloud') {
+        ctx.beginPath();
+        ctx.arc(-14, 4, 12, 0, Math.PI * 2);
+        ctx.arc(0, -4, 15, 0, Math.PI * 2);
+        ctx.arc(16, 4, 12, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+      } else if (type === 'rainbow') {
+        const arcs = ['#EF4444', '#F59E0B', '#22B573', '#3B82F6'];
+        ctx.lineCap = 'round';
+        arcs.forEach((c, idx) => {
+          ctx.strokeStyle = c; ctx.lineWidth = 6;
+          ctx.beginPath(); ctx.arc(0, 16, 30 - idx * 6, Math.PI, 0); ctx.stroke();
+        });
+      } else {
+        for (let i = 0; i < 5; i++) {
+          const a = (Math.PI * 2 * i) / 5;
+          ctx.beginPath(); ctx.arc(Math.cos(a) * 13, Math.sin(a) * 13, 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        }
+        ctx.fillStyle = '#FDE68A';
+        ctx.beginPath(); ctx.arc(0, 0, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawMiniSparkle(ctx, x, y, r, color) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(0, -r); ctx.lineTo(r * 0.28, -r * 0.28); ctx.lineTo(r, 0);
+      ctx.lineTo(r * 0.28, r * 0.28); ctx.lineTo(0, r); ctx.lineTo(-r * 0.28, r * 0.28);
+      ctx.lineTo(-r, 0); ctx.lineTo(-r * 0.28, -r * 0.28);
+      ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+
+    function initFreehandCanvas() {
+      const cv = document.getElementById('freehandCanvas');
+      const ctx = cv.getContext('2d');
+      ctx.fillStyle = canvasPaperColor;
+      ctx.fillRect(0, 0, cv.width, cv.height);
+      let drawing = false;
+      let lastPt = null;
+
+      const getPt = e => {
+        const r = cv.getBoundingClientRect();
+        return { x: (e.clientX - r.left) * (cv.width / r.width), y: (e.clientY - r.top) * (cv.height / r.height) };
+      };
+      const pushSnap = () => {
+        drawUndoStack.push(ctx.getImageData(0, 0, cv.width, cv.height));
+        drawRedoStack = [];
+        if (drawUndoStack.length > 25) drawUndoStack.shift();
+      };
+
+      const paintStep = (from, to) => {
+        if (drawTool === 'crayon') {
+          ctx.fillStyle = activePaintColor;
+          const dist = Math.hypot(to.x - from.x, to.y - from.y);
+          const steps = Math.max(1, Math.ceil(dist / 3));
+          for (let s = 0; s <= steps; s++) {
+            const bx = from.x + ((to.x - from.x) * s) / steps;
+            const by = from.y + ((to.y - from.y) * s) / steps;
+            for (let g = 0; g < 10; g++) {
+              const rx = (Math.random() - 0.5) * drawBrushSize * 1.1;
+              const ry = (Math.random() - 0.5) * drawBrushSize * 1.1;
+              ctx.globalAlpha = 0.28 + Math.random() * 0.45;
+              ctx.fillRect(bx + rx, by + ry, 2.4, 2.4);
+            }
+          }
+          ctx.globalAlpha = 1;
+        } else if (drawTool === 'sparkle') {
+          const dist = Math.hypot(to.x - from.x, to.y - from.y);
+          if (dist < 6 && from !== to) return;
+          const cols = [activePaintColor, '#FDE047', '#FFFFFF', '#7DD3FC'];
+          for (let i = 0; i < 2; i++) {
+            const sx = to.x + (Math.random() - 0.5) * drawBrushSize * 1.5;
+            const sy = to.y + (Math.random() - 0.5) * drawBrushSize * 1.5;
+            drawMiniSparkle(ctx, sx, sy, 4 + Math.random() * (drawBrushSize * 0.5), cols[i % cols.length]);
+          }
+        } else {
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.lineWidth = drawTool === 'eraser' ? drawBrushSize * 1.6 : drawBrushSize;
+          if (drawTool === 'rainbow') {
+            rainbowHue = (rainbowHue + 5) % 360;
+            ctx.strokeStyle = `hsl(${rainbowHue}, 88%, 56%)`;
+          } else {
+            ctx.strokeStyle = drawTool === 'eraser' ? canvasPaperColor : activePaintColor;
+          }
+          ctx.beginPath();
+          ctx.moveTo(from.x, from.y);
+          ctx.lineTo(to.x, to.y);
+          ctx.stroke();
+        }
+      };
+
+      cv.onpointerdown = e => {
+        cv.setPointerCapture(e.pointerId);
+        const p = getPt(e);
+        pushSnap();
+        if (drawTool === 'bucket') {
+          canvasPaperColor = activePaintColor;
+          ctx.fillStyle = activePaintColor;
+          ctx.fillRect(0, 0, cv.width, cv.height);
+          playSfx('sfx_brush_paint.wav', 0.8);
+          return;
+        }
+        if (drawTool === 'stamp' && activeStamp) {
+          drawStampOnCanvas(ctx, p.x, p.y, activeStamp, activePaintColor);
+          playSfx('sfx_star_pop.wav', 0.65);
+          return;
+        }
+        drawing = true;
+        lastPt = p;
+        paintStep(p, { x: p.x + 0.1, y: p.y + 0.1 });
+      };
+      cv.onpointermove = e => {
+        if (!drawing || !lastPt) return;
+        const p = getPt(e);
+        paintStep(lastPt, p);
+        lastPt = p;
+      };
+      cv.onpointerup = cv.onpointercancel = () => { drawing = false; lastPt = null; };
+    }
+
+    function undoStudioAction() {
+      playSfx('sfx_tap_clay.wav', 0.55);
+      if (studioMode === 'color') {
+        const last = colorUndoStack.pop();
+        if (last) {
+          colorRedoStack.push(last);
+          last.el.setAttribute(last.attr, last.prev);
+        }
+      } else if (studioMode === 'draw') {
+        const snap = drawUndoStack.pop();
+        if (snap) {
+          const cv = document.getElementById('freehandCanvas');
+          const ctx = cv.getContext('2d');
+          drawRedoStack.push(ctx.getImageData(0, 0, cv.width, cv.height));
+          ctx.putImageData(snap, 0, 0);
+        }
+      }
+    }
+
+    function redoStudioAction() {
+      playSfx('sfx_tap_clay.wav', 0.55);
+      if (studioMode === 'color') {
+        const item = colorRedoStack.pop();
+        if (item) {
+          colorUndoStack.push(item);
+          item.el.setAttribute(item.attr, item.next);
+        }
+      } else if (studioMode === 'draw') {
+        const snap = drawRedoStack.pop();
+        if (snap) {
+          const cv = document.getElementById('freehandCanvas');
+          const ctx = cv.getContext('2d');
+          drawUndoStack.push(ctx.getImageData(0, 0, cv.width, cv.height));
+          ctx.putImageData(snap, 0, 0);
+        }
+      }
+    }
+
+    function clearStudioWork() {
+      playSfx('sfx_whoosh_page.wav', 0.5);
+      if (studioMode === 'color') {
+        loadColoringTemplate(activeTemplateKey);
+      } else if (studioMode === 'draw') {
+        const cv = document.getElementById('freehandCanvas');
+        const ctx = cv.getContext('2d');
+        drawUndoStack.push(ctx.getImageData(0, 0, cv.width, cv.height));
+        drawRedoStack = [];
+        ctx.fillStyle = canvasPaperColor;
+        ctx.fillRect(0, 0, cv.width, cv.height);
+      }
+    }
+
+    function saveStudioArtwork() {
+      let dataUrl = '';
+      let title = '';
+      if (studioMode === 'color') {
+        const svg = document.getElementById('activeColorSvg');
+        if (!svg) return;
+        const serialized = new XMLSerializer().serializeToString(svg);
+        dataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(serialized);
+        title = COLORING_TEMPLATES[activeTemplateKey].title;
+      } else if (studioMode === 'draw') {
+        dataUrl = document.getElementById('freehandCanvas').toDataURL('image/png');
+        title = 'Tranh vẽ tự do';
+      } else {
+        return;
+      }
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      savedArtworks.unshift({ id: Date.now(), title, time: timeStr, img: dataUrl });
+      document.getElementById('galleryTabBtn').textContent = `Phòng tranh (${savedArtworks.length})`;
+      addStars(1);
+      showStudioToast('Đã lưu tranh vào Phòng tranh của bé');
+    }
+
+    function deleteArtwork(id) {
+      savedArtworks = savedArtworks.filter(a => a.id !== id);
+      document.getElementById('galleryTabBtn').textContent = `Phòng tranh (${savedArtworks.length})`;
+      renderStudioGallery();
+    }
+
+    function renderStudioGallery() {
+      const area = document.getElementById('studioGalleryArea');
+      if (!savedArtworks.length) {
+        area.innerHTML = `<div class="gallery-empty">
+          <img src="assets/chibi_fox_transparent.png" alt="Cáo Nhỏ" style="width:72px;height:72px;object-fit:contain;" />
+          <div style="font-size:18px;font-weight:700;color:var(--ink-1);">Phòng tranh của bé đang chờ tác phẩm đầu tiên</div>
+          <div style="font-size:13px;font-weight:600;color:var(--ink-2);">Tô màu hoặc vẽ tự do rồi bấm Lưu tranh để trưng bày tại đây</div>
+          <button class="btn-clay coral" onclick="setStudioMode('color')">Bắt đầu tô màu</button>
+        </div>`;
+        return;
+      }
+      const grid = document.createElement('div');
+      grid.className = 'gallery-grid';
+      savedArtworks.forEach(art => {
+        const card = document.createElement('div');
+        card.className = 'gallery-card';
+        card.innerHTML = `
+          <img class="gallery-thumb" src="${art.img}" alt="${art.title}" />
+          <div class="gallery-meta">
+            <div>
+              <div style="font-size:13px;font-weight:700;color:var(--ink-1);">${art.title}</div>
+              <div style="font-size:11px;font-weight:600;color:var(--ink-2);">Lưu lúc ${art.time}</div>
+            </div>
+            <button class="scene-mini-btn danger" onclick="deleteArtwork(${art.id})">Xóa</button>
+          </div>`;
+        grid.appendChild(card);
+      });
+      area.innerHTML = '';
+      area.appendChild(grid);
     }
 
     renderAlphabet();

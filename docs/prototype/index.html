@@ -578,14 +578,107 @@
       cursor: pointer; display: flex; align-items: center; justify-content: center;
     }
 
-    /* Collectible Garden Scene (Cảnh của bé — 3D Chibi Meadow!) */
-    .scene-canvas {
-      position: relative; width: 100%; min-height: 290px; border-radius: var(--r-xl); overflow: hidden;
-      background: #DDF0FF url('assets/chibi_garden_scene.jpg') center / cover no-repeat;
-      box-shadow: var(--shadow-soft);
+    /* Collectible Garden Scene (Module 5 — Unslopped 3D Diorama + Visual Sticker Cabinet) */
+    .garden-layout {
+      display: flex; flex-direction: column; gap: 12px; flex: 1; min-height: 0;
     }
-    .scene-item { position: absolute; cursor: grab; user-select: none; transition: transform 0.16s; }
-    .scene-item:active { cursor: grabbing; transform: scale(1.12); }
+    .device-frame.tablet .garden-layout {
+      display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; align-items: stretch;
+    }
+    .garden-stage-col {
+      display: flex; flex-direction: column; gap: 12px; min-height: 0;
+    }
+    .scene-canvas {
+      position: relative; width: 100%; flex: 1; min-height: 300px; border-radius: var(--r-xl);
+      overflow: hidden; border: 1px solid var(--border-soft);
+      background: #DDF0FF url('assets/chibi_garden_scene.jpg') center / cover no-repeat;
+      box-shadow: var(--shadow-soft); touch-action: none; user-select: none;
+    }
+    .device-frame.tablet .scene-canvas { min-height: 410px; }
+    .scene-sky-overlay {
+      position: absolute; inset: 0; pointer-events: none; z-index: 1;
+      transition: background 0.3s ease, opacity 0.3s ease;
+    }
+    .scene-canvas.mood-day .scene-sky-overlay { background: transparent; }
+    .scene-canvas.mood-sunset .scene-sky-overlay {
+      background: linear-gradient(180deg, rgba(255, 148, 77, 0.30) 0%, rgba(255, 206, 128, 0.16) 60%, rgba(122, 62, 36, 0.14) 100%);
+    }
+    .scene-canvas.mood-night .scene-sky-overlay {
+      background: linear-gradient(180deg, rgba(16, 30, 68, 0.56) 0%, rgba(30, 52, 98, 0.34) 62%, rgba(15, 24, 48, 0.44) 100%);
+    }
+    .scene-night-stars {
+      position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: 0; transition: opacity 0.3s ease;
+    }
+    .scene-canvas.mood-night .scene-night-stars { opacity: 1; }
+    .scene-item {
+      position: absolute; z-index: 3; cursor: grab; user-select: none; touch-action: none;
+      width: 74px; height: 74px; display: flex; align-items: center; justify-content: center;
+      border-radius: 20px; border: 2px solid transparent;
+      transition: border-color 0.14s ease, background-color 0.14s ease;
+    }
+    .scene-item.dragging { cursor: grabbing; z-index: 8; }
+    .scene-item.selected {
+      border-color: rgba(59, 130, 246, 0.85); background: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18); z-index: 6;
+    }
+    .scene-item img {
+      width: 68px; height: 68px; object-fit: contain; pointer-events: none;
+      filter: drop-shadow(0 8px 10px rgba(24, 42, 30, 0.28));
+      transition: transform 0.16s ease;
+    }
+    .scene-item.round-token img {
+      width: 62px; height: 62px; object-fit: cover; border-radius: 999px;
+      border: 3px solid #FFFFFF; box-shadow: 0 6px 14px rgba(31, 52, 88, 0.22); filter: none;
+    }
+    .scene-item-bar {
+      background: #FFFFFF; border: 1px solid var(--border-soft); border-radius: 16px;
+      padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; min-height: 58px; box-shadow: 0 4px 12px rgba(31, 52, 88, 0.04); flex-wrap: wrap;
+    }
+    .scene-sel-info { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: var(--ink-1); }
+    .scene-sel-info img { width: 34px; height: 34px; object-fit: contain; border-radius: 8px; }
+    .scene-sel-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .scene-mini-btn {
+      min-height: 38px; padding: 6px 12px; border-radius: 10px; border: 1px solid var(--border-soft);
+      background: #FAFBFD; color: var(--ink-1); font-family: var(--font); font-size: 12px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+    .scene-mini-btn:hover { background: var(--sky-soft); border-color: rgba(59, 130, 246, 0.3); color: #1D4ED8; }
+    .scene-mini-btn.danger:hover { background: #FFF0E5; border-color: rgba(255, 120, 73, 0.4); color: #C2410C; }
+
+    .garden-cabinet {
+      background: #FFFFFF; border: 1px solid var(--border-soft); border-radius: var(--r-xl);
+      padding: 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-soft);
+      min-height: 0;
+    }
+    .cabinet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .cabinet-title { font-size: 15px; font-weight: 700; color: var(--ink-1); }
+    .cabinet-sub { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+    .sticker-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; overflow-y: auto; padding-right: 2px;
+    }
+    .device-frame.phone .sticker-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .sticker-card {
+      position: relative; background: #FAFBFD; border: 1.5px solid var(--border-soft); border-radius: 16px;
+      padding: 10px 8px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+      cursor: pointer; font-family: var(--font); text-align: center;
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+    .sticker-card:hover { transform: translateY(-2px); border-color: rgba(59, 130, 246, 0.35); }
+    .sticker-card.placed { background: var(--mint-soft); border-color: rgba(34, 181, 115, 0.45); }
+    .sticker-card.locked { background: #F4F6FA; border-style: dashed; }
+    .sticker-card img { width: 48px; height: 48px; object-fit: contain; }
+    .sticker-card.round-thumb img { border-radius: 999px; object-fit: cover; }
+    .sticker-card.locked img { opacity: 0.55; filter: grayscale(0.35); }
+    .sticker-name { font-size: 12px; font-weight: 700; color: var(--ink-1); line-height: 1.2; }
+    .sticker-badge {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: #FFFFFF; color: var(--ink-2); border: 1px solid var(--border-soft);
+      font-variant-numeric: tabular-nums;
+    }
+    .sticker-card.placed .sticker-badge { background: #22B573; color: #FFFFFF; border-color: transparent; }
+    .sticker-card.locked .sticker-badge { background: var(--sunny-soft); color: #A16207; border-color: rgba(245, 158, 11, 0.3); }
 
     .parent-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
     .device-frame.tablet .parent-grid { grid-template-columns: 1fr 1fr; gap: 18px; }
@@ -1198,17 +1291,60 @@
       <!-- ===================== MODULE 5: COLLECTIBLE GARDEN SCENE ===================== -->
       <div class="app-viewport hidden" id="screen-scene">
         <div class="app-topbar">
-          <button class="btn-clay soft" style="min-height:42px;padding:6px 14px;font-size:14px;" onclick="showScreen('home')">← Trang chủ</button>
-          <div class="brand-title">Module 5 · Khu Vườn 3D Chibi của bé</div>
-          <span class="star-pill" style="cursor:default;">Bộ sưu tập</span>
-        </div>
-        <div class="split-stage">
-          <div class="scene-canvas" id="sceneCanvas">
-            <div style="position:absolute;top:12px;left:12px;background:rgba(255,255,255,0.92);color:var(--ink-1);padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,0.08);">Chạm vào vật phẩm để di chuyển quanh Khu Vườn</div>
+          <button class="btn-clay soft" style="min-height:44px;padding:8px 16px;font-size:14px;" onclick="showScreen('home')">← Trang chủ</button>
+          <div class="brand-title">Khu Vườn của bé</div>
+          <div class="calc-topbar-right">
+            <div class="calc-streak-chip" id="sceneUnlockedCount">4/8 vật phẩm</div>
+            <div class="session-stars-pill" aria-label="Số sao hiện có">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="#F59E0B" stroke="#D97706" stroke-width="1.6"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span id="sceneStarBalance">13</span> sao
+            </div>
           </div>
-          <div style="display:flex;flex-direction:column;gap:12px;">
-            <div class="mascot-coach"><img src="assets/chibi_fox_day.jpg" /><div style="font-size:14px;font-weight:700;">Mọi vật phẩm mở khóa từ Chữ cái, Học từ &amp; Toán đều về Khu Vườn này để bé trang trí!</div></div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;" id="sceneInventory"></div>
+        </div>
+
+        <div class="words-toolbar">
+          <div class="mode-segment" role="tablist" aria-label="Đổi bầu trời Khu Vườn">
+            <button class="mode-tab active" data-smood="day" onclick="setSceneMood('day')">Nắng sáng</button>
+            <button class="mode-tab" data-smood="sunset" onclick="setSceneMood('sunset')">Chiều vàng</button>
+            <button class="mode-tab" data-smood="night" onclick="setSceneMood('night')">Đêm sao</button>
+          </div>
+          <button class="btn-clay soft" style="min-height:44px;padding:8px 14px;font-size:13px;" onclick="tidyGardenLayout()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            Sắp xếp đẹp
+          </button>
+        </div>
+
+        <div class="garden-layout">
+          <div class="garden-stage-col">
+            <div class="scene-canvas mood-day" id="sceneCanvas" onclick="if(event.target===this) selectSceneItem(null)">
+              <div class="scene-sky-overlay"></div>
+              <svg class="scene-night-stars" viewBox="0 0 600 360" preserveAspectRatio="none" aria-hidden="true">
+                <g fill="#FFF7CC">
+                  <circle cx="72" cy="48" r="2.2" opacity="0.9"/>
+                  <circle cx="158" cy="30" r="1.8" opacity="0.8"/>
+                  <circle cx="242" cy="64" r="2.5" opacity="0.9"/>
+                  <circle cx="338" cy="36" r="1.6" opacity="0.8"/>
+                  <circle cx="442" cy="52" r="2.4" opacity="0.95"/>
+                  <circle cx="520" cy="38" r="2" opacity="0.85"/>
+                  <circle cx="110" cy="96" r="1.5" opacity="0.7"/>
+                  <circle cx="496" cy="92" r="1.8" opacity="0.75"/>
+                </g>
+              </svg>
+            </div>
+
+            <div class="scene-item-bar" id="sceneItemBar">
+              <div class="scene-sel-info" id="sceneBarEmpty">Kéo thả vật phẩm đặt quanh Khu Vườn, chạm vào để nghe tên hoặc chỉnh cỡ</div>
+            </div>
+          </div>
+
+          <div class="garden-cabinet">
+            <div class="cabinet-head">
+              <div>
+                <div class="cabinet-title">Tủ vật phẩm</div>
+                <div class="cabinet-sub" id="sceneCoachNote">Chạm thẻ để đặt vào vườn hoặc đổi sao mở thêm</div>
+              </div>
+            </div>
+            <div class="sticker-grid" id="sceneInventory"></div>
           </div>
         </div>
       </div>
@@ -2262,31 +2398,191 @@
       });
     }
 
-    /* Module 5: Collectible 3D Chibi Garden */
+    /* Module 5: Unslopped 3D Chibi Garden (Real Drag-Drop + Item Toolbar + 8 Unlockable Stickers + 3 Moods + Tidy) */
     const SCENE_ITEMS = [
-      { id:'fox',    name:'Cáo Nhỏ Chibi', from:'Bạn đồng hành', placed:true, x:18, y:52, img:'assets/chibi_fox_day.jpg' },
-      { id:'apple',  name:'Quả táo A', from:'Hoàn thành chữ A', placed:true, x:46, y:62, img:'../../assets/illustrations/card35.webp' },
-      { id:'goat',   name:'Bạn Dê Ê', from:'Chặng 2 Làng Chibi', placed:true, x:70, y:54, img:'../../assets/illustrations/card4.webp' },
-      { id:'flower', name:'Hoa Vàng H', from:'Chặng 3 Làng Chibi', placed:false, x:32, y:34, img:'../../assets/illustrations/card13.webp' }
+      { id:'fox',    name:'Cáo Nhỏ',  unlocked:true,  placed:true,  cost:0, x:14, y:56, flip:false, scale:1, img:'assets/chibi_fox_day.jpg',           isRound:true,  clip:'c_word1.mp3' },
+      { id:'apple',  name:'Quả táo',  unlocked:true,  placed:true,  cost:0, x:43, y:64, flip:false, scale:1, img:'../../assets/illustrations/card35.webp', isRound:false, clip:'a_word0.mp3' },
+      { id:'goat',   name:'Bạn Dê',   unlocked:true,  placed:true,  cost:0, x:70, y:54, flip:false, scale:1, img:'../../assets/illustrations/card4.webp',  isRound:false, clip:'ee_word0.mp3' },
+      { id:'flower', name:'Hoa Vàng', unlocked:true,  placed:false, cost:0, x:28, y:68, flip:false, scale:1, img:'../../assets/illustrations/card13.webp', isRound:false, clip:'h_word0.mp3' },
+      { id:'cat',    name:'Bạn Mèo',  unlocked:false, placed:false, cost:3, x:58, y:66, flip:false, scale:1, img:'../../assets/illustrations/card5.webp',  isRound:false, clip:'m_word0.mp3' },
+      { id:'star',   name:'Ngôi Sao', unlocked:false, placed:false, cost:3, x:22, y:18, flip:false, scale:1, img:'../../assets/illustrations/card21.webp', isRound:false, clip:'s_word0.mp3' },
+      { id:'sheep',  name:'Bạn Cừu',  unlocked:false, placed:false, cost:4, x:76, y:66, flip:false, scale:1, img:'../../assets/illustrations/card33.webp', isRound:false, clip:'uw_word0.mp3' },
+      { id:'bee',    name:'Bạn Ong',  unlocked:false, placed:false, cost:4, x:68, y:20, flip:false, scale:1, img:'../../assets/illustrations/card1.webp',  isRound:false, clip:'o_word0.mp3' }
     ];
+    let selectedSceneId = null;
+    let sceneMood = 'day';
+
+    function setSceneMood(mood) {
+      sceneMood = mood;
+      const canvas = document.getElementById('sceneCanvas');
+      canvas.classList.remove('mood-day', 'mood-sunset', 'mood-night');
+      canvas.classList.add(`mood-${mood}`);
+      document.querySelectorAll('.mode-tab[data-smood]').forEach(b => b.classList.toggle('active', b.dataset.smood === mood));
+    }
+
+    function selectSceneItem(id) {
+      selectedSceneId = id;
+      renderScene();
+    }
+
+    function tidyGardenLayout() {
+      const slots = [
+        { x: 14, y: 56 }, { x: 34, y: 66 }, { x: 54, y: 66 }, { x: 74, y: 56 },
+        { x: 24, y: 46 }, { x: 64, y: 46 }, { x: 22, y: 18 }, { x: 70, y: 18 }
+      ];
+      let idx = 0;
+      SCENE_ITEMS.forEach(it => {
+        if (it.placed) {
+          const p = slots[idx % slots.length];
+          it.x = p.x; it.y = p.y;
+          idx++;
+        }
+      });
+      playSfx('sfx_place_item.wav', 0.75);
+      document.getElementById('sceneCoachNote').textContent = 'Đã sắp xếp gọn các vật phẩm quanh Khu Vườn';
+      renderScene();
+    }
+
+    function renderSceneItemBar() {
+      const bar = document.getElementById('sceneItemBar');
+      const it = SCENE_ITEMS.find(x => x.id === selectedSceneId && x.placed);
+      if (!it) {
+        bar.innerHTML = '<div class="scene-sel-info">Kéo thả vật phẩm đặt quanh Khu Vườn, chạm vào để nghe tên hoặc chỉnh cỡ</div>';
+        return;
+      }
+      const sizeLabel = it.scale < 0.95 ? 'Nhỏ' : it.scale > 1.05 ? 'To' : 'Vừa';
+      bar.innerHTML = `
+        <div class="scene-sel-info">
+          <img src="${it.img}" alt="${it.name}" style="${it.isRound ? 'border-radius:999px;object-fit:cover;' : ''}" />
+          <span>${it.name}</span>
+        </div>
+        <div class="scene-sel-actions">
+          <button class="scene-mini-btn" onclick="playSceneItemVoice('${it.id}')">Nghe tên</button>
+          <button class="scene-mini-btn" onclick="flipSceneItem('${it.id}')">Lật hướng</button>
+          <button class="scene-mini-btn" onclick="cycleSceneItemSize('${it.id}')">Cỡ: ${sizeLabel}</button>
+          <button class="scene-mini-btn danger" onclick="removeSceneItem('${it.id}')">Cất vào tủ</button>
+        </div>`;
+    }
+
+    function playSceneItemVoice(id) {
+      const it = SCENE_ITEMS.find(x => x.id === id);
+      if (it && it.clip) playClip(it.clip);
+    }
+    function flipSceneItem(id) {
+      const it = SCENE_ITEMS.find(x => x.id === id);
+      if (!it) return;
+      it.flip = !it.flip;
+      playSfx('sfx_tap_clay.wav', 0.55);
+      renderScene();
+    }
+    function cycleSceneItemSize(id) {
+      const it = SCENE_ITEMS.find(x => x.id === id);
+      if (!it) return;
+      it.scale = it.scale < 0.95 ? 1 : it.scale < 1.1 ? 1.2 : 0.85;
+      playSfx('sfx_tap_clay.wav', 0.55);
+      renderScene();
+    }
+    function removeSceneItem(id) {
+      const it = SCENE_ITEMS.find(x => x.id === id);
+      if (!it) return;
+      it.placed = false;
+      if (selectedSceneId === id) selectedSceneId = null;
+      playSfx('sfx_tap_clay.wav', 0.55);
+      renderScene();
+    }
+
+    function attachSceneDrag(el, it, canvas) {
+      el.onpointerdown = e => {
+        e.stopPropagation();
+        el.setPointerCapture(e.pointerId);
+        const rect = canvas.getBoundingClientRect();
+        const startX = e.clientX, startY = e.clientY;
+        const origX = it.x, origY = it.y;
+        let moved = false;
+        el.classList.add('dragging');
+
+        el.onpointermove = ev => {
+          const dx = ev.clientX - startX;
+          const dy = ev.clientY - startY;
+          if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+          if (!moved) return;
+          const nx = Math.max(2, Math.min(82, origX + (dx / rect.width) * 100));
+          const ny = Math.max(6, Math.min(76, origY + (dy / rect.height) * 100));
+          it.x = Math.round(nx * 10) / 10;
+          it.y = Math.round(ny * 10) / 10;
+          el.style.left = it.x + '%';
+          el.style.top = it.y + '%';
+        };
+
+        el.onpointerup = el.onpointercancel = () => {
+          el.classList.remove('dragging');
+          el.onpointermove = null;
+          el.onpointerup = null;
+          el.onpointercancel = null;
+          selectedSceneId = it.id;
+          if (moved) playSfx('sfx_place_item.wav', 0.75);
+          else playSceneItemVoice(it.id);
+          renderScene();
+        };
+      };
+    }
+
     function renderScene() {
       const canvas = document.getElementById('sceneCanvas');
       canvas.querySelectorAll('.scene-item').forEach(n => n.remove());
-      const inv = document.getElementById('sceneInventory'); inv.innerHTML = '';
+      const inv = document.getElementById('sceneInventory');
+      inv.innerHTML = '';
+
+      const unlockedCnt = SCENE_ITEMS.filter(x => x.unlocked).length;
+      const cntEl = document.getElementById('sceneUnlockedCount');
+      const starEl = document.getElementById('sceneStarBalance');
+      if (cntEl) cntEl.textContent = `${unlockedCnt}/${SCENE_ITEMS.length} vật phẩm`;
+      if (starEl) starEl.textContent = totalStars;
+
       SCENE_ITEMS.forEach(it => {
-        const b = document.createElement('button');
-        b.className = `btn-clay ${it.placed?'mint':'soft'}`; b.style.cssText='flex-direction:column;min-height:62px;padding:8px;font-size:13px;gap:2px;';
-        b.innerHTML = `<span>${it.name}</span><span style="font-size:11px;opacity:0.85;">${it.placed?'Đang đặt trong Vườn':'Mở từ: '+it.from}</span>`;
-        b.onclick = () => { it.placed = !it.placed; renderScene(); };
-        inv.appendChild(b);
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `sticker-card${it.placed ? ' placed' : ''}${!it.unlocked ? ' locked' : ''}${it.isRound ? ' round-thumb' : ''}`;
+        const badgeText = !it.unlocked ? `Mở · ${it.cost} sao` : (it.placed ? 'Đang đặt' : 'Đặt vào vườn');
+        card.innerHTML = `<img src="${it.img}" alt="${it.name}" /><span class="sticker-name">${it.name}</span><span class="sticker-badge">${badgeText}</span>`;
+        card.onclick = () => {
+          if (!it.unlocked) {
+            if (totalStars >= it.cost) {
+              totalStars -= it.cost;
+              document.getElementById('globalStars').textContent = totalStars;
+              it.unlocked = true;
+              it.placed = true;
+              selectedSceneId = it.id;
+              playSfx('sfx_confetti_burst.wav', 0.75);
+              burstConfetti();
+              document.getElementById('sceneCoachNote').textContent = `Đã mở khóa ${it.name} và đặt vào Khu Vườn`;
+              renderScene();
+            } else {
+              playSfx('sfx_wrong_soft.wav', 0.7);
+              document.getElementById('sceneCoachNote').textContent = `Cần ${it.cost} sao để mở ${it.name}, bé chơi thêm ở Học chữ hoặc Toán nhé`;
+            }
+            return;
+          }
+          it.placed = !it.placed;
+          selectedSceneId = it.placed ? it.id : (selectedSceneId === it.id ? null : selectedSceneId);
+          playSfx('sfx_place_item.wav', 0.75);
+          renderScene();
+        };
+        inv.appendChild(card);
+
         if (it.placed) {
-          const el = document.createElement('div'); el.className = 'scene-item';
-          el.style.left = it.x+'%'; el.style.top = it.y+'%';
-          el.innerHTML = `<img src="${it.img}" style="width:68px;height:68px;object-fit:contain;border-radius:18px;background:rgba(255,255,255,0.92);padding:5px;box-shadow:0 8px 20px rgba(31,52,88,0.16);"/>`;
-          el.onclick = () => { playSfx('sfx_place_item.wav', 0.8); it.x = 12 + Math.floor(Math.random()*68); it.y = 26 + Math.floor(Math.random()*48); renderScene(); };
+          const el = document.createElement('div');
+          el.className = `scene-item${it.isRound ? ' round-token' : ''}${selectedSceneId === it.id ? ' selected' : ''}`;
+          el.style.left = it.x + '%';
+          el.style.top = it.y + '%';
+          const sx = (it.flip ? -1 : 1) * it.scale;
+          el.innerHTML = `<img src="${it.img}" alt="${it.name}" style="transform:scale(${sx}, ${it.scale});" />`;
+          attachSceneDrag(el, it, canvas);
           canvas.appendChild(el);
         }
       });
+
+      renderSceneItemBar();
     }
     function paintPart(el) {
       playSfx('sfx_brush_paint.wav', 0.8);

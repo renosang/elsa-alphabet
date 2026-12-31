@@ -519,6 +519,57 @@
     }
     .explore-quick-btn.active { background: var(--sky); color: #FFFFFF; border-color: var(--sky); }
 
+    /* Module 4: Unslopped Calculation Stars */
+    .calc-topbar-right { display: flex; align-items: center; gap: 8px; }
+    .calc-streak-chip {
+      display: inline-flex; align-items: center; gap: 4px; background: #FFFFFF;
+      border: 1px solid var(--border-soft); padding: 6px 12px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums;
+      min-height: 40px;
+    }
+    .calc-streak-chip.hot { background: var(--sunny-soft); border-color: rgba(245, 158, 11, 0.35); color: #A16207; }
+    .calc-prompt-card {
+      background: #FFFFFF; border: 1px solid var(--border-soft); border-radius: 16px;
+      padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      box-shadow: 0 4px 14px rgba(31, 52, 88, 0.05);
+    }
+    .device-frame.phone .calc-prompt-card { flex-wrap: wrap; padding: 12px; gap: 12px; }
+    .calc-eq-block { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; }
+    .calc-eq-row {
+      display: flex; align-items: center; gap: 10px; font-size: 32px; font-weight: 700;
+      color: var(--ink-1); font-variant-numeric: tabular-nums; line-height: 1;
+    }
+    .device-frame.phone .calc-eq-row { font-size: 26px; gap: 8px; }
+    .calc-ans-slot {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 52px; height: 46px;
+      padding: 0 10px; border-radius: 12px; background: #FFFBF0; border: 2px dashed #D97706;
+      color: #B45309; font-size: 28px; font-weight: 700;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .calc-ans-slot.solved { background: var(--mint-soft); border: 2px solid var(--mint); color: #15803D; }
+    .calc-visual-strip {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 6px 10px;
+      background: #FAFBFD; border: 1px solid var(--border-soft); border-radius: 12px; width: fit-content;
+    }
+    .calc-dot-group { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px; max-width: 240px; }
+    .calc-dot {
+      width: 18px; height: 18px; border-radius: 5px; display: inline-block; position: relative;
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.35);
+    }
+    .calc-dot.sky { background: #3B82F6; }
+    .calc-dot.mint { background: #22B573; }
+    .calc-dot.crossed { background: #FFE4D6; border: 1.5px solid #FF7849; }
+    .calc-dot.crossed::after {
+      content: ''; position: absolute; left: 2px; right: 2px; top: 50%; height: 2px;
+      background: #EA580C; transform: rotate(-35deg); border-radius: 2px;
+    }
+    .calc-dot-op { font-size: 14px; font-weight: 700; color: var(--ink-2); padding: 0 4px; }
+    .calc-group-box {
+      display: inline-flex; align-items: center; gap: 3px; padding: 4px 6px;
+      background: #FFFFFF; border: 1.5px solid rgba(59, 130, 246, 0.28); border-radius: 8px;
+    }
+    .calc-group-box.mint-box { border-color: rgba(34, 181, 115, 0.34); }
+
     .star-bubble {
       position: absolute; min-width: 80px; height: 80px; padding: 0 14px; border-radius: 26px;
       background: linear-gradient(160deg, #FFFFFF 0%, #FFF8E1 100%);
@@ -1054,21 +1105,92 @@
       <!-- ===================== MODULE 4: CALCULATION GAME ===================== -->
       <div class="app-viewport hidden" id="screen-calc">
         <div class="app-topbar">
-          <button class="btn-clay soft" style="min-height:42px;padding:6px 14px;font-size:14px;" onclick="showScreen('home')">← Trang chủ</button>
-          <div class="brand-title">Module 4 · Game Tính toán (Hái Sao Phép Tính)</div>
-          <div class="star-pill" style="cursor:default;">Chuỗi: <span id="calcStreak">0</span></div>
-        </div>
-        <div class="sky-arena" style="background:linear-gradient(180deg,#E8E2FF 0%,#F5F2FF 65%,#FFFBF2 100%);">
-          <div style="display:flex;align-items:center;justify-content:space-between;">
-            <div>
-              <div style="font-size:12px;color:var(--lavender);font-weight:700;">CHẠM NGÔI SAO CÓ KẾT QUẢ ĐÚNG:</div>
-              <div style="font-size:34px;font-weight:700;color:var(--ink-1);" id="calcEquation">3 + 4 = ?</div>
+          <button class="btn-clay soft" style="min-height:44px;padding:8px 16px;font-size:14px;" onclick="showScreen('home')">← Trang chủ</button>
+          <div class="brand-title">Hái sao phép tính</div>
+          <div class="calc-topbar-right">
+            <div class="calc-streak-chip" id="calcStreakChip">Chuỗi <span id="calcStreak">0</span></div>
+            <div class="session-stars-pill" aria-label="Tiến độ phiên 5 sao phép tính">
+              <div class="mini-star-dots" id="calcStarDots"></div>
+              <span id="calcSessionCount">0/5 sao</span>
             </div>
-            <button class="btn-clay coral" style="min-height:42px;padding:6px 14px;font-size:14px;" onclick="spawnCalcQuestion()">Phép tính mới</button>
           </div>
-          <div class="sky-stage" id="calcSky"></div>
-          <div style="background:rgba(255,255,255,0.92);padding:10px;border-radius:14px;font-size:14px;font-weight:700;text-align:center;" id="calcStatus">
-            Gợi ý Cáo Nhỏ: Đếm tiếp từ số lớn hơn rồi chạm ngôi sao đáp án nhé!
+        </div>
+
+        <div class="words-toolbar">
+          <div class="mode-segment" role="tablist" aria-label="Chế độ phép tính">
+            <button class="mode-tab" data-cmode="add" onclick="setCalcMode('add')">Cộng (+)</button>
+            <button class="mode-tab" data-cmode="sub" onclick="setCalcMode('sub')">Trừ (−)</button>
+            <button class="mode-tab" data-cmode="mul" onclick="setCalcMode('mul')">Nhân (×)</button>
+            <button class="mode-tab" data-cmode="div" onclick="setCalcMode('div')">Chia (÷)</button>
+            <button class="mode-tab active" data-cmode="mix" onclick="setCalcMode('mix')">Hỗn hợp</button>
+          </div>
+          <div class="math-controls-right">
+            <div class="mode-segment" role="group" aria-label="Phạm vi phép tính">
+              <button class="mode-tab active" data-crange="10" onclick="setCalcRange(10)">Trong 10</button>
+              <button class="mode-tab" data-crange="20" onclick="setCalcRange(20)">Trong 20</button>
+            </div>
+            <button class="listen-only-btn on" id="calcHintToggle" onclick="toggleCalcVisualHint()" aria-pressed="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              <span id="calcHintLabel">Gợi ý khối</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="sky-arena">
+          <div class="sky-scenery" aria-hidden="true">
+            <svg viewBox="0 0 960 440" preserveAspectRatio="none" style="width:100%;height:100%;">
+              <g fill="#FFFFFF" opacity="0.72">
+                <ellipse cx="150" cy="80" rx="56" ry="20"/>
+                <ellipse cx="190" cy="72" rx="34" ry="18"/>
+                <ellipse cx="770" cy="74" rx="64" ry="22"/>
+                <ellipse cx="812" cy="66" rx="36" ry="18"/>
+              </g>
+              <path d="M0 378 Q260 334 540 368 T960 356 L960 440 L0 440 Z" fill="#EBF5E8"/>
+              <path d="M0 404 Q320 368 680 398 T960 388 L960 440 L0 440 Z" fill="#E1F0DC"/>
+            </svg>
+          </div>
+
+          <div id="calcActivePlay" style="display:flex;flex-direction:column;gap:16px;flex:1;">
+            <div class="calc-prompt-card">
+              <div class="words-prompt-main">
+                <button class="audio-pulse-btn" id="calcSpeakerBtn" style="width:56px;height:56px;" onclick="playCalcCoachAudio()" title="Nghe hướng dẫn phép tính">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                </button>
+                <div class="calc-eq-block">
+                  <div class="calc-eq-row" id="calcEquation">
+                    <span id="calcLeftVal">3</span>
+                    <span id="calcOpVal">+</span>
+                    <span id="calcRightVal">4</span>
+                    <span>=</span>
+                    <span class="calc-ans-slot" id="calcAnsSlot">?</span>
+                  </div>
+                  <div class="calc-visual-strip" id="calcVisualHint"></div>
+                </div>
+              </div>
+              <button class="btn-clay soft" style="min-height:44px;padding:8px 14px;font-size:13px;" onclick="spawnCalcQuestion()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                Đổi phép tính
+              </button>
+            </div>
+
+            <div class="sky-stage" id="calcSky"></div>
+
+            <div class="mascot-coach">
+              <img src="assets/chibi_fox_day.jpg" alt="Cáo Nhỏ" />
+              <div style="font-size:14px;font-weight:700;color:var(--ink-1);flex:1;" id="calcStatus">Cáo Nhỏ gợi ý: đếm gộp các khối màu rồi chạm ngôi sao kết quả nhé</div>
+            </div>
+          </div>
+
+          <div class="words-complete-card hidden" id="calcCompleteCard">
+            <img src="assets/chibi_fox_day.jpg" alt="Cáo Nhỏ" style="width:76px;height:76px;border-radius:22px;object-fit:cover;box-shadow:0 8px 20px rgba(31,52,88,0.12);" />
+            <div>
+              <div style="font-size:22px;font-weight:700;color:var(--ink-1);">Hoàn thành 5/5 sao phép tính</div>
+              <div style="font-size:14px;font-weight:600;color:var(--ink-2);margin-top:4px;" id="calcCompleteSummary">Chuỗi đúng tốt nhất: 5 · Bé nhận thêm sao cho Khu Vườn</div>
+            </div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+              <button class="btn-clay coral" onclick="restartCalcSession()">Chơi tiếp 5 sao</button>
+              <button class="btn-clay soft" onclick="showScreen('scene')">Xem Khu Vườn</button>
+            </div>
           </div>
         </div>
       </div>
@@ -1213,7 +1335,7 @@
       if (name==='alphabet') renderAlphabet();
       if (name==='words') { wordsSessionStars = 0; renderWordsProgress(); spawnMeteorWave(false); playClip('world_words.mp3', () => playMeteorTarget()); }
       if (name==='math') { mathSessionStars = 0; renderMathProgress(); openMathModeView(); playMathCoachAudio(); }
-      if (name==='calc') { spawnCalcQuestion(); playClip('game_count.mp3'); }
+      if (name==='calc') { restartCalcSession(); playCalcCoachAudio(); }
       if (name==='scene') { renderScene(); playClip('world_scene.mp3'); }
     }
 
@@ -1910,24 +2032,233 @@
         : `Số ${mExploreVal} (${VI_NUM_WORDS[mExploreVal]}): gồm ${mExploreVal > 10 ? `1 chục và ${mExploreVal - 10} khối lẻ` : `${mExploreVal} khối`}`;
     }
 
-    /* Module 4: Calculation Stars */
-    let calcAns = 7, calcStreak = 0;
+    /* Module 4: Unslopped Calculation Stars (Add/Sub/Mul/Div/Mix + Range 10/20 + Visual Block Hint + 5-Star Session) */
+    let calcMode = 'mix';   // 'add' | 'sub' | 'mul' | 'div' | 'mix'
+    let calcRangeMax = 10;  // 10 | 20
+    let calcShowHint = true;
+    let calcAns = 7, calcX = 3, calcY = 4, calcOp = '+';
+    let calcStreak = 0, calcBestStreak = 0, calcSessionStars = 0;
+    const CALC_SESSION_GOAL = 5;
+    let calcRoundLocked = false, calcAutoTimer = null;
+
+    function renderCalcProgress() {
+      const dotsEl = document.getElementById('calcStarDots');
+      const countEl = document.getElementById('calcSessionCount');
+      const streakEl = document.getElementById('calcStreak');
+      const chipEl = document.getElementById('calcStreakChip');
+      if (dotsEl && countEl) {
+        dotsEl.innerHTML = '';
+        for (let i = 0; i < CALC_SESSION_GOAL; i++) {
+          const filled = i < calcSessionStars;
+          dotsEl.innerHTML += `<svg width="15" height="15" viewBox="0 0 24 24" fill="${filled ? '#F59E0B' : '#E2E8F0'}" stroke="${filled ? '#D97706' : '#CBD5E1'}" stroke-width="1.6"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+        }
+        countEl.textContent = `${calcSessionStars}/${CALC_SESSION_GOAL} sao`;
+      }
+      if (streakEl) streakEl.textContent = calcStreak;
+      if (chipEl) chipEl.classList.toggle('hot', calcStreak >= 2);
+    }
+
+    function playCalcCoachAudio() {
+      const sp = document.getElementById('calcSpeakerBtn');
+      if (sp) sp.classList.add('playing');
+      playClip('game_count.mp3', () => { if (sp) sp.classList.remove('playing'); });
+    }
+
+    function setCalcMode(mode) {
+      calcMode = mode;
+      document.querySelectorAll('.mode-tab[data-cmode]').forEach(b => b.classList.toggle('active', b.dataset.cmode === mode));
+      restartCalcSession();
+    }
+
+    function setCalcRange(maxVal) {
+      calcRangeMax = maxVal;
+      document.querySelectorAll('.mode-tab[data-crange]').forEach(b => b.classList.toggle('active', Number(b.dataset.crange) === maxVal));
+      spawnCalcQuestion();
+    }
+
+    function toggleCalcVisualHint() {
+      calcShowHint = !calcShowHint;
+      const btn = document.getElementById('calcHintToggle');
+      btn.classList.toggle('on', calcShowHint);
+      btn.setAttribute('aria-pressed', String(calcShowHint));
+      document.getElementById('calcHintLabel').textContent = calcShowHint ? 'Gợi ý khối' : 'Đã ẩn khối';
+      renderCalcVisualHint();
+    }
+
+    function renderCalcVisualHint() {
+      const strip = document.getElementById('calcVisualHint');
+      if (!strip) return;
+      if (!calcShowHint) {
+        strip.classList.add('hidden');
+        return;
+      }
+      strip.classList.remove('hidden');
+      strip.innerHTML = '';
+      if (calcOp === '+') {
+        const g1 = document.createElement('div'); g1.className = 'calc-dot-group';
+        for (let i = 0; i < calcX; i++) g1.innerHTML += '<span class="calc-dot sky"></span>';
+        const op = document.createElement('span'); op.className = 'calc-dot-op'; op.textContent = '+';
+        const g2 = document.createElement('div'); g2.className = 'calc-dot-group';
+        for (let i = 0; i < calcY; i++) g2.innerHTML += '<span class="calc-dot mint"></span>';
+        strip.append(g1, op, g2);
+      } else if (calcOp === '−') {
+        const g = document.createElement('div'); g.className = 'calc-dot-group'; g.style.maxWidth = '420px';
+        for (let i = 0; i < calcX; i++) {
+          const isCut = i >= calcX - calcY;
+          g.innerHTML += `<span class="calc-dot ${isCut ? 'crossed' : 'sky'}"></span>`;
+        }
+        strip.appendChild(g);
+      } else if (calcOp === '×') {
+        for (let grp = 0; grp < calcX; grp++) {
+          const box = document.createElement('div');
+          box.className = 'calc-group-box';
+          for (let j = 0; j < calcY; j++) box.innerHTML += '<span class="calc-dot sky"></span>';
+          strip.appendChild(box);
+        }
+      } else {
+        // Division: show calcY equal groups, each containing calcAns mint blocks
+        for (let grp = 0; grp < calcY; grp++) {
+          const box = document.createElement('div');
+          box.className = 'calc-group-box mint-box';
+          for (let j = 0; j < calcAns; j++) box.innerHTML += '<span class="calc-dot mint"></span>';
+          strip.appendChild(box);
+        }
+      }
+    }
+
+    function restartCalcSession() {
+      clearTimeout(calcAutoTimer);
+      calcSessionStars = 0;
+      calcStreak = 0;
+      calcBestStreak = 0;
+      renderCalcProgress();
+      document.getElementById('calcCompleteCard').classList.add('hidden');
+      document.getElementById('calcActivePlay').classList.remove('hidden');
+      spawnCalcQuestion();
+    }
+
     function spawnCalcQuestion() {
-      const isAdd = Math.random() > 0.35;
-      const a = 2 + Math.floor(Math.random()*7), b = 1 + Math.floor(Math.random()*5);
-      const x = isAdd ? a : Math.max(a,b)+2, y = isAdd ? b : Math.min(a,b);
-      calcAns = isAdd ? x+y : x-y;
-      document.getElementById('calcEquation').textContent = `${x} ${isAdd?'+':'−'} ${y} = ?`;
-      const sky = document.getElementById('calcSky'); sky.innerHTML = '';
-      const opts = Array.from(new Set([calcAns, calcAns+1, Math.max(1,calcAns-1), calcAns+2])).slice(0,4).sort(()=>0.5-Math.random());
+      clearTimeout(calcAutoTimer);
+      calcRoundLocked = false;
+      const opPool = ['add', 'sub', 'mul', 'div'];
+      const chosen = calcMode === 'mix' ? opPool[Math.floor(Math.random() * opPool.length)] : calcMode;
+
+      if (chosen === 'add') {
+        calcOp = '+';
+        if (calcRangeMax <= 10) {
+          calcX = 1 + Math.floor(Math.random() * 8);
+          calcY = 1 + Math.floor(Math.random() * (10 - calcX));
+        } else {
+          calcX = 3 + Math.floor(Math.random() * 10);
+          const maxY = Math.min(9, 20 - calcX);
+          calcY = 2 + Math.floor(Math.random() * Math.max(1, maxY - 1));
+        }
+        calcAns = calcX + calcY;
+      } else if (chosen === 'sub') {
+        calcOp = '−';
+        if (calcRangeMax <= 10) {
+          calcX = 2 + Math.floor(Math.random() * 9);
+          calcY = 1 + Math.floor(Math.random() * (calcX - 1));
+        } else {
+          calcX = 8 + Math.floor(Math.random() * 13);
+          calcY = 1 + Math.floor(Math.random() * Math.min(9, calcX - 1));
+        }
+        calcAns = calcX - calcY;
+      } else if (chosen === 'mul') {
+        calcOp = '×';
+        const pairs = [];
+        for (let a = 2; a <= 5; a++) {
+          for (let b = 2; b <= 9; b++) {
+            if (a * b <= calcRangeMax) pairs.push([a, b]);
+          }
+        }
+        const pick = pairs[Math.floor(Math.random() * pairs.length)] || [2, 3];
+        calcX = pick[0]; calcY = pick[1]; calcAns = calcX * calcY;
+      } else {
+        calcOp = '÷';
+        const pairs = [];
+        for (let divisor = 2; divisor <= 5; divisor++) {
+          for (let q = 2; q <= 9; q++) {
+            if (divisor * q <= calcRangeMax) pairs.push([divisor * q, divisor, q]);
+          }
+        }
+        const pick = pairs[Math.floor(Math.random() * pairs.length)] || [6, 2, 3];
+        calcX = pick[0]; calcY = pick[1]; calcAns = pick[2];
+      }
+
+      document.getElementById('calcLeftVal').textContent = calcX;
+      document.getElementById('calcOpVal').textContent = calcOp;
+      document.getElementById('calcRightVal').textContent = calcY;
+      const slot = document.getElementById('calcAnsSlot');
+      slot.textContent = '?';
+      slot.classList.remove('solved');
+      renderCalcVisualHint();
+
+      document.getElementById('calcStatus').textContent = calcOp === '+'
+        ? 'Cáo Nhỏ gợi ý: đếm gộp hai nhóm khối rồi chạm ngôi sao kết quả nhé'
+        : calcOp === '−'
+          ? 'Cáo Nhỏ gợi ý: đếm số khối xanh còn lại không bị gạch nhé'
+          : calcOp === '×'
+            ? `Cáo Nhỏ gợi ý: có ${calcX} nhóm, mỗi nhóm ${calcY} khối, bé đếm tổng số khối nhé`
+            : `Cáo Nhỏ gợi ý: chia đều ${calcX} khối vào ${calcY} nhóm, mỗi nhóm có mấy khối nhỉ`;
+
+      const pool = new Set([calcAns]);
+      for (const off of [-2, -1, 1, 2, 3, -3, 4]) {
+        if (pool.size >= 4) break;
+        const v = calcAns + off;
+        if (v >= 0 && v <= calcRangeMax + 2) pool.add(v);
+      }
+      while (pool.size < 4) pool.add(Math.floor(Math.random() * (calcRangeMax + 1)));
+      const opts = Array.from(pool).sort(() => 0.5 - Math.random());
+
+      const sky = document.getElementById('calcSky');
+      sky.innerHTML = '';
       opts.forEach((v, i) => {
-        const s = document.createElement('button'); s.className = 'star-bubble'; s.textContent = v;
-        s.style.left = (10 + i*22)+'%'; s.style.top = (18 + (i%2)*36)+'%'; s.style.animation = `floatBob ${2.2+i*0.3}s ease-in-out infinite`;
-        s.onclick = () => {
-          if (v===calcAns) { calcStreak++; playSfx(calcStreak>=3?'sfx_combo_3.wav':calcStreak===2?'sfx_combo_2.wav':'sfx_correct_chime.wav', 0.85); document.getElementById('calcStreak').textContent=calcStreak; document.getElementById('calcStatus').textContent=`Chuẩn luôn! Kết quả là ${calcAns} (+2 sao)!`; addStars(2); setTimeout(spawnCalcQuestion, 750); }
-          else { playSfx('sfx_wrong_soft.wav', 0.75); calcStreak=0; document.getElementById('calcStreak').textContent=0; document.getElementById('calcStatus').textContent=`Chưa phải ${v} rồi, Cáo Nhỏ gợi ý bé đếm lại nhé!`; }
+        const btn = document.createElement('button');
+        btn.className = 'star-choice';
+        btn.style.animationDelay = `${i * 45}ms`;
+        btn.setAttribute('aria-label', `Ngôi sao số ${v}`);
+        btn.innerHTML = `
+          <svg class="star-shape" viewBox="0 0 120 120" aria-hidden="true">
+            <path class="star-fill" d="M60 10 L73.5 39.2 L105.5 43.4 L82 65.5 L88 97.2 L60 81.8 L32 97.2 L38 65.5 L14.5 43.4 L46.5 39.2 Z" stroke-linejoin="round"/>
+          </svg>
+          <span class="star-choice-label">${v}</span>`;
+        btn.onclick = () => {
+          if (calcRoundLocked) return;
+          if (v === calcAns) {
+            calcRoundLocked = true;
+            btn.classList.add('correct');
+            slot.textContent = calcAns;
+            slot.classList.add('solved');
+            calcStreak++;
+            calcBestStreak = Math.max(calcBestStreak, calcStreak);
+            calcSessionStars = Math.min(CALC_SESSION_GOAL, calcSessionStars + 1);
+            renderCalcProgress();
+            playSfx(calcStreak >= 3 ? 'sfx_combo_3.wav' : calcStreak === 2 ? 'sfx_combo_2.wav' : 'sfx_correct_chime.wav', 0.85);
+            addStars(1);
+            document.getElementById('calcStatus').textContent = `Chuẩn rồi, ${calcX} ${calcOp} ${calcY} = ${calcAns}`;
+
+            if (calcSessionStars >= CALC_SESSION_GOAL) {
+              playClip('praise_correct0.mp3');
+              document.getElementById('calcCompleteSummary').textContent = `Chuỗi đúng tốt nhất: ${calcBestStreak} · Bé nhận thêm sao cho Khu Vườn`;
+              calcAutoTimer = setTimeout(() => {
+                document.getElementById('calcActivePlay').classList.add('hidden');
+                document.getElementById('calcCompleteCard').classList.remove('hidden');
+              }, 950);
+            } else {
+              calcAutoTimer = setTimeout(() => spawnCalcQuestion(), 1050);
+            }
+          } else {
+            btn.classList.remove('wrong');
+            void btn.offsetWidth;
+            btn.classList.add('wrong');
+            playSfx('sfx_wrong_soft.wav', 0.75);
+            calcStreak = 0;
+            renderCalcProgress();
+            document.getElementById('calcStatus').textContent = `Chưa phải ${v} rồi, Cáo Nhỏ gợi ý bé đếm lại các khối màu nhé`;
+          }
         };
-        sky.appendChild(s);
+        sky.appendChild(btn);
       });
     }
 

@@ -385,6 +385,140 @@
       gap: 16px; text-align: center; box-shadow: var(--shadow-soft);
     }
 
+    /* Module 3: Unslopped Montessori Math Desk */
+    .math-controls-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .math-arena {
+      flex: 1; border-radius: var(--r-xl); padding: 20px;
+      background: linear-gradient(180deg, #FDFBF7 0%, #F6F2EA 100%);
+      border: 1px solid var(--border-soft); box-shadow: var(--shadow-soft);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    }
+    .device-frame.phone .math-arena { padding: 16px; gap: 12px; }
+    .math-arena-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .math-arena-prompt { font-size: 15px; font-weight: 700; color: var(--ink-1); }
+    .math-board-row {
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 16px; flex: 1;
+    }
+    .device-frame.phone .math-board-row { grid-template-columns: 1fr; gap: 10px; }
+    .math-tray {
+      background: #FFFFFF; border: 1px solid var(--border-soft); border-radius: 20px;
+      padding: 16px; display: flex; flex-direction: column; align-items: center;
+      justify-content: space-between; gap: 12px; box-shadow: 0 4px 12px rgba(31, 52, 88, 0.04);
+    }
+    .math-tray.sky-tint { background: #F5F9FF; border-color: rgba(59, 130, 246, 0.16); }
+    .math-tray.mint-tint { background: #F2FBF6; border-color: rgba(34, 181, 115, 0.18); }
+    .ten-frame-stack { display: flex; flex-direction: column; gap: 8px; width: 100%; align-items: center; justify-content: center; flex: 1; }
+    .ten-frame {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; padding: 8px;
+      background: rgba(255, 255, 255, 0.85); border: 1px solid rgba(30, 52, 90, 0.08);
+      border-radius: 14px; width: fit-content;
+    }
+    .tf-cell {
+      width: 38px; height: 38px; border-radius: 10px; background: rgba(30, 52, 90, 0.04);
+      border: 1px dashed rgba(30, 52, 90, 0.10); display: flex; align-items: center; justify-content: center;
+      padding: 0;
+    }
+    .device-frame.phone .tf-cell { width: 34px; height: 34px; }
+    .tf-cell.interactive { cursor: pointer; }
+    .clay-block {
+      width: 100%; height: 100%; border-radius: 10px; border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; font-family: var(--font);
+      font-size: 14px; font-weight: 700; color: rgba(255, 255, 255, 0.96); font-variant-numeric: tabular-nums;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 3px 6px rgba(30, 52, 90, 0.12);
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.14s ease;
+    }
+    .clay-block.sky { background: #3B82F6; }
+    .clay-block.mint { background: #22B573; }
+    .clay-block.coral { background: #FF7849; }
+    .clay-block:active { transform: scale(0.92); }
+    .clay-block.counted { transform: scale(1.06); box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #F59E0B; }
+    .math-tray-num {
+      font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1;
+      min-height: 32px; display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .math-tray-num.hidden-num {
+      font-size: 14px; font-weight: 700; color: var(--ink-2); background: rgba(255,255,255,0.85);
+      padding: 4px 12px; border-radius: 999px; border: 1px dashed rgba(30,52,90,0.18);
+    }
+    .math-sign-center {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    }
+    .math-sign-slot {
+      width: 68px; height: 68px; border-radius: 18px; background: #FFFBF0;
+      border: 2px dashed #D97706; color: #B45309; font-size: 32px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+    }
+    .math-sign-slot.solved {
+      background: var(--mint-soft); border: 2px solid var(--mint); color: #15803D; transform: scale(1.06);
+    }
+    .math-compare-actions {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%;
+    }
+    .math-sign-btn {
+      min-height: 76px; border-radius: 18px; background: #FFFFFF; border: 1.5px solid var(--border-soft);
+      box-shadow: 0 4px 12px rgba(31, 52, 88, 0.05); color: var(--ink-1); font-family: var(--font);
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      padding: 10px 8px; transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+    .math-sign-btn:hover { transform: translateY(-2px); border-color: rgba(59, 130, 246, 0.35); }
+    .math-sign-btn:active { transform: scale(0.97); }
+    .math-sign-btn .sign-sym { font-size: 28px; font-weight: 700; line-height: 1; }
+    .math-sign-btn .sign-lbl { font-size: 13px; font-weight: 700; color: var(--ink-2); }
+    .math-sign-btn.correct { background: var(--mint-soft); border-color: var(--mint); color: #15803D; }
+    .math-sign-btn.correct .sign-lbl { color: #15803D; }
+    .math-sign-btn.wrong { background: #FFF0E5; border-color: var(--coral); color: #C2410C; animation: gentleShake 0.3s ease; }
+    .math-sign-btn.wrong .sign-lbl { color: #C2410C; }
+
+    .math-count-grid {
+      display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; flex: 1; align-items: stretch;
+    }
+    .device-frame.phone .math-count-grid { grid-template-columns: 1fr; gap: 12px; }
+    .math-num-choices {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; align-content: center;
+    }
+    .math-num-btn {
+      min-height: 80px; border-radius: 18px; background: #FFFFFF; border: 1.5px solid var(--border-soft);
+      box-shadow: 0 4px 12px rgba(31, 52, 88, 0.05); color: var(--ink-1); font-family: var(--font);
+      font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+    .math-num-btn:hover { transform: translateY(-2px); border-color: rgba(59, 130, 246, 0.35); }
+    .math-num-btn:active { transform: scale(0.97); }
+    .math-num-btn.correct { background: var(--mint-soft); border-color: var(--mint); color: #15803D; }
+    .math-num-btn.wrong { background: #FFF0E5; border-color: var(--coral); color: #C2410C; animation: gentleShake 0.3s ease; }
+
+    .math-explore-grid {
+      display: grid; grid-template-columns: 0.9fr 1.25fr; gap: 16px; flex: 1; align-items: stretch;
+    }
+    .device-frame.phone .math-explore-grid { grid-template-columns: 1fr; gap: 12px; }
+    .explore-num-card {
+      background: #FFFFFF; border: 1px solid var(--border-soft); border-radius: 20px; padding: 20px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+      box-shadow: 0 4px 12px rgba(31, 52, 88, 0.04);
+    }
+    .explore-big-num { font-size: 68px; font-weight: 700; color: var(--sky); line-height: 1; font-variant-numeric: tabular-nums; }
+    .explore-word { font-size: 20px; font-weight: 700; color: var(--ink-1); }
+    .explore-stepper { display: flex; align-items: center; gap: 12px; }
+    .explore-step-btn {
+      width: 56px; height: 56px; border-radius: 16px; border: 1.5px solid var(--border-soft);
+      background: #FAFBFD; color: var(--ink-1); font-family: var(--font); font-size: 26px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      transition: transform 0.14s ease, background-color 0.14s ease;
+    }
+    .explore-step-btn:hover { background: var(--sky-soft); color: var(--sky); }
+    .explore-step-btn:active { transform: scale(0.95); }
+    .explore-quick-row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+    .explore-quick-btn {
+      min-width: 40px; min-height: 36px; border-radius: 10px; border: 1px solid var(--border-soft);
+      background: #FAFBFD; color: var(--ink-2); font-family: var(--font); font-size: 13px; font-weight: 700;
+      font-variant-numeric: tabular-nums; cursor: pointer;
+    }
+    .explore-quick-btn.active { background: var(--sky); color: #FFFFFF; border-color: var(--sky); }
+
     .star-bubble {
       position: absolute; min-width: 80px; height: 80px; padding: 0 14px; border-radius: 26px;
       background: linear-gradient(160deg, #FFFFFF 0%, #FFF8E1 100%);
@@ -795,35 +929,123 @@
       <!-- ===================== MODULE 3: LEARN MATH ===================== -->
       <div class="app-viewport hidden" id="screen-math">
         <div class="app-topbar">
-          <button class="btn-clay soft" style="min-height:42px;padding:6px 14px;font-size:14px;" onclick="showScreen('home')">← Trang chủ</button>
-          <div class="brand-title">Module 3 · Học Toán vui (Số &amp; So sánh)</div>
-          <button class="btn-clay sky" style="min-height:42px;padding:6px 14px;font-size:14px;" onclick="initMathCompare()">Bài mới</button>
+          <button class="btn-clay soft" style="min-height:44px;padding:8px 16px;font-size:14px;" onclick="showScreen('home')">← Trang chủ</button>
+          <div class="brand-title">Học Toán vui</div>
+          <div class="session-stars-pill" aria-label="Tiến độ phiên 5 sao Toán">
+            <div class="mini-star-dots" id="mathStarDots"></div>
+            <span id="mathSessionCount">0/5 sao</span>
+          </div>
         </div>
-        <div class="split-stage">
-          <div class="clay-card" style="width:100%;">
-            <div style="font-size:14px;font-weight:700;color:var(--lavender);">SO SÁNH HAI NHÓM KHỐI</div>
-            <div style="display:flex;align-items:center;justify-content:space-around;width:100%;gap:10px;">
-              <div style="text-align:center;flex:1;background:var(--sky-soft);padding:14px;border-radius:18px;">
-                <div id="mathLeftBlocks" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:56px;"></div>
-                <div style="font-size:28px;font-weight:700;color:var(--sky);margin-top:8px;" id="mathLeftNum">4</div>
+
+        <div class="words-toolbar">
+          <div class="mode-segment" role="tablist" aria-label="Chế độ học Toán">
+            <button class="mode-tab" data-mmode="count" onclick="setMathMode('count')">Đếm khối</button>
+            <button class="mode-tab active" data-mmode="compare" onclick="setMathMode('compare')">So sánh</button>
+            <button class="mode-tab" data-mmode="explore" onclick="setMathMode('explore')">Số 0–20</button>
+          </div>
+          <div class="math-controls-right">
+            <div class="mode-segment" id="mathRangeSegment" role="group" aria-label="Phạm vi số">
+              <button class="mode-tab active" data-mrange="10" onclick="setMathRange(10)">1–10</button>
+              <button class="mode-tab" data-mrange="20" onclick="setMathRange(20)">1–20</button>
+            </div>
+            <button class="listen-only-btn" id="mathHideNumBtn" onclick="toggleMathHideNumbers()" aria-pressed="false">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+              <span id="mathHideNumLabel">Ẩn số</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="math-arena">
+          <div id="mathActivePlay" style="display:flex;flex-direction:column;gap:16px;flex:1;">
+            <div class="math-arena-head">
+              <div class="math-arena-prompt" id="mathArenaPrompt">Chạm từng khối để đếm rồi chọn dấu so sánh</div>
+              <button class="btn-clay soft" id="mathRefreshBtn" style="min-height:44px;padding:8px 14px;font-size:13px;" onclick="refreshMathRound()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                <span id="mathRefreshLabel">Đổi bài</span>
+              </button>
+            </div>
+
+            <!-- Mode A: Compare -->
+            <div id="mathCompareView" style="display:flex;flex-direction:column;gap:16px;flex:1;">
+              <div class="math-board-row">
+                <div class="math-tray sky-tint">
+                  <div class="ten-frame-stack" id="mathLeftBlocks"></div>
+                  <div class="math-tray-num" style="color:var(--sky);" id="mathLeftNum">4</div>
+                </div>
+                <div class="math-sign-center">
+                  <div class="math-sign-slot" id="mathSignSlot">?</div>
+                </div>
+                <div class="math-tray mint-tint">
+                  <div class="ten-frame-stack" id="mathRightBlocks"></div>
+                  <div class="math-tray-num" style="color:var(--mint);" id="mathRightNum">6</div>
+                </div>
               </div>
-              <div style="font-size:34px;font-weight:700;color:var(--coral);min-width:44px;text-align:center;" id="mathSignSlot">?</div>
-              <div style="text-align:center;flex:1;background:var(--mint-soft);padding:14px;border-radius:18px;">
-                <div id="mathRightBlocks" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:56px;"></div>
-                <div style="font-size:28px;font-weight:700;color:var(--mint);margin-top:8px;" id="mathRightNum">6</div>
+              <div class="math-compare-actions" id="mathCompareActions">
+                <button class="math-sign-btn" data-sign="<" onclick="answerCompare('<', this)">
+                  <span class="sign-sym">&lt;</span>
+                  <span class="sign-lbl">Bé hơn</span>
+                </button>
+                <button class="math-sign-btn" data-sign="=" onclick="answerCompare('=', this)">
+                  <span class="sign-sym">=</span>
+                  <span class="sign-lbl">Bằng nhau</span>
+                </button>
+                <button class="math-sign-btn" data-sign=">" onclick="answerCompare('>', this)">
+                  <span class="sign-sym">&gt;</span>
+                  <span class="sign-lbl">Lớn hơn</span>
+                </button>
               </div>
+            </div>
+
+            <!-- Mode B: Count Blocks -->
+            <div id="mathCountView" class="math-count-grid hidden">
+              <div class="math-tray sky-tint">
+                <div class="ten-frame-stack" id="mathCountBlocks"></div>
+                <div class="words-sub-meta" id="mathCountTapped">Chạm vào từng khối để đếm: 0</div>
+              </div>
+              <div class="math-num-choices" id="mathCountChoices"></div>
+            </div>
+
+            <!-- Mode C: Explore Numbers 0-20 -->
+            <div id="mathExploreView" class="math-explore-grid hidden">
+              <div class="explore-num-card">
+                <div class="explore-big-num" id="exploreBigNum">5</div>
+                <div class="explore-word" id="exploreWord">năm</div>
+                <div class="explore-stepper">
+                  <button class="explore-step-btn" onclick="stepExploreNum(-1)" aria-label="Bớt 1">−</button>
+                  <button class="explore-step-btn" onclick="stepExploreNum(1)" aria-label="Thêm 1">+</button>
+                </div>
+                <div class="explore-quick-row" id="exploreQuickRow">
+                  <button class="explore-quick-btn" onclick="setExploreNum(0)">0</button>
+                  <button class="explore-quick-btn active" onclick="setExploreNum(5)">5</button>
+                  <button class="explore-quick-btn" onclick="setExploreNum(10)">10</button>
+                  <button class="explore-quick-btn" onclick="setExploreNum(15)">15</button>
+                  <button class="explore-quick-btn" onclick="setExploreNum(20)">20</button>
+                </div>
+              </div>
+              <div class="math-tray mint-tint">
+                <div class="ten-frame-stack" id="exploreFrames"></div>
+                <div class="words-sub-meta">Chạm vào ô trống để thêm khối, chạm khối để bớt</div>
+              </div>
+            </div>
+
+            <div class="mascot-coach" style="cursor:pointer;" onclick="playMathCoachAudio()">
+              <img src="assets/chibi_math_bunny.jpg" alt="Bé Thỏ" />
+              <div style="font-size:14px;font-weight:700;color:var(--ink-1);flex:1;" id="mathCompareFeedback">Bé Thỏ gợi ý: chạm từng khối để đếm rồi chọn dấu đúng nhé</div>
+              <button class="audio-pulse-btn" id="mathSpeakerBtn" style="width:56px;height:56px;" onclick="event.stopPropagation();playMathCoachAudio()" title="Nghe Bé Thỏ hướng dẫn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              </button>
             </div>
           </div>
-          <div style="display:flex;flex-direction:column;gap:14px;">
-            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
-              <button class="opt-card" onclick="answerCompare('<')">&lt;</button>
-              <button class="opt-card" onclick="answerCompare('=')">=</button>
-              <button class="opt-card" onclick="answerCompare('>')">&gt;</button>
+
+          <div class="words-complete-card hidden" id="mathCompleteCard">
+            <img src="assets/chibi_math_bunny.jpg" alt="Bé Thỏ" style="width:76px;height:76px;border-radius:22px;object-fit:cover;box-shadow:0 8px 20px rgba(31,52,88,0.12);" />
+            <div>
+              <div style="font-size:22px;font-weight:700;color:var(--ink-1);">Hoàn thành 5/5 sao Toán</div>
+              <div style="font-size:14px;font-weight:600;color:var(--ink-2);margin-top:4px;">Bé Thỏ tặng thêm 5 sao cho Khu Vườn của bé</div>
             </div>
-            <div class="mascot-coach" style="cursor:pointer;" onclick="playClip('game_compare.mp3')"><img src="assets/chibi_math_bunny.jpg" alt="Bé Thỏ" /><div style="font-size:14px;font-weight:700;flex:1;" id="mathCompareFeedback">Bé Thỏ hỏi: Bên nào có nhiều khối hơn? Chạm vào Thỏ để nghe lại nhé!</div>
-              <button class="audio-pulse-btn" style="width:42px;height:42px;" onclick="event.stopPropagation();playClip('game_compare.mp3')" title="Nghe Bé Thỏ hướng dẫn">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-              </button>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+              <button class="btn-clay coral" onclick="restartMathSession()">Chơi tiếp 5 sao</button>
+              <button class="btn-clay soft" onclick="showScreen('scene')">Xem Khu Vườn</button>
             </div>
           </div>
         </div>
@@ -990,7 +1212,7 @@
       document.querySelectorAll('[data-screen]').forEach(b => b.classList.toggle('active', b.dataset.screen === name));
       if (name==='alphabet') renderAlphabet();
       if (name==='words') { wordsSessionStars = 0; renderWordsProgress(); spawnMeteorWave(false); playClip('world_words.mp3', () => playMeteorTarget()); }
-      if (name==='math') { initMathCompare(); playClip('game_compare.mp3'); }
+      if (name==='math') { mathSessionStars = 0; renderMathProgress(); openMathModeView(); playMathCoachAudio(); }
       if (name==='calc') { spawnCalcQuestion(); playClip('game_count.mp3'); }
       if (name==='scene') { renderScene(); playClip('world_scene.mp3'); }
     }
@@ -1411,20 +1633,281 @@
       if (autoPlay) playMeteorTarget();
     }
 
-    /* Module 3: Math Compare */
-    let mLeft = 4, mRight = 6;
-    function initMathCompare() {
-      mLeft = 1 + Math.floor(Math.random()*8); mRight = 1 + Math.floor(Math.random()*8);
-      document.getElementById('mathLeftNum').textContent = mLeft; document.getElementById('mathRightNum').textContent = mRight;
-      document.getElementById('mathSignSlot').textContent = '?';
-      const mk = (id, n, col) => { const el = document.getElementById(id); el.innerHTML=''; for(let i=0;i<n;i++){ const d=document.createElement('div'); d.style.cssText=`width:26px;height:26px;border-radius:8px;background:${col};box-shadow:0 4px 10px rgba(0,0,0,0.12);`; el.appendChild(d); } };
-      mk('mathLeftBlocks', mLeft, '#3B82F6'); mk('mathRightBlocks', mRight, '#22B573');
-      document.getElementById('mathCompareFeedback').textContent = 'Đếm khối hai bên rồi chọn dấu <, = hoặc > nhé!';
+    /* Module 3: Unslopped Math Desk (Count + Compare + Explore 0-20 + Range 10/20 + Hide Numbers) */
+    const VI_NUM_WORDS = [
+      'không', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín', 'mười',
+      'mười một', 'mười hai', 'mười ba', 'mười bốn', 'mười lăm', 'mười sáu', 'mười bảy', 'mười tám', 'mười chín', 'hai mươi'
+    ];
+    let mathMode = 'compare'; // 'count' | 'compare' | 'explore'
+    let mathRangeMax = 10;    // 10 | 20
+    let mathHideNumbers = false;
+    let mathSessionStars = 0;
+    const MATH_SESSION_GOAL = 5;
+    let mLeft = 4, mRight = 6, mCountTarget = 5, mExploreVal = 5;
+    let mathRoundLocked = false, mathAutoTimer = null;
+
+    function renderMathProgress() {
+      const dotsEl = document.getElementById('mathStarDots');
+      const countEl = document.getElementById('mathSessionCount');
+      if (!dotsEl || !countEl) return;
+      dotsEl.innerHTML = '';
+      for (let i = 0; i < MATH_SESSION_GOAL; i++) {
+        const filled = i < mathSessionStars;
+        dotsEl.innerHTML += `<svg width="15" height="15" viewBox="0 0 24 24" fill="${filled ? '#F59E0B' : '#E2E8F0'}" stroke="${filled ? '#D97706' : '#CBD5E1'}" stroke-width="1.6"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+      }
+      countEl.textContent = `${mathSessionStars}/${MATH_SESSION_GOAL} sao`;
     }
-    function answerCompare(sign) {
-      const ok = (mLeft < mRight && sign==='<') || (mLeft === mRight && sign==='=') || (mLeft > mRight && sign==='>');
-      if (ok) { playSfx('sfx_correct_chime.wav', 0.85); playClip('game_correct.mp3'); document.getElementById('mathSignSlot').textContent = sign; document.getElementById('mathCompareFeedback').textContent = `Chính xác! ${mLeft} ${sign} ${mRight} (+2 sao)!`; addStars(2); setTimeout(initMathCompare, 1500); }
-      else { playSfx('sfx_wrong_soft.wav', 0.75); playClip('game_try.mp3'); document.getElementById('mathCompareFeedback').textContent = 'Chưa đúng rồi, bé nhìn số khối hai bên và thử lại nhé!'; }
+
+    function playMathCoachAudio() {
+      const clip = mathMode === 'compare' ? 'game_compare.mp3' : 'game_count.mp3';
+      const sp = document.getElementById('mathSpeakerBtn');
+      if (sp) sp.classList.add('playing');
+      playClip(clip, () => { if (sp) sp.classList.remove('playing'); });
+    }
+
+    function setMathMode(mode) {
+      mathMode = mode;
+      document.querySelectorAll('.mode-tab[data-mmode]').forEach(b => b.classList.toggle('active', b.dataset.mmode === mode));
+      restartMathSession();
+    }
+
+    function setMathRange(maxVal) {
+      mathRangeMax = maxVal;
+      document.querySelectorAll('.mode-tab[data-mrange]').forEach(b => b.classList.toggle('active', Number(b.dataset.mrange) === maxVal));
+      refreshMathRound();
+    }
+
+    function toggleMathHideNumbers() {
+      mathHideNumbers = !mathHideNumbers;
+      const btn = document.getElementById('mathHideNumBtn');
+      btn.classList.toggle('on', mathHideNumbers);
+      btn.setAttribute('aria-pressed', String(mathHideNumbers));
+      document.getElementById('mathHideNumLabel').textContent = mathHideNumbers ? 'Đang: Ẩn số' : 'Ẩn số';
+      if (mathMode === 'compare') updateCompareNumberBadges(false);
+    }
+
+    function restartMathSession() {
+      clearTimeout(mathAutoTimer);
+      mathSessionStars = 0;
+      renderMathProgress();
+      document.getElementById('mathCompleteCard').classList.add('hidden');
+      document.getElementById('mathActivePlay').classList.remove('hidden');
+      openMathModeView();
+    }
+
+    function openMathModeView() {
+      document.getElementById('mathCompareView').classList.toggle('hidden', mathMode !== 'compare');
+      document.getElementById('mathCountView').classList.toggle('hidden', mathMode !== 'count');
+      document.getElementById('mathExploreView').classList.toggle('hidden', mathMode !== 'explore');
+      document.getElementById('mathRangeSegment').classList.toggle('hidden', mathMode === 'explore');
+      document.getElementById('mathHideNumBtn').classList.toggle('hidden', mathMode !== 'compare');
+      document.getElementById('mathRefreshLabel').textContent = mathMode === 'explore' ? 'Đặt về 0' : 'Đổi bài';
+      refreshMathRound();
+    }
+
+    function refreshMathRound() {
+      clearTimeout(mathAutoTimer);
+      mathRoundLocked = false;
+      if (mathMode === 'compare') initMathCompare();
+      else if (mathMode === 'count') initMathCount();
+      else setExploreNum(mathMode === 'explore' && document.getElementById('mathExploreView').dataset.inited ? 0 : mExploreVal);
+    }
+
+    function renderTenFrames(containerId, count, colorClass, totalSlots, onCountChange) {
+      const wrap = document.getElementById(containerId);
+      wrap.innerHTML = '';
+      const frameCount = totalSlots > 10 ? 2 : 1;
+      let tappedCount = 0;
+      for (let f = 0; f < frameCount; f++) {
+        const frame = document.createElement('div');
+        frame.className = 'ten-frame';
+        for (let i = 0; i < 10; i++) {
+          const idx = f * 10 + i;
+          const cell = document.createElement('div');
+          cell.className = 'tf-cell';
+          if (idx < count) {
+            const blk = document.createElement('button');
+            blk.type = 'button';
+            blk.className = `clay-block ${colorClass}`;
+            blk.setAttribute('aria-label', `Khối số ${idx + 1}`);
+            blk.onclick = () => {
+              playSfx('sfx_tap_clay.wav', 0.6);
+              if (!blk.classList.contains('counted')) {
+                tappedCount++;
+                blk.classList.add('counted');
+                blk.textContent = tappedCount;
+                if (onCountChange) onCountChange(tappedCount);
+              }
+            };
+            cell.appendChild(blk);
+          }
+          frame.appendChild(cell);
+        }
+        wrap.appendChild(frame);
+      }
+    }
+
+    function updateCompareNumberBadges(forceShow) {
+      const lEl = document.getElementById('mathLeftNum');
+      const rEl = document.getElementById('mathRightNum');
+      if (mathHideNumbers && !forceShow) {
+        lEl.className = 'math-tray-num hidden-num';
+        rEl.className = 'math-tray-num hidden-num';
+        lEl.textContent = 'Chạm khối để đếm';
+        rEl.textContent = 'Chạm khối để đếm';
+      } else {
+        lEl.className = 'math-tray-num';
+        rEl.className = 'math-tray-num';
+        lEl.textContent = mLeft;
+        rEl.textContent = mRight;
+      }
+    }
+
+    function initMathCompare() {
+      mathRoundLocked = false;
+      mLeft = 1 + Math.floor(Math.random() * mathRangeMax);
+      mRight = 1 + Math.floor(Math.random() * mathRangeMax);
+      const slot = document.getElementById('mathSignSlot');
+      slot.textContent = '?';
+      slot.classList.remove('solved');
+      document.querySelectorAll('#mathCompareActions .math-sign-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+      document.getElementById('mathArenaPrompt').textContent = 'Chạm từng khối để đếm rồi chọn dấu so sánh';
+      const slots = mathRangeMax > 10 ? 20 : 10;
+      renderTenFrames('mathLeftBlocks', mLeft, 'sky', slots);
+      renderTenFrames('mathRightBlocks', mRight, 'mint', slots);
+      updateCompareNumberBadges(false);
+      document.getElementById('mathCompareFeedback').textContent = 'Bé Thỏ gợi ý: đếm khối hai bên rồi chọn Bé hơn, Bằng nhau hoặc Lớn hơn nhé';
+    }
+
+    function completeMathStar(successMsg) {
+      mathRoundLocked = true;
+      mathSessionStars = Math.min(MATH_SESSION_GOAL, mathSessionStars + 1);
+      renderMathProgress();
+      addStars(1);
+      document.getElementById('mathCompareFeedback').textContent = successMsg;
+      if (mathSessionStars >= MATH_SESSION_GOAL) {
+        playClip('praise_correct0.mp3');
+        mathAutoTimer = setTimeout(() => {
+          document.getElementById('mathActivePlay').classList.add('hidden');
+          document.getElementById('mathCompleteCard').classList.remove('hidden');
+        }, 1000);
+      } else {
+        mathAutoTimer = setTimeout(() => refreshMathRound(), 1300);
+      }
+    }
+
+    function answerCompare(sign, btnEl) {
+      if (mathRoundLocked) return;
+      const ok = (mLeft < mRight && sign === '<') || (mLeft === mRight && sign === '=') || (mLeft > mRight && sign === '>');
+      if (ok) {
+        playSfx('sfx_correct_chime.wav', 0.85);
+        playClip('game_correct.mp3');
+        if (btnEl) btnEl.classList.add('correct');
+        const slot = document.getElementById('mathSignSlot');
+        slot.textContent = sign;
+        slot.classList.add('solved');
+        updateCompareNumberBadges(true);
+        const label = sign === '<' ? 'bé hơn' : sign === '>' ? 'lớn hơn' : 'bằng';
+        completeMathStar(`Chính xác, ${mLeft} ${label} ${mRight}`);
+      } else {
+        playSfx('sfx_wrong_soft.wav', 0.75);
+        playClip('game_try.mp3');
+        if (btnEl) {
+          btnEl.classList.remove('wrong');
+          void btnEl.offsetWidth;
+          btnEl.classList.add('wrong');
+        }
+        document.getElementById('mathCompareFeedback').textContent = 'Chưa đúng rồi, bé chạm vào từng khối để đếm kỹ lại hai bên nhé';
+      }
+    }
+
+    function initMathCount() {
+      mathRoundLocked = false;
+      mCountTarget = 1 + Math.floor(Math.random() * mathRangeMax);
+      document.getElementById('mathArenaPrompt').textContent = 'Chạm từng khối để đếm rồi chọn số tương ứng';
+      document.getElementById('mathCountTapped').textContent = 'Chạm vào từng khối để đếm: 0';
+      const slots = mathRangeMax > 10 ? 20 : 10;
+      renderTenFrames('mathCountBlocks', mCountTarget, 'sky', slots, n => {
+        document.getElementById('mathCountTapped').textContent = n === mCountTarget
+          ? `Bé đã đếm đủ ${n} khối, chọn số ${n} bên cạnh nhé`
+          : `Đang đếm: ${n} khối`;
+      });
+      const pool = new Set([mCountTarget]);
+      const offsets = [-2, -1, 1, 2, 3, -3];
+      for (const off of offsets) {
+        if (pool.size >= 4) break;
+        const v = mCountTarget + off;
+        if (v >= 1 && v <= mathRangeMax) pool.add(v);
+      }
+      while (pool.size < 4) pool.add(1 + Math.floor(Math.random() * mathRangeMax));
+      const opts = Array.from(pool).sort(() => 0.5 - Math.random());
+      const wrap = document.getElementById('mathCountChoices');
+      wrap.innerHTML = '';
+      opts.forEach(num => {
+        const b = document.createElement('button');
+        b.className = 'math-num-btn';
+        b.textContent = num;
+        b.onclick = () => {
+          if (mathRoundLocked) return;
+          if (num === mCountTarget) {
+            b.classList.add('correct');
+            playSfx('sfx_correct_chime.wav', 0.85);
+            playClip('game_correct.mp3');
+            completeMathStar(`Đúng rồi, có tất cả ${mCountTarget} khối`);
+          } else {
+            b.classList.remove('wrong');
+            void b.offsetWidth;
+            b.classList.add('wrong');
+            playSfx('sfx_wrong_soft.wav', 0.75);
+            playClip('game_try.mp3');
+            document.getElementById('mathCompareFeedback').textContent = `Chưa phải ${num} rồi, bé chạm vào từng khối để đếm lại nhé`;
+          }
+        };
+        wrap.appendChild(b);
+      });
+      document.getElementById('mathCompareFeedback').textContent = 'Bé Thỏ hỏi: Trong khay có bao nhiêu khối xanh nhỉ';
+    }
+
+    function stepExploreNum(delta) {
+      setExploreNum(Math.max(0, Math.min(20, mExploreVal + delta)));
+    }
+
+    function setExploreNum(val) {
+      mExploreVal = Math.max(0, Math.min(20, val));
+      document.getElementById('mathExploreView').dataset.inited = '1';
+      document.getElementById('mathArenaPrompt').textContent = 'Khám phá số từ 0 đến 20 cùng khung 10 ô';
+      document.getElementById('exploreBigNum').textContent = mExploreVal;
+      document.getElementById('exploreWord').textContent = VI_NUM_WORDS[mExploreVal];
+      document.querySelectorAll('#exploreQuickRow .explore-quick-btn').forEach(b => {
+        b.classList.toggle('active', Number(b.textContent) === mExploreVal);
+      });
+      const wrap = document.getElementById('exploreFrames');
+      wrap.innerHTML = '';
+      for (let f = 0; f < 2; f++) {
+        const frame = document.createElement('div');
+        frame.className = 'ten-frame';
+        for (let i = 0; i < 10; i++) {
+          const idx = f * 10 + i;
+          const cell = document.createElement('button');
+          cell.type = 'button';
+          cell.className = 'tf-cell interactive';
+          cell.setAttribute('aria-label', `Ô số ${idx + 1}`);
+          if (idx < mExploreVal) {
+            const blk = document.createElement('span');
+            blk.className = `clay-block ${f === 0 ? 'sky' : 'mint'}`;
+            blk.textContent = idx + 1;
+            cell.appendChild(blk);
+            cell.onclick = () => { playSfx('sfx_tap_clay.wav', 0.55); setExploreNum(idx); };
+          } else {
+            cell.onclick = () => { playSfx('sfx_tap_clay.wav', 0.65); setExploreNum(idx + 1); };
+          }
+          frame.appendChild(cell);
+        }
+        wrap.appendChild(frame);
+      }
+      document.getElementById('mathCompareFeedback').textContent = mExploreVal === 0
+        ? 'Số 0 nghĩa là chưa có khối nào trong khay'
+        : `Số ${mExploreVal} (${VI_NUM_WORDS[mExploreVal]}): gồm ${mExploreVal > 10 ? `1 chục và ${mExploreVal - 10} khối lẻ` : `${mExploreVal} khối`}`;
     }
 
     /* Module 4: Calculation Stars */

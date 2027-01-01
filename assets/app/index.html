@@ -593,6 +593,261 @@
       box-shadow: 0 8px 18px rgba(31, 52, 88, 0.10), inset 0 2px 0 rgba(255,255,255,0.95);
       display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700;
     }
+
+    /* === NEW GRADE-BASED MENU & 4-SUBJECT TABS === */
+    .grade-trigger-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 12px; min-height: 38px; border-radius: 999px;
+      background: #FFFFFF; border: 1.5px solid rgba(37, 99, 235, 0.22);
+      color: var(--ink-1); font-family: inherit; font-size: 13px; font-weight: 700;
+      box-shadow: 0 4px 12px rgba(31, 52, 88, 0.08); cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease; white-space: nowrap;
+    }
+    .grade-trigger-btn:active { transform: scale(0.96); }
+    .grade-trigger-btn svg { flex-shrink: 0; color: #2563EB; }
+    .device-frame[data-theme="snow"] .grade-trigger-btn { border-color: rgba(14, 165, 233, 0.34); }
+    .device-frame[data-theme="snow"] .grade-trigger-btn svg { color: #0284C7; }
+    .device-frame.phone .grade-trigger-btn { padding: 6px 10px; font-size: 12px; gap: 4px; }
+
+    .home-menu-panel {
+      display: flex; flex-direction: column; gap: 12px; min-width: 0; height: 100%;
+    }
+    .subject-tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      background: rgba(255, 255, 255, 0.78); backdrop-filter: blur(8px);
+      padding: 6px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.95);
+      box-shadow: 0 6px 18px rgba(31, 52, 88, 0.06);
+    }
+    .subject-tab-btn {
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 44px; padding: 8px 10px; border-radius: 15px; border: none;
+      background: transparent; color: var(--ink-2); font-family: inherit;
+      font-size: 13.5px; font-weight: 700; cursor: pointer;
+      transition: all 0.18s ease; white-space: nowrap;
+    }
+    .subject-tab-btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+    .subject-tab-btn.active {
+      background: #FFFFFF; color: var(--ink-1);
+      box-shadow: 0 6px 14px rgba(31, 52, 88, 0.10), inset 0 1px 0 rgba(255,255,255,0.95);
+    }
+    .subject-tab-btn.active[data-subj="vi"] { color: #EA580C; background: linear-gradient(180deg, #FFF7ED 0%, #FFFFFF 100%); }
+    .subject-tab-btn.active[data-subj="math"] { color: #7C3AED; background: linear-gradient(180deg, #F5F3FF 0%, #FFFFFF 100%); }
+    .subject-tab-btn.active[data-subj="en"] { color: #0284C7; background: linear-gradient(180deg, #F0F9FF 0%, #FFFFFF 100%); }
+    .subject-tab-btn.active[data-subj="play"] { color: #16A34A; background: linear-gradient(180deg, #F0FDF4 0%, #FFFFFF 100%); }
+    .device-frame.phone .subject-tabs { gap: 4px; padding: 5px; border-radius: 16px; }
+    .device-frame.phone .subject-tab-btn {
+      flex-direction: column; gap: 3px; padding: 7px 4px; min-height: 50px;
+      font-size: 11px; border-radius: 12px;
+    }
+    .device-frame.phone .subject-tab-btn svg { width: 16px; height: 16px; }
+
+    .curriculum-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 14px; border-radius: 16px;
+      background: rgba(255, 255, 255, 0.88); border: 1px solid rgba(255,255,255,0.95);
+      box-shadow: 0 4px 12px rgba(31, 52, 88, 0.05);
+    }
+    .curriculum-banner-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .curriculum-badge {
+      padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800;
+      background: #EFF6FF; color: #2563EB; flex-shrink: 0;
+    }
+    .curriculum-banner-title {
+      font-size: 13px; font-weight: 700; color: var(--ink-1);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .curriculum-banner-btn {
+      border: none; background: transparent; color: #2563EB; font-family: inherit;
+      font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0; padding: 4px 6px;
+    }
+    .device-frame.phone .curriculum-banner { padding: 8px 11px; border-radius: 14px; }
+    .device-frame.phone .curriculum-banner-title { font-size: 12px; }
+
+    .subject-cards-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; flex: 1;
+    }
+    .device-frame.tablet .subject-cards-grid {
+      grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 15px;
+    }
+    .subject-cards-grid.two-cards { grid-template-rows: 1fr; }
+    .device-frame.phone .subject-cards-grid { gap: 10px; }
+    .module-card .module-status-dot {
+      position: absolute; top: 10px; right: 10px; z-index: 2;
+      padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800;
+      background: rgba(22, 163, 74, 0.92); color: #FFFFFF;
+    }
+    .module-card .module-status-dot.pdf { background: rgba(37, 99, 235, 0.88); }
+    .module-art.en-art { background: linear-gradient(135deg, #DBEAFE 0%, #E0F2FE 55%, #EFF6FF 100%); }
+    .module-art.vi-art { background: linear-gradient(135deg, #FFEDD5 0%, #FEF3C7 55%, #FFF7ED 100%); }
+    .module-art.math-art { background: linear-gradient(135deg, #EDE9FE 0%, #E0E7FF 55%, #F5F3FF 100%); }
+
+    /* Grade Picker Modal inside deviceFrame */
+    .grade-modal-backdrop {
+      position: absolute; inset: 0; z-index: 90;
+      background: rgba(15, 23, 42, 0.42); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .grade-modal-backdrop.hidden { display: none !important; }
+    .grade-modal-card {
+      width: 100%; max-width: 480px; background: #FFFDF9; border-radius: 26px;
+      padding: 20px; box-shadow: 0 24px 50px rgba(15, 23, 42, 0.24);
+      border: 1.5px solid rgba(255,255,255,0.95); display: flex; flex-direction: column; gap: 14px;
+    }
+    .grade-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grade-opt-card {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+      padding: 13px 14px; border-radius: 18px; border: 2px solid #E8EEF6;
+      background: #FFFFFF; cursor: pointer; text-align: left; font-family: inherit;
+      transition: all 0.16s ease;
+    }
+    .grade-opt-card:hover { border-color: #93C5FD; transform: translateY(-1px); }
+    .grade-opt-card.active {
+      border-color: #2563EB; background: #EFF6FF;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.14);
+    }
+    .grade-opt-name { font-size: 15px; font-weight: 800; color: var(--ink-1); }
+    .grade-opt-age { font-size: 11.5px; font-weight: 700; color: #2563EB; }
+    .grade-opt-desc { font-size: 11.5px; font-weight: 600; color: var(--ink-2); line-height: 1.3; }
+
+    /* Curriculum Roadmap Screen (#screen-roadmap) */
+    .roadmap-hero-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 14px 18px; border-radius: 20px; background: #FFFFFF;
+      box-shadow: var(--shadow-soft); border: 1px solid rgba(255,255,255,0.95);
+    }
+    .roadmap-list {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; overflow-y: auto; padding-bottom: 12px;
+    }
+    .device-frame.phone .roadmap-list { grid-template-columns: 1fr; gap: 10px; }
+    .roadmap-unit-card {
+      background: #FFFFFF; border-radius: 22px; padding: 16px;
+      box-shadow: var(--shadow-soft); border: 1.5px solid rgba(255,255,255,0.95);
+      display: flex; flex-direction: column; gap: 10px; justify-content: space-between;
+    }
+    .roadmap-unit-top { display: flex; align-items: flex-start; gap: 12px; }
+    .roadmap-unit-num {
+      width: 40px; height: 40px; border-radius: 14px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 800; color: #FFFFFF;
+      background: linear-gradient(135deg, #3B82F6, #6366F1);
+    }
+    .roadmap-unit-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .roadmap-tag {
+      font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+      background: #F1F5F9; color: var(--ink-2);
+    }
+
+    /* === GRADE 1 ENGLISH (GLOBAL SUCCESS 16 UNITS) === */
+    .en1-unit-strip {
+      display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch; flex-shrink: 0;
+    }
+    .en1-unit-strip::-webkit-scrollbar { display: none; }
+    .en1-unit-pill {
+      display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+      padding: 8px 13px; border-radius: 999px; border: 1.5px solid #E2E8F0;
+      background: #FFFFFF; color: var(--ink-2); font-family: inherit;
+      font-size: 12.5px; font-weight: 700; cursor: pointer; transition: all 0.16s ease;
+    }
+    .en1-unit-pill.active {
+      background: linear-gradient(135deg, #2563EB, #4F46E5); color: #FFFFFF;
+      border-color: transparent; box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+    }
+    .en1-unit-pill.done:not(.active) { border-color: #86EFAC; background: #F0FDF4; color: #15803D; }
+
+    .en1-hero-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 12px 16px; border-radius: 20px; background: #FFFFFF;
+      box-shadow: var(--shadow-soft); border: 1px solid rgba(255,255,255,0.95); flex-shrink: 0;
+    }
+    .en1-hero-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .en1-letter-badge {
+      width: 52px; height: 52px; border-radius: 16px; border: none; flex-shrink: 0;
+      background: linear-gradient(135deg, #EFF6FF, #DBEAFE); color: #1D4ED8;
+      font-family: inherit; font-size: 20px; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.14); transition: transform 0.15s ease;
+    }
+    .en1-letter-badge:active { transform: scale(0.94); }
+    .en1-mode-tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      background: #F1F5F9; padding: 4px; border-radius: 14px;
+    }
+    .en1-mode-btn {
+      padding: 7px 10px; min-height: 36px; border-radius: 11px; border: none;
+      background: transparent; color: var(--ink-2); font-family: inherit;
+      font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .en1-mode-btn.active {
+      background: #FFFFFF; color: #1D4ED8; box-shadow: 0 3px 10px rgba(31, 52, 88, 0.08);
+    }
+    .device-frame.phone .en1-hero-bar { padding: 10px 12px; gap: 10px; }
+    .device-frame.phone .en1-mode-tabs { width: 100%; }
+    .device-frame.phone .en1-mode-btn { font-size: 11.5px; padding: 6px 4px; }
+
+    .en1-stage {
+      flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
+      padding-bottom: 8px;
+    }
+    .en1-vocab-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    }
+    .en1-vocab-card {
+      background: #FFFFFF; border-radius: 22px; padding: 16px; border: 2px solid rgba(255,255,255,0.95);
+      box-shadow: var(--shadow-soft); cursor: pointer; text-align: center; font-family: inherit;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .en1-vocab-card:hover { transform: translateY(-2px); border-color: #BFDBFE; }
+    .en1-vocab-card:active { transform: scale(0.97); }
+    .en1-vocab-art {
+      width: 68px; height: 68px; border-radius: 20px; background: #F8FAFC;
+      display: flex; align-items: center; justify-content: center; font-size: 38px;
+    }
+    .en1-vocab-word { font-size: 22px; font-weight: 800; color: var(--ink-1); letter-spacing: 0.3px; }
+    .en1-vocab-word .hl { color: #EA580C; text-decoration: underline; text-underline-offset: 4px; }
+    .en1-vocab-vi { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+
+    .en1-quiz-card {
+      background: #FFFFFF; border-radius: 24px; padding: 18px;
+      box-shadow: var(--shadow-soft); border: 1px solid rgba(255,255,255,0.95);
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+    }
+    .en1-quiz-choices {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%;
+    }
+    .device-frame.phone .en1-quiz-choices { grid-template-columns: 1fr; gap: 9px; }
+    .en1-choice-btn {
+      background: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 18px; padding: 14px 12px;
+      cursor: pointer; font-family: inherit; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 6px; min-height: 92px;
+      transition: all 0.16s ease;
+    }
+    .device-frame.phone .en1-choice-btn { flex-direction: row; justify-content: flex-start; min-height: 62px; padding: 10px 14px; gap: 12px; }
+    .en1-choice-btn.correct { border-color: #22C55E; background: #F0FDF4; }
+    .en1-choice-btn.wrong { border-color: #FB7185; background: #FFF1F2; animation: shakeSoft 0.32s ease; }
+
+    .en1-write-word {
+      font-size: 36px; font-weight: 800; letter-spacing: 3px; color: var(--ink-1);
+      display: flex; align-items: center; justify-content: center; gap: 2px;
+    }
+    .en1-write-slot {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 44px; height: 50px; border-radius: 14px; margin: 0 3px;
+      border: 2.5px dashed #3B82F6; background: #EFF6FF; color: #1D4ED8;
+    }
+    .en1-write-slot.solved { border-style: solid; border-color: #22C55E; background: #DCFCE7; color: #15803D; }
+    .en1-letter-keys {
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+    }
+    .en1-letter-key {
+      min-width: 58px; height: 58px; border-radius: 18px; border: 2px solid #E2E8F0;
+      background: #FFFFFF; color: var(--ink-1); font-family: inherit; font-size: 24px; font-weight: 800;
+      box-shadow: 0 6px 14px rgba(31, 52, 88, 0.08); cursor: pointer; transition: transform 0.14s ease;
+    }
+    .en1-letter-key:active { transform: scale(0.94); }
+    .en1-letter-key.wrong { border-color: #FB7185; background: #FFF1F2; }
+    .en1-letter-key.correct { border-color: #22C55E; background: #DCFCE7; color: #15803D; }
     .clay-cube.wide { width: 62px; }
     .device-frame.phone .module-art-cubes { padding-top: 30px; gap: 6px !important; }
     .device-frame.phone .clay-cube { width: 42px; height: 46px; font-size: 18px; border-radius: 13px; transform: none !important; }
@@ -1730,6 +1985,11 @@
             </div>
           </div>
           <div class="topbar-actions">
+            <button class="grade-trigger-btn" id="homeGradeBtn" onclick="openGradeModal()" aria-label="Chọn lớp học">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              <span id="homeGradeLabel">Tiền tiểu học</span>
+              <span style="opacity:.6;font-size:11px;">▾</span>
+            </button>
             <button class="star-pill" onclick="showScreen('scene')" aria-label="Xem số sao">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="#F59E0B" stroke="#B45309" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               <span id="globalStars">13</span><span class="hide-on-phone"> sao</span>
@@ -1780,75 +2040,35 @@
             </div>
           </div>
 
-          <div class="modules-grid">
-            <button class="module-card" onclick="showScreen('alphabet')">
-              <div class="module-art module-art-cubes snow-alpha-art" style="gap:10px;">
-                <span class="module-pill">29 chữ cái</span>
-                <div class="clay-cube" style="color:#2563EB;">A</div>
-                <div class="clay-cube" style="color:#EA580C;transform:translateY(-4px);">Ă</div>
-                <div class="clay-cube" style="color:#16A34A;">Â</div>
-              </div>
-              <div class="module-body">
-                <div class="module-title">Bảng chữ cái</div>
-                <div class="module-desc" id="homeAlphaDesc">Nghe mẫu, tập viết &amp; tìm chữ</div>
-              </div>
-            </button>
+          <div class="home-menu-panel">
+            <div class="subject-tabs" role="tablist" aria-label="Chọn môn học">
+              <button class="subject-tab-btn active" data-subj="vi" onclick="setActiveSubject('vi')" role="tab">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                <span>Tiếng Việt</span>
+              </button>
+              <button class="subject-tab-btn" data-subj="math" onclick="setActiveSubject('math')" role="tab">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 9h4M10 7v4M14 15h4M8 15h4"/></svg>
+                <span>Toán</span>
+              </button>
+              <button class="subject-tab-btn" data-subj="en" onclick="setActiveSubject('en')" role="tab">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <span>Tiếng Anh</span>
+              </button>
+              <button class="subject-tab-btn" data-subj="play" onclick="setActiveSubject('play')" role="tab">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span>Vui chơi</span>
+              </button>
+            </div>
 
-            <button class="module-card" onclick="showScreen('words')">
-              <div class="module-art">
-                <span class="module-pill">Ghép từ</span>
-                <img class="bg-cover" src="assets/module_meteors.jpg" alt="Hái sao học từ" />
+            <div class="curriculum-banner" id="curriculumBanner">
+              <div class="curriculum-banner-left">
+                <span class="curriculum-badge" id="currBannerBadge">Tiền tiểu học</span>
+                <span class="curriculum-banner-title" id="currBannerTitle">Lộ trình Tiếng Việt · 4 chặng</span>
               </div>
-              <div class="module-body">
-                <div class="module-title">Hái sao học từ</div>
-                <div class="module-desc">Tìm chữ, ghép từ &amp; chữ dễ nhầm</div>
-              </div>
-            </button>
+              <button class="curriculum-banner-btn" onclick="openGradeModal()">Đổi lớp →</button>
+            </div>
 
-            <button class="module-card" onclick="showScreen('math')">
-              <div class="module-art">
-                <span class="module-pill">Số 0–100</span>
-                <img class="bg-cover" src="assets/chibi_math_bunny.jpg" alt="Học Toán vui" />
-              </div>
-              <div class="module-body">
-                <div class="module-title">Học Toán vui</div>
-                <div class="module-desc">Đếm khối, so sánh &amp; bảng 100</div>
-              </div>
-            </button>
-
-            <button class="module-card" onclick="showScreen('calc')">
-              <div class="module-art module-art-cubes snow-calc-art" style="gap:10px;">
-                <span class="module-pill">+ · − · × · ÷</span>
-                <div class="clay-cube wide" style="color:#7C66F5;">3+4</div>
-                <div class="clay-cube" style="color:#16A34A;transform:translateY(-4px);">7</div>
-              </div>
-              <div class="module-body">
-                <div class="module-title">Tính nhẩm vui</div>
-                <div class="module-desc">Hái sao cộng, trừ, nhân, chia</div>
-              </div>
-            </button>
-
-            <button class="module-card" onclick="showScreen('scene')">
-              <div class="module-art">
-                <span class="module-pill">Trang trí</span>
-                <img class="bg-cover" id="homeSceneThumb" src="assets/chibi_garden_scene.jpg" alt="Khu Vườn của bé" />
-              </div>
-              <div class="module-body">
-                <div class="module-title" id="homeSceneTitle">Khu Vườn của bé</div>
-                <div class="module-desc" id="homeSceneDesc">Trang trí bạn thú &amp; quà thưởng</div>
-              </div>
-            </button>
-
-            <button class="module-card" onclick="showScreen('creative')">
-              <div class="module-art">
-                <span class="module-pill">Sáng tạo</span>
-                <img class="bg-cover" src="assets/module_creative.jpg" alt="Vẽ &amp; Tô màu" />
-              </div>
-              <div class="module-body">
-                <div class="module-title">Vẽ &amp; Tô màu</div>
-                <div class="module-desc">Tô màu, vẽ tự do &amp; phòng tranh</div>
-              </div>
-            </button>
+            <div class="subject-cards-grid" id="homeSubjectGrid"></div>
           </div>
         </div>
       </div>
@@ -2521,6 +2741,70 @@
         <div id="studioGalleryArea" class="hidden" style="display:flex;flex-direction:column;flex:1;min-height:0;overflow-y:auto;"></div>
       </div>
 
+      <!-- ===================== GRADE 1 ENGLISH (GLOBAL SUCCESS 16 UNITS) ===================== -->
+      <div class="app-viewport hidden" id="screen-en1">
+        <div class="app-topbar">
+          <button class="btn-clay soft back-btn" style="min-height:42px;padding:6px 14px;font-size:14px;" onclick="showScreen('home')" aria-label="Trang chủ">←<span class="back-label"> Trang chủ</span></button>
+          <div class="brand-title" id="en1TopTitle">Tiếng Anh 1 · Global Success</div>
+          <span class="star-pill" id="en1ProgressPill" style="cursor:default;">0/16 Unit</span>
+        </div>
+
+        <div class="en1-unit-strip" id="en1UnitStrip" aria-label="Chọn Unit Tiếng Anh 1"></div>
+
+        <div class="en1-hero-bar">
+          <div class="en1-hero-left">
+            <button class="en1-letter-badge" id="en1LetterBtn" onclick="playEn1Letter()" title="Nghe phát âm chữ cái">B b</button>
+            <div style="min-width:0;">
+              <div style="font-size:15.5px;font-weight:800;color:var(--ink-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="en1UnitTitle">Unit 1: In the school playground</div>
+              <div style="font-size:12px;font-weight:600;color:var(--ink-2);" id="en1UnitSub">Ở sân trường · Bấm chữ cái để nghe phát âm</div>
+            </div>
+          </div>
+          <div class="en1-mode-tabs" role="tablist">
+            <button class="en1-mode-btn active" data-en1mode="vocab" onclick="setEn1Mode('vocab')">Từ vựng</button>
+            <button class="en1-mode-btn" data-en1mode="listen" onclick="setEn1Mode('listen')">Nghe &amp; Chọn</button>
+            <button class="en1-mode-btn" data-en1mode="write" onclick="setEn1Mode('write')">Điền chữ</button>
+            <button class="en1-mode-btn" data-en1mode="sentence" onclick="setEn1Mode('sentence')">Mẫu câu</button>
+          </div>
+        </div>
+
+        <div class="en1-stage" id="en1Stage"></div>
+      </div>
+
+      <!-- ===================== CURRICULUM ROADMAP (PDF-READY BY GRADE & SUBJECT) ===================== -->
+      <div class="app-viewport hidden" id="screen-roadmap">
+        <div class="app-topbar">
+          <button class="btn-clay soft back-btn" style="min-height:42px;padding:6px 14px;font-size:14px;" onclick="showScreen('home')" aria-label="Trang chủ">←<span class="back-label"> Trang chủ</span></button>
+          <div class="brand-title" id="roadmapScreenTitle">Lộ trình học</div>
+          <button class="grade-trigger-btn" onclick="openGradeModal()" aria-label="Đổi lớp">
+            <span id="roadmapGradeBadge">Lớp 1</span> ▾
+          </button>
+        </div>
+
+        <div class="roadmap-hero-strip">
+          <div>
+            <div style="font-size:15px;font-weight:800;color:var(--ink-1);" id="roadmapHeroTitle">Tiếng Việt · Lớp 1</div>
+            <div style="font-size:12.5px;font-weight:600;color:var(--ink-2);margin-top:2px;" id="roadmapHeroSub">Chọn chặng học bên dưới hoặc nạp giáo trình PDF để mở bài tập tương tác</div>
+          </div>
+          <div class="curriculum-badge" id="roadmapUnitCount">4 chặng học</div>
+        </div>
+
+        <div class="roadmap-list" id="roadmapUnitList"></div>
+      </div>
+
+      <!-- ===================== GRADE PICKER MODAL ===================== -->
+      <div class="grade-modal-backdrop hidden" id="gradePickerModal" onclick="if(event.target===this) closeGradeModal()">
+        <div class="grade-modal-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div>
+              <div style="font-size:17px;font-weight:800;color:var(--ink-1);">Chọn lớp của bé</div>
+              <div style="font-size:12.5px;font-weight:600;color:var(--ink-2);">Lộ trình Tiếng Việt · Toán · Tiếng Anh tự động điều chỉnh theo lớp</div>
+            </div>
+            <button class="btn-clay soft" style="min-height:36px;padding:4px 12px;font-size:13px;" onclick="closeGradeModal()">Đóng</button>
+          </div>
+          <div class="grade-grid" id="gradePickerGrid"></div>
+        </div>
+      </div>
+
       <!-- ===================== PARENT AREA (RANDOM PASSCODE GATE + DASHBOARD) ===================== -->
       <div class="app-viewport hidden" id="screen-parent">
         <div class="app-topbar">
@@ -2782,7 +3066,7 @@
     function showScreen(name) {
       clearTimeout(seqTimer); __seqId++; if (activeAudio) { activeAudio.pause(); activeAudio = null; }
       playSfx('sfx_whoosh_page.wav', 0.45);
-      ['home','alphabet','lesson','words','math','calc','scene','creative','parent'].forEach(s => {
+      ['home','alphabet','lesson','words','math','calc','scene','creative','en1','roadmap','parent'].forEach(s => {
         document.getElementById(`screen-${s}`).classList.toggle('hidden', s !== name);
       });
       document.querySelectorAll('[data-screen]').forEach(b => b.classList.toggle('active', b.dataset.screen === name));
@@ -2850,6 +3134,7 @@
         heroCompArm.src = isSnow ? CHARACTER_POSES.snow.arm : CHARACTER_POSES.village.arm;
       }
       startCompanionBlinkLoop();
+      if (typeof renderHomeMenu === 'function') renderHomeMenu();
 
       const heroBubble = document.getElementById('heroSpeechBubble');
       if (heroBubble) heroBubble.textContent = isSnow
@@ -5430,11 +5715,836 @@
       area.appendChild(grid);
     }
 
+    /* === GRADE-BASED CURRICULUM MENU (Tiền tiểu học + Lớp 1–5 · Tiếng Việt / Toán / Tiếng Anh / Vui chơi) === */
+    const GRADES = [
+      { id: 'pre', label: 'Tiền tiểu học', short: 'Tiền TH', age: '5–6 tuổi', desc: '29 chữ cái, đếm số 0–20 & Phonics ABC' },
+      { id: 'g1',  label: 'Lớp 1', short: 'Lớp 1', age: '6–7 tuổi', desc: 'Ghép vần, Toán 0–100 & Tiếng Anh Starter' },
+      { id: 'g2',  label: 'Lớp 2', short: 'Lớp 2', age: '7–8 tuổi', desc: 'Tập đọc, cộng trừ có nhớ & Từ vựng chủ đề' },
+      { id: 'g3',  label: 'Lớp 3', short: 'Lớp 3', age: '8–9 tuổi', desc: 'Luyện từ & câu, bảng nhân chia & Hội thoại' },
+      { id: 'g4',  label: 'Lớp 4', short: 'Lớp 4', age: '9–10 tuổi', desc: 'Đọc hiểu, phân số, hình học & Ngữ pháp cơ bản' },
+      { id: 'g5',  label: 'Lớp 5', short: 'Lớp 5', age: '10–11 tuổi', desc: 'Tập làm văn, số thập phân & Đọc hiểu Tiếng Anh' }
+    ];
+    const SUBJECT_META = {
+      vi:   { name: 'Tiếng Việt', accent: '#EA580C' },
+      math: { name: 'Toán', accent: '#7C3AED' },
+      en:   { name: 'Tiếng Anh', accent: '#0284C7' },
+      play: { name: 'Vui chơi', accent: '#16A34A' }
+    };
+    let activeGradeId = 'pre';
+    let activeSubjectId = 'vi';
+    let activeRoadmapSubj = 'vi';
+
+    function getCurriculumCards(gradeId, subjId) {
+      const isSnow = activeAppTheme === 'snow';
+      const wordsImg = isSnow ? 'assets/snow_words_stars.jpg' : 'assets/module_meteors.jpg';
+      const mathImg = isSnow ? 'assets/snow_bunny_math.jpg' : 'assets/chibi_math_bunny.jpg';
+      const sceneImg = isSnow ? 'assets/snow_garden_scene.jpg' : 'assets/chibi_garden_scene.jpg';
+      const artImg = isSnow ? 'assets/snow_creative_studio.jpg' : 'assets/module_creative.jpg';
+      const g = GRADES.find(x => x.id === gradeId) || GRADES[0];
+
+      if (subjId === 'play') {
+        return [
+          {
+            pill: 'Trang trí', status: 'Đang mở', title: isSnow ? 'Xứ Tuyết của bé' : 'Khu Vườn của bé',
+            desc: 'Trang trí bạn thú & quà thưởng', img: sceneImg, action: () => showScreen('scene')
+          },
+          {
+            pill: 'Sáng tạo', status: 'Đang mở', title: 'Vẽ & Tô màu',
+            desc: 'Tô màu, vẽ tự do & phòng tranh', img: artImg, action: () => showScreen('creative')
+          }
+        ];
+      }
+
+      if (subjId === 'vi') {
+        if (gradeId === 'pre' || gradeId === 'g1') {
+          return [
+            {
+              pill: '29 chữ cái', status: 'Đang mở', title: 'Bảng chữ cái',
+              desc: 'Nghe mẫu, tập viết & tìm chữ', cubes: ['A', 'Ă', 'Â'], artClass: 'snow-alpha-art',
+              action: () => showScreen('alphabet')
+            },
+            {
+              pill: 'Ghép từ', status: 'Đang mở', title: 'Hái sao học từ',
+              desc: 'Tìm chữ, ghép từ & chữ dễ nhầm', img: wordsImg, action: () => showScreen('words')
+            },
+            {
+              pill: g.label, status: 'Giáo trình PDF', isPdf: true, title: gradeId === 'pre' ? 'Làm quen vần & dấu' : 'Đánh vần & Đọc câu',
+              desc: 'Chặng 1–4 theo sách giáo khoa', cubes: ['an', 'oa'], artClass: 'vi-art',
+              action: () => openRoadmap('vi', 0)
+            },
+            {
+              pill: g.label, status: 'Giáo trình PDF', isPdf: true, title: 'Đọc hiểu & Kể chuyện',
+              desc: 'Đọc đoạn ngắn & trả lời câu hỏi', cubes: ['?'], artClass: 'vi-art',
+              action: () => openRoadmap('vi', 2)
+            }
+          ];
+        }
+        return [
+          {
+            pill: g.label, status: 'Giáo trình PDF', isPdf: true, title: 'Tập đọc & Đọc hiểu',
+            desc: `Bài đọc & câu hỏi ${g.label}`, cubes: ['Đọc'], artClass: 'vi-art',
+            action: () => openRoadmap('vi', 0)
+          },
+          {
+            pill: g.label, status: 'Giáo trình PDF', isPdf: true, title: 'Chính tả & Luyện từ',
+            desc: `Nghe viết & phân biệt âm vần ${g.label}`, cubes: ['s/x', 'ch/tr'], artClass: 'vi-art',
+            action: () => openRoadmap('vi', 1)
+          },
+          {
+            pill: g.label, status: 'Giáo trình PDF', isPdf: true, title: 'Luyện câu & Tập làm văn',
+            desc: `Đặt câu, viết đoạn văn ${g.label}`, cubes: ['Câu'], artClass: 'vi-art',
+            action: () => openRoadmap('vi', 2)
+          },
+          {
+            pill: 'Luyện nhanh', status: 'Đang mở', title: 'Hái sao học từ',
+            desc: 'Ôn nhanh chữ dễ nhầm & ghép từ', img: wordsImg, action: () => showScreen('words')
+          }
+        ];
+      }
+
+      if (subjId === 'math') {
+        if (gradeId === 'pre' || gradeId === 'g1') {
+          return [
+            {
+              pill: 'Số 0–100', status: 'Đang mở', title: 'Học Toán vui',
+              desc: 'Đếm khối, so sánh & bảng 100', img: mathImg, action: () => showScreen('math')
+            },
+            {
+              pill: '+ · −', status: 'Đang mở', title: 'Tính nhẩm vui',
+              desc: 'Hái sao cộng, trừ trực quan', cubes: ['3+4', '7'], artClass: 'snow-calc-art',
+              action: () => showScreen('calc')
+            },
+            {
+              pill: g.label, status: 'Giáo trình PDF', isPdf: true, title: 'Hình học & Đo lường',
+              desc: 'Hình vuông, tròn, tam giác, xăng-ti-mét', cubes: ['△', '□'], artClass: 'math-art',
+              action: () => openRoadmap('math', 2)
+            },
+            {
+              pill: g.label, status: 'Giáo trình PDF', isPdf: true, title: 'Toán có lời văn',
+              desc: `Bài toán thực tế theo ${g.label}`, cubes: ['=?'], artClass: 'math-art',
+              action: () => openRoadmap('math', 3)
+            }
+          ];
+        }
+        return [
+          {
+            pill: '+ · − · × · ÷', status: 'Đang mở', title: 'Tính nhẩm nhanh',
+            desc: `Luyện cộng, trừ, nhân, chia ${g.label}`, cubes: ['6×7', '42'], artClass: 'snow-calc-art',
+            action: () => showScreen('calc')
+          },
+          {
+            pill: 'Bảng số', status: 'Đang mở', title: 'Số học & So sánh',
+            desc: 'Cấu tạo số, bảng 100 & so sánh', img: mathImg, action: () => showScreen('math')
+          },
+          {
+            pill: g.label, status: 'Giáo trình PDF', isPdf: true, title: gradeId === 'g2' ? 'Cộng trừ có nhớ & Giờ' : gradeId === 'g3' ? 'Bảng nhân chia & Chu vi' : gradeId === 'g4' ? 'Phân số & Góc hình học' : 'Số thập phân & Tỉ số %',
+            desc: `Chuyên đề trọng tâm Toán ${g.label}`, cubes: [gradeId === 'g4' ? '½' : gradeId === 'g5' ? '0.5' : '×÷'], artClass: 'math-art',
+            action: () => openRoadmap('math', 0)
+          },
+          {
+            pill: g.label, status: 'Giáo trình PDF', isPdf: true, title: 'Giải toán có lời văn',
+            desc: `Luyện đề & bài tập theo PDF ${g.label}`, cubes: ['Lời', 'giải'], artClass: 'math-art',
+            action: () => openRoadmap('math', 3)
+          }
+        ];
+      }
+
+      // Tiếng Anh (pre -> g5)
+      if (gradeId === 'g1') {
+        const doneCnt = (typeof en1CompletedUnits !== 'undefined') ? en1CompletedUnits.size : 0;
+        return [
+          {
+            pill: `${doneCnt}/16 Unit`, status: 'Đang mở', title: '16 Unit Global Success',
+            desc: 'Từ vựng & phát âm chuẩn Anh-Anh', cubes: ['B', 'C', 'A'], artClass: 'en-art',
+            action: () => openEn1(en1CurrentUnit, 'vocab')
+          },
+          {
+            pill: 'Listen & Circle', status: 'Đang mở', title: 'Nghe & Chọn đúng',
+            desc: 'Nghe câu Audio Script từng Unit', cubes: ['Hi!'], artClass: 'en-art',
+            action: () => openEn1(en1CurrentUnit, 'listen')
+          },
+          {
+            pill: 'Look & Write', status: 'Đang mở', title: 'Điền chữ cái thiếu',
+            desc: 'Hoàn thiện từ như sách bài tập', cubes: ['_ook'], artClass: 'en-art',
+            action: () => openEn1(en1CurrentUnit, 'write')
+          },
+          {
+            pill: 'Read & Say', status: 'Đang mở', title: 'Mẫu câu giao tiếp',
+            desc: 'Luyện đọc & ghép câu theo 16 Unit', cubes: ['Q&A'], artClass: 'en-art',
+            action: () => openEn1(en1CurrentUnit, 'sentence')
+          }
+        ];
+      }
+
+      const enTopics = {
+        pre: ['ABC & Phonics', 'Colors & Animals', 'Listen & Tap', 'Hello & Greetings'],
+        g2:  ['Vocabulary Units', 'Listen & Choose', 'Everyday Speaking', 'Spelling Star'],
+        g3:  ['Topic Vocabulary', 'Listening Practice', 'Short Dialogues', 'Grammar Basics'],
+        g4:  ['Themed Vocabulary', 'Listening & Reading', 'Sentence Builder', 'Grammar & Tenses'],
+        g5:  ['Academic Vocab', 'Reading Comprehension', 'Communication', 'Grammar Review']
+      }[gradeId] || ['Phonics', 'Listening', 'Speaking', 'Quiz'];
+
+      return [
+        {
+          pill: g.label, status: 'Giáo trình PDF', isPdf: true, title: enTopics[0],
+          desc: `Từ vựng & phát âm chuẩn ${g.label}`, cubes: ['A', 'B', 'C'], artClass: 'en-art',
+          action: () => openRoadmap('en', 0)
+        },
+        {
+          pill: g.label, status: 'Giáo trình PDF', isPdf: true, title: enTopics[1],
+          desc: `Nghe phát âm & chọn hình đúng`, cubes: ['Hi!'], artClass: 'en-art',
+          action: () => openRoadmap('en', 1)
+        },
+        {
+          pill: g.label, status: 'Giáo trình PDF', isPdf: true, title: enTopics[2],
+          desc: `Mẫu câu giao tiếp theo chủ đề`, cubes: ['Q&A'], artClass: 'en-art',
+          action: () => openRoadmap('en', 2)
+        },
+        {
+          pill: g.label, status: 'Giáo trình PDF', isPdf: true, title: enTopics[3],
+          desc: `Mini-game ôn tập & kiểm tra nhanh`, cubes: ['★'], artClass: 'en-art',
+          action: () => openRoadmap('en', 3)
+        }
+      ];
+    }
+
+    function getRoadmapUnits(gradeId, subjId) {
+      const g = GRADES.find(x => x.id === gradeId) || GRADES[0];
+      const s = SUBJECT_META[subjId] || SUBJECT_META.vi;
+      const cards = getCurriculumCards(gradeId, subjId);
+      return cards.map((c, idx) => ({
+        num: idx + 1,
+        title: c.title,
+        desc: c.desc,
+        isPdf: !!c.isPdf,
+        tags: [g.label, s.name, c.isPdf ? 'Chờ nạp PDF' : 'Có sẵn tương tác'],
+        launch: c.isPdf ? null : c.action
+      }));
+    }
+
+    function renderHomeMenu() {
+      const g = GRADES.find(x => x.id === activeGradeId) || GRADES[0];
+      const s = SUBJECT_META[activeSubjectId] || SUBJECT_META.vi;
+      const gradeLbl = document.getElementById('homeGradeLabel');
+      if (gradeLbl) gradeLbl.textContent = g.label;
+      const bBadge = document.getElementById('currBannerBadge');
+      if (bBadge) bBadge.textContent = g.label;
+      const bTitle = document.getElementById('currBannerTitle');
+      if (bTitle) bTitle.textContent = activeSubjectId === 'play'
+        ? 'Góc giải trí & sáng tạo sau giờ học'
+        : `Lộ trình ${s.name} · ${g.age}`;
+
+      document.querySelectorAll('.subject-tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.subj === activeSubjectId);
+      });
+
+      const grid = document.getElementById('homeSubjectGrid');
+      if (!grid) return;
+      const cards = getCurriculumCards(activeGradeId, activeSubjectId);
+      grid.classList.toggle('two-cards', cards.length <= 2);
+      grid.innerHTML = '';
+
+      cards.forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = 'module-card';
+        btn.onclick = () => { playSfx('sfx_tap_clay.wav', 0.55); c.action(); };
+
+        let artHtml = '';
+        if (c.img) {
+          artHtml = `<div class="module-art"><span class="module-pill">${c.pill}</span><span class="module-status-dot${c.isPdf ? ' pdf' : ''}">${c.status}</span><img class="bg-cover" src="${c.img}" alt="${c.title}" /></div>`;
+        } else {
+          const colors = ['#2563EB', '#EA580C', '#16A34A'];
+          const cubesHtml = (c.cubes || []).map((txt, idx) =>
+            `<div class="clay-cube${txt.length > 2 ? ' wide' : ''}" style="color:${colors[idx % 3]};${idx === 1 ? 'transform:translateY(-4px);' : ''}">${txt}</div>`
+          ).join('');
+          artHtml = `<div class="module-art module-art-cubes ${c.artClass || ''}" style="gap:10px;"><span class="module-pill">${c.pill}</span><span class="module-status-dot${c.isPdf ? ' pdf' : ''}">${c.status}</span>${cubesHtml}</div>`;
+        }
+        btn.innerHTML = `${artHtml}<div class="module-body"><div class="module-title">${c.title}</div><div class="module-desc">${c.desc}</div></div>`;
+        grid.appendChild(btn);
+      });
+    }
+
+    function setActiveSubject(subjId) {
+      if (!SUBJECT_META[subjId]) return;
+      activeSubjectId = subjId;
+      playSfx('sfx_tap_clay.wav', 0.5);
+      renderHomeMenu();
+    }
+
+    function setActiveGrade(gradeId) {
+      if (!GRADES.some(g => g.id === gradeId)) return;
+      activeGradeId = gradeId;
+      try { localStorage.setItem('chibi_grade', gradeId); } catch {}
+      playSfx('sfx_star_pop.wav', 0.65);
+      closeGradeModal();
+      renderHomeMenu();
+      const roadmapEl = document.getElementById('screen-roadmap');
+      if (roadmapEl && !roadmapEl.classList.contains('hidden')) {
+        openRoadmap(activeRoadmapSubj, 0);
+      }
+    }
+
+    function openGradeModal() {
+      const grid = document.getElementById('gradePickerGrid');
+      if (grid) {
+        grid.innerHTML = '';
+        GRADES.forEach(g => {
+          const b = document.createElement('button');
+          b.className = 'grade-opt-card' + (g.id === activeGradeId ? ' active' : '');
+          b.onclick = () => setActiveGrade(g.id);
+          b.innerHTML = `<div class="grade-opt-name">${g.label}</div><div class="grade-opt-age">${g.age}</div><div class="grade-opt-desc">${g.desc}</div>`;
+          grid.appendChild(b);
+        });
+      }
+      const m = document.getElementById('gradePickerModal');
+      if (m) m.classList.remove('hidden');
+      playSfx('sfx_tap_clay.wav', 0.5);
+    }
+
+    function closeGradeModal() {
+      const m = document.getElementById('gradePickerModal');
+      if (m) m.classList.add('hidden');
+    }
+
+    function openRoadmap(subjId) {
+      activeRoadmapSubj = subjId || activeSubjectId;
+      const g = GRADES.find(x => x.id === activeGradeId) || GRADES[0];
+      const s = SUBJECT_META[activeRoadmapSubj] || SUBJECT_META.vi;
+      const units = getRoadmapUnits(activeGradeId, activeRoadmapSubj);
+      document.getElementById('roadmapScreenTitle').textContent = `${s.name} · ${g.label}`;
+      document.getElementById('roadmapGradeBadge').textContent = g.label;
+      document.getElementById('roadmapHeroTitle').textContent = `Lộ trình ${s.name} — ${g.label} (${g.age})`;
+      document.getElementById('roadmapHeroSub').textContent = 'Cấu trúc chặng học đã sẵn sàng để nạp bài giảng, từ vựng & bài tập tương tác từ tài liệu PDF của bạn.';
+      document.getElementById('roadmapUnitCount').textContent = `${units.length} chặng học`;
+
+      const list = document.getElementById('roadmapUnitList');
+      list.innerHTML = '';
+      units.forEach(u => {
+        const card = document.createElement('div');
+        card.className = 'roadmap-unit-card';
+        const tagsHtml = u.tags.map(t => `<span class="roadmap-tag">${t}</span>`).join('');
+        card.innerHTML = `
+          <div class="roadmap-unit-top">
+            <div class="roadmap-unit-num">${u.num}</div>
+            <div>
+              <div style="font-size:15px;font-weight:800;color:var(--ink-1);">${u.title}</div>
+              <div style="font-size:12.5px;font-weight:600;color:var(--ink-2);margin-top:3px;">${u.desc}</div>
+            </div>
+          </div>
+          <div class="roadmap-unit-tags">${tagsHtml}</div>
+          <button class="btn-clay ${u.launch ? 'coral' : 'soft'}" style="width:100%;min-height:42px;font-size:13.5px;">
+            ${u.launch ? 'Vào học ngay →' : 'Sẵn sàng nạp nội dung từ PDF'}
+          </button>`;
+        card.querySelector('button').onclick = () => {
+          if (u.launch) u.launch();
+          else playSfx('sfx_lock_nudge.wav', 0.6);
+        };
+        list.appendChild(card);
+      });
+      showScreen('roadmap');
+    }
+
+    /* === GRADE 1 ENGLISH ENGINE (SBT Tiếng Anh 1 — Global Success, 16 Units) === */
+    const EN1_UNITS = [
+      { u: 1, letter: 'b', title: 'In the school playground', vi: 'Ở sân trường',
+        words: [
+          { w: 'bike', vi: 'xe đạp', icon: '🚲', blank: 0, s: 'A bike.' },
+          { w: 'Bill', vi: 'bạn Bill', icon: '🧒', blank: 0, s: "Hi, I'm Bill." },
+          { w: 'book', vi: 'quyển sách', icon: '📘', blank: 0, s: 'A book.' },
+          { w: 'ball', vi: 'quả bóng', icon: '⚽', blank: 0, s: 'A ball.' }
+        ],
+        sents: [
+          { text: 'A book.', wIdx: 2 },
+          { text: 'A bike.', wIdx: 0 },
+          { text: 'A ball.', wIdx: 3 },
+          { text: "Hi, I'm Bill.", wIdx: 1 }
+        ]
+      },
+      { u: 2, letter: 'c', title: 'In the dining room', vi: 'Trong phòng ăn',
+        words: [
+          { w: 'cat', vi: 'con mèo', icon: '🐱', blank: 0 },
+          { w: 'car', vi: 'ô tô đồ chơi', icon: '🚗', blank: 0 },
+          { w: 'cake', vi: 'bánh kem', icon: '🍰', blank: 0 },
+          { w: 'cup', vi: 'cái cốc', icon: '☕', blank: 0 }
+        ],
+        sents: [
+          { text: 'A car.', wIdx: 1 },
+          { text: 'A cup.', wIdx: 3 },
+          { text: 'A cat.', wIdx: 0 },
+          { text: 'A cake.', wIdx: 2 }
+        ]
+      },
+      { u: 3, letter: 'a', title: 'At the street market', vi: 'Ở khu chợ',
+        words: [
+          { w: 'apple', vi: 'quả táo', icon: '🍎', blank: 0 },
+          { w: 'bag', vi: 'cái túi', icon: '🎒', blank: 1 },
+          { w: 'can', vi: 'lon nước', icon: '🥫', blank: 1 },
+          { w: 'hat', vi: 'cái mũ', icon: '👒', blank: 1 }
+        ],
+        sents: [
+          { text: 'This is my can.', wIdx: 2 },
+          { text: 'This is my bag.', wIdx: 1 },
+          { text: 'This is my hat.', wIdx: 3 },
+          { text: 'This is my apple.', wIdx: 0 }
+        ]
+      },
+      { u: 4, letter: 'd', title: 'In the bedroom', vi: 'Trong phòng ngủ',
+        words: [
+          { w: 'duck', vi: 'con vịt', icon: '🦆', blank: 0 },
+          { w: 'dog', vi: 'con chó', icon: '🐶', blank: 0 },
+          { w: 'desk', vi: 'cái bàn học', icon: '🪑', blank: 0 },
+          { w: 'door', vi: 'cánh cửa', icon: '🚪', blank: 0 }
+        ],
+        sents: [
+          { text: 'This is a duck.', wIdx: 0 },
+          { text: 'This is a dog.', wIdx: 1 },
+          { text: 'This is a desk.', wIdx: 2 },
+          { text: 'This is a door.', wIdx: 3 }
+        ]
+      },
+      { u: 5, letter: 'i', title: 'At the fish and chip shop', vi: 'Ở quán ăn nhanh',
+        words: [
+          { w: 'chicken', vi: 'thịt gà', icon: '🍗', blank: 2 },
+          { w: 'fish', vi: 'món cá', icon: '🐟', blank: 1 },
+          { w: 'chips', vi: 'khoai tây chiên', icon: '🍟', blank: 2 },
+          { w: 'milk', vi: 'sữa tươi', icon: '🥛', blank: 1 }
+        ],
+        sents: [
+          { text: 'I like chicken.', wIdx: 0 },
+          { text: 'I like fish.', wIdx: 1 },
+          { text: 'I like chips.', wIdx: 2 },
+          { text: 'I like milk.', wIdx: 3 }
+        ]
+      },
+      { u: 6, letter: 'e', title: 'In the classroom', vi: 'Trong lớp học',
+        words: [
+          { w: 'bell', vi: 'cái chuông', icon: '🔔', blank: 1 },
+          { w: 'pen', vi: 'bút mực', icon: '🖊️', blank: 1 },
+          { w: 'pencil', vi: 'bút chì', icon: '✏️', blank: 1 },
+          { w: 'desk', vi: 'bàn học', icon: '🏫', blank: 1 }
+        ],
+        sents: [
+          { text: "It's a desk.", wIdx: 3 },
+          { text: "It's a pen.", wIdx: 1 },
+          { text: "It's a bell.", wIdx: 0 },
+          { text: "It's a pencil.", wIdx: 2 }
+        ]
+      },
+      { u: 7, letter: 'g', title: 'In the garden', vi: 'Trong khu vườn',
+        words: [
+          { w: 'girl', vi: 'bé gái', icon: '👧', blank: 0 },
+          { w: 'gate', vi: 'cánh cổng', icon: '⛩️', blank: 0 },
+          { w: 'goat', vi: 'con dê', icon: '🐐', blank: 0 },
+          { w: 'garden', vi: 'khu vườn', icon: '🏡', blank: 0 }
+        ],
+        sents: [
+          { text: "There's a girl.", wIdx: 0 },
+          { text: "There's a gate.", wIdx: 1 },
+          { text: "There's a goat.", wIdx: 2 },
+          { text: "There's a garden.", wIdx: 3 }
+        ]
+      },
+      { u: 8, letter: 'h', title: 'In the park', vi: 'Trong công viên',
+        words: [
+          { w: 'hair', vi: 'mái tóc', icon: '💇', blank: 0 },
+          { w: 'head', vi: 'cái đầu', icon: '🙂', blank: 0 },
+          { w: 'horse', vi: 'con ngựa', icon: '🐴', blank: 0 },
+          { w: 'hand', vi: 'bàn tay', icon: '✋', blank: 0 }
+        ],
+        sents: [
+          { text: 'Touch your hair.', wIdx: 0 },
+          { text: 'Touch your head.', wIdx: 1 },
+          { text: 'Touch the horse.', wIdx: 2 },
+          { text: 'Touch your hand.', wIdx: 3 }
+        ]
+      },
+      { u: 9, letter: 'o', title: 'In the shop', vi: 'Trong cửa hàng',
+        words: [
+          { w: 'locks', vi: 'ổ khóa', icon: '🔒', blank: 1 },
+          { w: 'clocks', vi: 'đồng hồ', icon: '⏰', blank: 2 },
+          { w: 'mops', vi: 'cây lau nhà', icon: '🧹', blank: 1 },
+          { w: 'pots', vi: 'cái nồi', icon: '🍲', blank: 1 }
+        ],
+        sents: [
+          { text: 'How many locks? Two.', wIdx: 0 },
+          { text: 'How many clocks? Two.', wIdx: 1 },
+          { text: 'How many balls? Three.', wIdx: 2 },
+          { text: 'How many pots? Two.', wIdx: 3 }
+        ]
+      },
+      { u: 10, letter: 'm', title: 'At the zoo', vi: 'Ở sở thú',
+        words: [
+          { w: 'mango', vi: 'quả xoài', icon: '🥭', blank: 0 },
+          { w: 'mouse', vi: 'con chuột', icon: '🐭', blank: 0 },
+          { w: 'monkey', vi: 'con khỉ', icon: '🐒', blank: 0 },
+          { w: 'mother', vi: 'mẹ', icon: '👩', blank: 0 }
+        ],
+        sents: [
+          { text: "That's a mango.", wIdx: 0 },
+          { text: "That's a mouse.", wIdx: 1 },
+          { text: "That's a monkey.", wIdx: 2 },
+          { text: "That's my mother.", wIdx: 3 }
+        ]
+      },
+      { u: 11, letter: 'u', title: 'At the bus stop', vi: 'Ở trạm xe buýt',
+        words: [
+          { w: 'running', vi: 'đang chạy', icon: '🏃', blank: 1 },
+          { w: 'bus', vi: 'xe buýt', icon: '🚌', blank: 1 },
+          { w: 'sun', vi: 'mặt trời', icon: '☀️', blank: 1 },
+          { w: 'truck', vi: 'xe tải', icon: '🚚', blank: 2 }
+        ],
+        sents: [
+          { text: "She's running.", wIdx: 0 },
+          { text: "It's a bus.", wIdx: 1 },
+          { text: "It's the sun.", wIdx: 2 },
+          { text: 'The truck is moving.', wIdx: 3 }
+        ]
+      },
+      { u: 12, letter: 'l', title: 'At the lake', vi: 'Ở bên hồ',
+        words: [
+          { w: 'lemons', vi: 'quả chanh', icon: '🍋', blank: 0 },
+          { w: 'lake', vi: 'cái hồ', icon: '🏞️', blank: 0 },
+          { w: 'leaf', vi: 'chiếc lá', icon: '🍃', blank: 0 },
+          { w: 'Lucy', vi: 'bạn Lucy', icon: '👧', blank: 0 }
+        ],
+        sents: [
+          { text: 'Look at the lemons.', wIdx: 0 },
+          { text: 'Look at the lake.', wIdx: 1 },
+          { text: 'Look at the leaf.', wIdx: 2 },
+          { text: 'Look at Lucy.', wIdx: 3 }
+        ]
+      },
+      { u: 13, letter: 'n', title: 'In the school canteen', vi: 'Ở căn-tin trường',
+        words: [
+          { w: 'noodles', vi: 'mì sợi', icon: '🍜', blank: 0 },
+          { w: 'Nick', vi: 'bạn Nick', icon: '👦', blank: 0 },
+          { w: 'bananas', vi: 'quả chuối', icon: '🍌', blank: 2 },
+          { w: 'nuts', vi: 'các loại hạt', icon: '🥜', blank: 0 }
+        ],
+        sents: [
+          { text: "He's having bananas.", wIdx: 2 },
+          { text: "She's having noodles.", wIdx: 0 },
+          { text: "He's having lemons.", wIdx: 1 },
+          { text: "She's having cakes.", wIdx: 3 }
+        ]
+      },
+      { u: 14, letter: 't', title: 'In the toy shop', vi: 'Ở cửa hàng đồ chơi',
+        words: [
+          { w: 'top', vi: 'con quay', icon: '🪀', blank: 0 },
+          { w: 'teddy bear', vi: 'gấu bông', icon: '🧸', blank: 0 },
+          { w: 'tiger', vi: 'con hổ', icon: '🐯', blank: 0 },
+          { w: 'turtle', vi: 'con rùa', icon: '🐢', blank: 0 }
+        ],
+        sents: [
+          { text: 'I can see a top.', wIdx: 0 },
+          { text: 'I can see a teddy bear.', wIdx: 1 },
+          { text: 'I can see a tiger.', wIdx: 2 },
+          { text: 'I can see a turtle.', wIdx: 3 }
+        ]
+      },
+      { u: 15, letter: 'f', title: 'At the football match', vi: 'Ở trận bóng đá',
+        words: [
+          { w: 'father', vi: 'bố / cha', icon: '👨', blank: 0 },
+          { w: 'foot', vi: 'bàn chân', icon: '🦶', blank: 0 },
+          { w: 'football', vi: 'quả bóng đá', icon: '⚽', blank: 0 },
+          { w: 'face', vi: 'khuôn mặt', icon: '😊', blank: 0 }
+        ],
+        sents: [
+          { text: "That's my father.", wIdx: 0 },
+          { text: 'Point to your foot.', wIdx: 1 },
+          { text: "That's my football.", wIdx: 2 },
+          { text: 'Point to your face.', wIdx: 3 }
+        ]
+      },
+      { u: 16, letter: 'w', title: 'At home', vi: 'Ở nhà',
+        words: [
+          { w: 'window', vi: 'cửa sổ', icon: '🪟', blank: 0 },
+          { w: 'Wendy', vi: 'bạn Wendy', icon: '👧', blank: 0 },
+          { w: 'water', vi: 'nước uống', icon: '💧', blank: 0 },
+          { w: 'washing', vi: 'đang rửa tay', icon: '🧼', blank: 0 }
+        ],
+        sents: [
+          { text: 'I can see a window.', wIdx: 0 },
+          { text: 'I can see Wendy.', wIdx: 1 },
+          { text: 'I can see water.', wIdx: 2 },
+          { text: "She's washing.", wIdx: 3 }
+        ]
+      }
+    ];
+
+    let en1CurrentUnit = 0;
+    let en1Mode = 'vocab';
+    let en1QIdx = 0;
+    let en1Locked = false;
+    let en1CompletedUnits = new Set();
+    try {
+      const savedEn1 = JSON.parse(localStorage.getItem('chibi_en1_done') || '[]');
+      if (Array.isArray(savedEn1)) savedEn1.forEach(u => en1CompletedUnits.add(Number(u)));
+    } catch {}
+
+    function playEn1Letter() {
+      const unit = EN1_UNITS[en1CurrentUnit];
+      playClip(`en1/u${unit.u}_letter.mp3`);
+    }
+
+    function openEn1(unitIdx = 0, mode = 'vocab') {
+      en1CurrentUnit = Math.max(0, Math.min(EN1_UNITS.length - 1, unitIdx));
+      en1Mode = mode;
+      en1QIdx = 0;
+      en1Locked = false;
+      showScreen('en1');
+      renderEn1();
+    }
+
+    function setEn1Mode(mode) {
+      en1Mode = mode;
+      en1QIdx = 0;
+      en1Locked = false;
+      playSfx('sfx_tap_clay.wav', 0.5);
+      renderEn1();
+    }
+
+    function markEn1UnitDone(uNum) {
+      if (!en1CompletedUnits.has(uNum)) {
+        en1CompletedUnits.add(uNum);
+        try { localStorage.setItem('chibi_en1_done', JSON.stringify(Array.from(en1CompletedUnits))); } catch {}
+        addStars(2);
+      }
+      renderHomeMenu();
+    }
+
+    function renderEn1() {
+      const unit = EN1_UNITS[en1CurrentUnit];
+      document.getElementById('en1TopTitle').textContent = `Tiếng Anh 1 · Unit ${unit.u}`;
+      document.getElementById('en1ProgressPill').textContent = `${en1CompletedUnits.size}/16 Unit`;
+      document.getElementById('en1LetterBtn').textContent = `${unit.letter.toUpperCase()} ${unit.letter}`;
+      document.getElementById('en1UnitTitle').textContent = `Unit ${unit.u}: ${unit.title}`;
+      document.getElementById('en1UnitSub').textContent = `${unit.vi} · Bấm chữ ${unit.letter.toUpperCase()} ${unit.letter} để nghe phát âm`;
+
+      const strip = document.getElementById('en1UnitStrip');
+      strip.innerHTML = '';
+      EN1_UNITS.forEach((it, idx) => {
+        const b = document.createElement('button');
+        const isDone = en1CompletedUnits.has(it.u);
+        b.className = 'en1-unit-pill' + (idx === en1CurrentUnit ? ' active' : '') + (isDone ? ' done' : '');
+        b.textContent = `${isDone ? '✓ ' : ''}U${it.u} · ${it.letter.toUpperCase()}`;
+        b.onclick = () => { en1CurrentUnit = idx; en1QIdx = 0; en1Locked = false; renderEn1(); playEn1Letter(); };
+        strip.appendChild(b);
+      });
+
+      document.querySelectorAll('.en1-mode-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.en1mode === en1Mode);
+      });
+
+      const stage = document.getElementById('en1Stage');
+      stage.innerHTML = '';
+
+      if (en1Mode === 'vocab') {
+        const grid = document.createElement('div');
+        grid.className = 'en1-vocab-grid';
+        unit.words.forEach((item, idx) => {
+          const card = document.createElement('button');
+          card.className = 'en1-vocab-card';
+          const hlWord = item.w.slice(0, item.blank) + `<span class="hl">${item.w[item.blank]}</span>` + item.w.slice(item.blank + 1);
+          card.innerHTML = `
+            <div class="en1-vocab-art">${item.icon}</div>
+            <div class="en1-vocab-word">${hlWord}</div>
+            <div class="en1-vocab-vi">${item.vi}</div>
+            <span class="roadmap-tag" style="background:#EFF6FF;color:#1D4ED8;">🔊 Nghe phát âm</span>`;
+          card.onclick = () => { playClip(`en1/u${unit.u}_w${idx}.mp3`); };
+          grid.appendChild(card);
+        });
+        stage.appendChild(grid);
+
+        const nextBtn = document.createElement('button');
+        nextBtn.className = 'btn-clay coral';
+        nextBtn.style.cssText = 'width:100%;min-height:48px;';
+        nextBtn.textContent = 'Chuyển sang 2. Nghe & Chọn (Listen & Circle) →';
+        nextBtn.onclick = () => setEn1Mode('listen');
+        stage.appendChild(nextBtn);
+        return;
+      }
+
+      if (en1Mode === 'listen') {
+        const q = unit.sents[en1QIdx % unit.sents.length];
+        const targetWord = unit.words[q.wIdx];
+        const others = unit.words.filter((_, i) => i !== q.wIdx).sort(() => 0.5 - Math.random()).slice(0, 2);
+        const opts = [targetWord, ...others].sort(() => 0.5 - Math.random());
+
+        const card = document.createElement('div');
+        card.className = 'en1-quiz-card';
+        card.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;width:100%;">
+            <span class="curriculum-badge">Listen &amp; Circle · Câu ${en1QIdx + 1}/${unit.sents.length}</span>
+            <span style="font-size:12.5px;font-weight:700;color:var(--ink-2);">Nghe rồi chạm hình đúng</span>
+          </div>
+          <button class="btn-clay coral" id="en1ListenPlayBtn" style="min-height:52px;padding:10px 24px;font-size:15px;">
+            🔊 Nghe câu Audio Script
+          </button>
+          <div style="font-size:15px;font-weight:700;color:#1D4ED8;" id="en1ListenHint">Bấm loa để nghe lại nhé!</div>
+          <div class="en1-quiz-choices" id="en1ListenChoices"></div>`;
+        stage.appendChild(card);
+
+        const playQ = () => playClip(`en1/u${unit.u}_s${en1QIdx}.mp3`);
+        card.querySelector('#en1ListenPlayBtn').onclick = playQ;
+        const wrap = card.querySelector('#en1ListenChoices');
+        opts.forEach(o => {
+          const b = document.createElement('button');
+          b.className = 'en1-choice-btn';
+          b.innerHTML = `<span style="font-size:40px;">${o.icon}</span><div style="text-align:center;"><div style="font-size:17px;font-weight:800;color:var(--ink-1);">${o.w}</div><div style="font-size:12px;font-weight:600;color:var(--ink-2);">${o.vi}</div></div>`;
+          b.onclick = () => {
+            if (en1Locked) return;
+            if (o.w === targetWord.w) {
+              en1Locked = true;
+              b.classList.add('correct');
+              playSfx('sfx_correct_chime.wav', 0.85);
+              playClip(en1QIdx % 2 === 0 ? 'en1/praise_en_0.mp3' : 'en1/praise_en_1.mp3');
+              card.querySelector('#en1ListenHint').textContent = `Chuẩn rồi! "${q.text}"`;
+              addStars(1);
+              setTimeout(() => {
+                en1Locked = false;
+                if (en1QIdx + 1 < unit.sents.length) { en1QIdx++; renderEn1(); }
+                else { setEn1Mode('write'); }
+              }, 1150);
+            } else {
+              b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong');
+              playSfx('sfx_wrong_soft.wav', 0.75);
+              playClip('en1/try_en.mp3');
+            }
+          };
+          wrap.appendChild(b);
+        });
+        setTimeout(playQ, 220);
+        return;
+      }
+
+      if (en1Mode === 'write') {
+        const wIdx = en1QIdx % unit.words.length;
+        const item = unit.words[wIdx];
+        const targetChar = item.w[item.blank];
+        const distractPool = ['a','b','c','d','e','f','g','h','i','l','m','n','o','p','t','u','w'].filter(ch => ch !== targetChar.toLowerCase());
+        const keys = [targetChar, ...distractPool.sort(() => 0.5 - Math.random()).slice(0, 3).map(ch => targetChar === targetChar.toUpperCase() ? ch.toUpperCase() : ch)].sort(() => 0.5 - Math.random());
+
+        const before = item.w.slice(0, item.blank);
+        const after = item.w.slice(item.blank + 1);
+        const card = document.createElement('div');
+        card.className = 'en1-quiz-card';
+        card.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;width:100%;">
+            <span class="curriculum-badge">Look &amp; Write · Từ ${wIdx + 1}/${unit.words.length}</span>
+            <button class="curriculum-banner-btn" id="en1WriteSpeak">🔊 Nghe từ</button>
+          </div>
+          <div style="font-size:56px;line-height:1;">${item.icon}</div>
+          <div style="font-size:13px;font-weight:700;color:var(--ink-2);">${item.vi}</div>
+          <div class="en1-write-word">${before}<span class="en1-write-slot" id="en1WriteSlot">?</span>${after}</div>
+          <div class="en1-letter-keys" id="en1LetterKeys"></div>`;
+        stage.appendChild(card);
+
+        const playW = () => playClip(`en1/u${unit.u}_w${wIdx}.mp3`);
+        card.querySelector('#en1WriteSpeak').onclick = playW;
+        const kWrap = card.querySelector('#en1LetterKeys');
+        keys.forEach(ch => {
+          const kb = document.createElement('button');
+          kb.className = 'en1-letter-key';
+          kb.textContent = ch;
+          kb.onclick = () => {
+            if (en1Locked) return;
+            if (ch === targetChar) {
+              en1Locked = true;
+              kb.classList.add('correct');
+              const slot = card.querySelector('#en1WriteSlot');
+              slot.textContent = targetChar;
+              slot.classList.add('solved');
+              playSfx('sfx_correct_chime.wav', 0.85);
+              playW();
+              addStars(1);
+              setTimeout(() => {
+                en1Locked = false;
+                if (en1QIdx + 1 < unit.words.length) { en1QIdx++; renderEn1(); }
+                else { setEn1Mode('sentence'); }
+              }, 1100);
+            } else {
+              kb.classList.remove('wrong'); void kb.offsetWidth; kb.classList.add('wrong');
+              playSfx('sfx_wrong_soft.wav', 0.75);
+              playClip('en1/try_en.mp3');
+            }
+          };
+          kWrap.appendChild(kb);
+        });
+        setTimeout(playW, 200);
+        return;
+      }
+
+      // Mode 4: Read & Say (Mẫu câu giao tiếp)
+      const q = unit.sents[en1QIdx % unit.sents.length];
+      const targetWord = unit.words[q.wIdx];
+      const otherSents = unit.sents.filter((_, i) => i !== en1QIdx).sort(() => 0.5 - Math.random()).slice(0, 2);
+      const sentOpts = [q, ...otherSents].sort(() => 0.5 - Math.random());
+
+      const card = document.createElement('div');
+      card.className = 'en1-quiz-card';
+      card.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;width:100%;">
+          <span class="curriculum-badge">Read &amp; Match · Câu ${en1QIdx + 1}/${unit.sents.length}</span>
+          <button class="curriculum-banner-btn" id="en1SentSpeak">🔊 Nghe mẫu câu</button>
+        </div>
+        <div style="font-size:60px;line-height:1;">${targetWord.icon}</div>
+        <div style="font-size:13.5px;font-weight:700;color:var(--ink-2);">Chọn mẫu câu Tiếng Anh phù hợp với hình (${targetWord.vi})</div>
+        <div style="display:flex;flex-direction:column;gap:9px;width:100%;" id="en1SentChoices"></div>`;
+      stage.appendChild(card);
+
+      const playS = () => playClip(`en1/u${unit.u}_s${en1QIdx}.mp3`);
+      card.querySelector('#en1SentSpeak').onclick = playS;
+      const sWrap = card.querySelector('#en1SentChoices');
+      sentOpts.forEach(opt => {
+        const sb = document.createElement('button');
+        sb.className = 'en1-choice-btn';
+        sb.style.cssText = 'min-height:54px;padding:12px 16px;flex-direction:row;justify-content:center;font-size:16px;font-weight:800;color:var(--ink-1);';
+        sb.textContent = opt.text;
+        sb.onclick = () => {
+          if (en1Locked) return;
+          if (opt.text === q.text) {
+            en1Locked = true;
+            sb.classList.add('correct');
+            playSfx('sfx_correct_chime.wav', 0.85);
+            playS();
+            setTimeout(() => {
+              en1Locked = false;
+              if (en1QIdx + 1 < unit.sents.length) {
+                en1QIdx++;
+                renderEn1();
+              } else {
+                markEn1UnitDone(unit.u);
+                playClip('celebrate.mp3');
+                const nextU = (en1CurrentUnit + 1) % EN1_UNITS.length;
+                stage.innerHTML = `
+                  <div class="en1-quiz-card" style="padding:26px 20px;">
+                    <div style="font-size:52px;">🏆</div>
+                    <div style="font-size:20px;font-weight:800;color:var(--ink-1);">Hoàn thành Unit ${unit.u}: ${unit.title}!</div>
+                    <div style="font-size:13.5px;font-weight:600;color:var(--ink-2);">Bé đã nắm vững chữ ${unit.letter.toUpperCase()} ${unit.letter}, 4 từ vựng &amp; 4 mẫu câu!</div>
+                    <button class="btn-clay coral" style="min-height:48px;padding:10px 24px;" onclick="openEn1(${nextU}, 'vocab')">Học tiếp Unit ${EN1_UNITS[nextU].u} →</button>
+                  </div>`;
+              }
+            }, 1150);
+          } else {
+            sb.classList.remove('wrong'); void sb.offsetWidth; sb.classList.add('wrong');
+            playSfx('sfx_wrong_soft.wav', 0.75);
+            playClip('en1/try_en.mp3');
+          }
+        };
+        sWrap.appendChild(sb);
+      });
+      setTimeout(playS, 220);
+    }
+
     try {
       const savedTheme = localStorage.getItem('chibi_theme');
       if (savedTheme === 'snow' || savedTheme === 'village') applyAppTheme(savedTheme);
+      const savedGrade = localStorage.getItem('chibi_grade');
+      if (savedGrade && GRADES.some(g => g.id === savedGrade)) activeGradeId = savedGrade;
     } catch {}
     startCompanionBlinkLoop();
+    renderHomeMenu();
     
     /* === Native Android Bridge & Responsive Sync === */
     let __activeScreen = 'home';

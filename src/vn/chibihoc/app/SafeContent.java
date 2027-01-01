@@ -1,4 +1,4 @@
-package vn.vuongquoctuyet.hocchu;
+package vn.chibihoc.app;
 
 import android.app.Activity;
 import android.os.Build;

@@ -1,4 +1,4 @@
-package vn.vuongquoctuyet.hocchu;
+package vn.chibihoc.app;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -21,7 +21,7 @@ import android.webkit.WebViewClient;
 import java.io.IOException;
 
 /**
- * Main host Activity for Làng Chibi Chữ & Số (v3.0.0).
+ * Main host Activity for Chibi Học (v1.0.0).
  * Runs the 100% offline 3D Chibi 6-module app inside a full-screen edge-to-edge WebView
  * backed by low-latency native SoundManager (SoundPool) and MediaPlayer voice playback.
  */
@@ -189,8 +189,8 @@ public final class MainActivity extends Activity {
                 try {
                     boolean snow = "snow".equals(theme);
                     PackageManager pm = getPackageManager();
-                    ComponentName village = new ComponentName(MainActivity.this, "vn.vuongquoctuyet.hocchu.LauncherVillage");
-                    ComponentName snowAlias = new ComponentName(MainActivity.this, "vn.vuongquoctuyet.hocchu.LauncherSnow");
+                    ComponentName village = new ComponentName(MainActivity.this, "vn.chibihoc.app.LauncherVillage");
+                    ComponentName snowAlias = new ComponentName(MainActivity.this, "vn.chibihoc.app.LauncherSnow");
                     // Enable the target alias BEFORE disabling the old one so Android never drops the launcher entry
                     pm.setComponentEnabledSetting(
                         snow ? snowAlias : village,

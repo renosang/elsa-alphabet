@@ -16,14 +16,14 @@ jobs:
       - name: Reassemble and verify APK
         run: |
           mkdir -p dist
-          cat release/parts-v3.1.0/Chibi-Hoc-v3.1.0.apk.part-* > dist/Chibi-Hoc-v3.1.0.apk
-          echo "ff29bbbadc327a548f815e840e73019d1869263a0874a929eb52ebb02373d8f9  dist/Chibi-Hoc-v3.1.0.apk" | sha256sum --check
-      - name: Publish Chibi Học v3.1.0 (Android)
+          cat release/parts-v1.0.0/Chibi-Hoc-v1.0.0.apk.part-* > dist/Chibi-Hoc-v1.0.0.apk
+          echo "9526bb7d4737b9f8f47ecc3f15d10afb5901f14e69619a0bfd2f88edc58115b0  dist/Chibi-Hoc-v1.0.0.apk" | sha256sum --check
+      - name: Publish Chibi Học v1.0.0 (Android)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! gh release view v3.1.0 >/dev/null 2>&1; then
-            gh release create v3.1.0 --title "Chibi Học v3.1.0" \
+          if ! gh release view v1.0.0 >/dev/null 2>&1; then
+            gh release create v1.0.0 --title "Chibi Học v1.0.0" \
               --notes-file RELEASE_NOTES.md --latest || true
           fi
-          gh release upload v3.1.0 "dist/Chibi-Hoc-v3.1.0.apk#Chibi Học v3.1.0.apk" --clobber
+          gh release upload v1.0.0 "dist/Chibi-Hoc-v1.0.0.apk#Chibi Học v1.0.0.apk" --clobber

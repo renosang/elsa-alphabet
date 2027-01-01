@@ -1,4 +1,4 @@
-package vn.vuongquoctuyet.hocchu;
+package vn.chibihoc.app;
 
 import android.content.Context;
 import android.content.res.AssetFileDescriptor;
@@ -8,7 +8,7 @@ import java.io.IOException;
 import java.util.HashMap;
 
 /**
- * Low-latency interactive SFX engine for Làng Chibi Chữ & Số.
+ * Low-latency interactive SFX engine for Chibi Học.
  * Preloads all 14 warm studio-synthesized SFX from assets/sfx/ into SoundPool (<20ms playback).
  */
 final class SoundManager {

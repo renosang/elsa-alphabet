@@ -1,28 +1,34 @@
 # Changelog — Chibi Học
 
+Tất cả thay đổi quan trọng của dự án **Chibi Học** (Android & iOS, `vn.chibihoc.app`) được ghi nhận chi tiết theo từng phiên bản.
+
 ## [1.0.0] - 2027-01-01
 
-Phiên bản phát hành chính thức đầu tiên của **Chibi Học** cho **Android & iOS** (Mobile & Tablet) — ứng dụng học 29 chữ cái tiếng Việt, học từ, Toán 0–100, Tính nhẩm, Trang trí cảnh 3D và Vẽ sáng tạo dành cho trẻ 5–10 tuổi.
+### Nhận diện & Phát hành đa nền tảng (Android + iOS)
+- **Tên ứng dụng**: **Chibi Học** (9 ký tự, hiển thị trọn vẹn trên màn hình chính Android & iOS, đồng bộ cho cả 2 biểu tượng động Cáo Nhỏ & Công chúa Tuyết).
+- **Mã định danh đồng bộ (`vn.chibihoc.app`)**:
+  - **Android**: Đóng gói `Chibi-Hoc-v1.0.0.apk` (`versionCode 1`, hiển thị trên GitHub Release là **Chibi Học v1.0.0.apk**), xác minh `apksigner` v1/v2/v3, `zipalign -P 16 4`, `ZipEntry.STORED`.
+  - **iOS**: Vỏ ứng dụng Swift `WKWebView` + `AVAudioPlayer` (`ios/`) dùng chung 100% nguồn `assets/app/index.html` & `assets/voice/`, tự động đóng gói bản IPA chưa ký (`CFBundleVersion 1`, hiển thị là **Chibi Học v1.0.0 (iOS).ipa**) trên GitHub Actions `macos-15`.
 
-### Nhận diện & Đa nền tảng
-- **Tên ứng dụng**: **Chibi Học** (đồng bộ trên cả Android & iOS).
-- **Mã định danh đồng bộ**: `vn.chibihoc.app` cho cả Android Package Name và iOS Bundle Identifier (`versionCode 1` / `CFBundleVersion 1`).
-- **Phát hành Android**: `Chibi Học v1.0.0.apk` (đã ký v1/v2/v3, `zipalign` 16KB, hỗ trợ 2 Launcher Icon động theo chủ đề).
-- **Phát hành iOS**: `Chibi Học v1.0.0 (iOS).ipa` (ứng dụng Swift `WKWebView` + `AVAudioPlayer` dùng chung 100% tài nguyên với Android, sẵn sàng ký cài trên iPhone/iPad).
-
-### Giao diện 3D Chibi & 2 Chủ đề
-- **2 thế giới chủ đề**: **Làng Cáo Nhỏ** và **Xứ Tuyết — Công chúa Tuyết** (hiệu ứng tuyết rơi, nền thẻ đồng bộ chủ đề, tự đổi App Icon trên Android).
-- **Nhân vật có cử chỉ 3D**: Cáo Nhỏ và Công chúa Tuyết tự động chớp mắt, vẫy tay độc lập và phản hồi biểu cảm khi bé chạm.
-- **Responsive 4 bậc Material 3**: Tối ưu hiển thị từ điện thoại nhỏ (`Compact <600dp`), tablet dọc (`Medium`), tablet ngang (`Expanded`) đến màn hình lớn (`Large >=1200dp`).
+### Giao diện 3D Chibi, 2 Chủ đề & Responsive 4 bậc
+- **2 Chủ đề chuyển đổi tức thì**: **Làng Cáo Nhỏ** (`village`) và **Xứ Tuyết — Công chúa Tuyết** (`snow`) kèm hiệu ứng tuyết rơi nhẹ, toàn bộ 6 thẻ bài học đồng bộ nền theo chủ đề và đổi Launcher Icon động trên Android.
+- **Nhân vật có cử chỉ 3D (Articulated Shoulder-Rig)**: Cáo Nhỏ và Công chúa Tuyết tự động chớp mắt, vẫy tay độc lập và phản hồi biểu cảm khi bé chạm.
+- **Responsive 4 bậc Material 3**: Tối ưu chuẩn cho `Compact (<600dp)`, `Medium (600–899dp)`, `Expanded (900–1199dp)` và `Large (>=1200dp)`.
 
 ### 6 Module học tập tương tác
-1. **Bảng chữ cái & Tập viết tay**: Học 29 chữ cái tiếng Việt (nghe mẫu 3 lượt nghỉ 2 giây → tìm chữ) + **Tập viết tay** có ô ly, số thứ tự nét, mũi tên hướng dẫn và nút **▶ Xem mẫu**.
-2. **Học từ & Sao**: Ghép từ, phân biệt cặp chữ dễ nhầm và nhận sao theo chặng 5 câu.
-3. **Học Toán vui (Số 0–100)**: Khám phá số theo phương pháp Montessori (thanh chục & đơn vị, **Bảng 100** `10×10`), Đếm khối và So sánh số.
-4. **Game Tính nhẩm**: Cộng, trừ, nhân, chia sinh động với chuỗi khen thưởng và đọc phép tính tự động.
-5. **Khu Vườn / Xứ Tuyết bé**: Mở khóa quà tặng sau mỗi chặng học và kéo thả trang trí đảo 3D của bé.
-6. **Vẽ & Tô màu**: Vẽ tự do, tô màu và lưu vào phòng tranh riêng của bé.
+1. **29 Chữ cái & Tập viết tay**: Bước 1 nghe mẫu `0/3 -> 1/3 -> 2/3 -> 3/3` nghỉ 2 giây → Bước 2 Tìm chữ + chế độ **Tập viết tay** đủ 29 chữ có ô ly, số thứ tự nét (`1, 2, 3, 4`), mũi tên chỉ hướng và hoạt ảnh **▶ Xem mẫu**.
+2. **Học từ & Sao**: Ghép từ, phân biệt các cặp chữ dễ nhầm và tích sao theo chặng 5 câu.
+3. **Học Toán vui (Số 0–100)**: Montessori thanh chục & đơn vị (`21–100`), **Bảng 100** (`10×10`), nút `−10 / −1 / +1 / +10` lớn dễ bấm, Đếm khối và So sánh số.
+4. **Game Tính nhẩm**: Cộng, trừ, nhân, chia trực quan với khối màu hỗ trợ và chuỗi khen thưởng.
+5. **Khu Vườn / Xứ Tuyết bé**: Mở khóa quà tặng sau mỗi chặng học và kéo thả trang trí đảo 3D.
+6. **Vẽ & Tô màu**: Vẽ tự do, tô màu và lưu tranh vào phòng tranh riêng của bé.
 
-### Góc Phụ huynh & Âm thanh có sắc thái
-- **Cổng Passcode ngẫu nhiên**: Đổi mật mã mới mỗi lần vào Góc Phụ huynh, có hẹn giờ bảo vệ mắt kèm màn hình nhắc nghỉ mắt và công tắc bật/tắt giọng đọc & SFX.
-- **479 tệp giọng đọc Hoài My Neural có sắc thái + 14 SFX WAV**: Đầy đủ 29 chữ cái, 101 số `0–100`, phép tính cộng/trừ/nhân/chia, hướng dẫn tập viết, lời chào theo chủ đề, lời khen chuỗi, chúc mừng hoàn thành 5/5 và giọng nhắc nghỉ mắt ấm áp.
+### Bộ âm thanh có sắc thái (479 MP3 giọng Hoài My Neural + 14 SFX WAV)
+- **Trang chủ (Hero)**: Chạm vào nhân vật phát lời chào theo chủ đề — `snow_welcome_0/1.mp3` (Công chúa Tuyết) và `coach_welcome_0/1/2.mp3` (Cáo Nhỏ).
+- **1. Bảng chữ cái & Tập viết tay**: Bổ sung lời dẫn `coach_trace_intro.mp3` khi bật **Tập viết tay**, câu khen sắc thái hào hứng `coach_trace_great.mp3` sau khi bé tô nét, và luân phiên 5 câu khen ở Bước 2.
+- **2. Học từ & Sao**: Bổ sung tiếng reo vui sắc thái cao `celebrate.mp3` khi hoàn thành đủ 5/5 sao.
+- **3. Học Toán vui (Số 0–100)**: Hoàn thiện đủ **101 tệp đọc số (`0–100`)**; chạm từng khối ở chế độ **Đếm khối** hoặc chọn số ở **Bảng 100** đều đọc chuẩn tiếng Việt + `celebrate.mp3` khi đủ 5/5.
+- **4. Game Tính nhẩm**: Bổ sung `math_mul.mp3` (*nhân*), `math_div.mp3` (*chia*) và chuỗi đọc phép tính thật (`playClipSeq`, ví dụ *"ba cộng bốn bằng mấy?"*); bổ sung `praise_streak3.mp3` cho chuỗi 3 câu đúng, `game_try.mp3` khi chọn nhầm và `celebrate.mp3` khi đủ 5/5.
+- **5. Khu Vườn / Xứ Tuyết bé**: Tách lời chào theo chủ đề (`snow_scene.mp3` / `world_scene.mp3`) và lời chúc mừng sắc thái bất ngờ `gift_celebrate.mp3` khi mở quà mới.
+- **6. Vẽ & Tô màu**: Bổ sung `world_creative.mp3` khi vào phòng vẽ và `creative_saved.mp3` khi lưu tranh vào phòng tranh.
+- **Góc Phụ huynh (Passcode ngẫu nhiên & Nghỉ mắt)**: Mật mã đổi mới mỗi lần truy cập, hẹn giờ bảo vệ mắt trực tiếp kèm màn hình nhắc nghỉ mắt tự phát `coach_rest_eyes.mp3` nhịp chậm ấm áp, công tắc bật/tắt giọng đọc & SFX.

@@ -16,15 +16,15 @@ jobs:
       - name: Reassemble and verify APK
         run: |
           mkdir -p dist
-          cat release/parts-v2.10.9/vuong-quoc-tuyet-v2.10.9.apk.part-* > dist/vuong-quoc-tuyet-v2.10.9.apk
-          echo "12ddb8b9c995bc2024fc313485e8996ab4a7bf64d150a192e0070c2eb8d18915  dist/vuong-quoc-tuyet-v2.10.9.apk" | sha256sum --check
-      - name: Publish v2.10.9
+          cat release/parts-v3.0.0/lang-chibi-chu-so-v3.0.0.apk.part-* > dist/lang-chibi-chu-so-v3.0.0.apk
+          echo "cd9f3fb23a17e5b01e87ca8833580dfdb665a7b0fe3a86ae3f8b96bd1d1e1342  dist/lang-chibi-chu-so-v3.0.0.apk" | sha256sum --check
+      - name: Publish v3.0.0
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! gh release view v2.10.9 >/dev/null 2>&1; then
-            gh release create v2.10.9 --title "Vương quốc Tuyết v2.10.9" \
+          if ! gh release view v3.0.0 >/dev/null 2>&1; then
+            gh release create v3.0.0 --title "Làng Chibi Chữ & Số v3.0.0" \
               --notes-file RELEASE_NOTES.md --latest || true
           fi
-          gh release upload v2.10.9 dist/vuong-quoc-tuyet-v2.10.9.apk --clobber
+          gh release upload v3.0.0 dist/lang-chibi-chu-so-v3.0.0.apk --clobber
 

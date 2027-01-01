@@ -1,3 +1,11 @@
+# Làng Chibi Chữ & Số v3.0.0
+
+- Thiết kế lại toàn bộ nhận diện sang thế giới **Làng Chibi Chữ & Số** phong cách đất sét 3D Chibi ban ngày dịu mắt cho điện thoại & máy tính bảng, kèm **icon ứng dụng 3D Chibi Cáo Nhỏ** mới.
+- Ra mắt nền tảng **UiKit3D** (bóng mềm khuếch tán, hiệu ứng nhấn mượt) và **QuestEngine** (Trợ giảng Cáo Nhỏ gợi ý nhiệm vụ ngắn 6 chặng mở khóa 6 vật phẩm Khu Vườn Chibi).
+- Tối ưu bố cục Tablet (lưới bảng chữ cái 5 cột cân đối, đánh dấu sao hoàn thành) và Bước 1 học chữ (chữ mới giữ 3 lượt đọc nghỉ 2 giây; bài ôn tập mở trò chơi sau lượt 1; bỏ câu hướng dẫn lặp & biểu tượng emoji/tam giác cũ).
+- Dọn sạch âm thanh cũ và xây mới hoàn toàn **392 tệp MP3 Microsoft Neural TTS** (tách 2 sắc thái giọng Cô giáo & Cáo Nhỏ/Bé Thỏ) kèm câu dẫn tự nhiên giữa âm và từ ví dụ.
+- Bổ sung **14 âm thanh tương tác SFX** (`assets/sfx/`) chạy độ trễ thấp qua `SoundManager` (`SoundPool`), thay thế hoàn toàn tiếng bíp `ToneGenerator` cũ.
+
 # Vương quốc Tuyết v2.10.9
 
 - Tạo lại toàn bộ 553 clip thoại bằng VieNeu v3.8.7, giọng nữ miền Nam Kim Thanh.

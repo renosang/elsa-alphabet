@@ -1,3 +1,16 @@
+# Chibi Học v3.1.0 (Android & iOS)
+
+- **Đổi tên ứng dụng sang Chibi Học**: Tên ngắn gọn, hiển thị trọn vẹn trên màn hình chính Android & iOS (đồng bộ cho cả 2 biểu tượng động Làng Cáo Nhỏ & Xứ Tuyết).
+- **Phát hành đồng thời Android & iOS**:
+  - **Android**: `Chibi Học v3.1.0.apk` (đã ký v1/v2/v3, `zipalign` 16KB).
+  - **iOS (ESign)**: `Chibi Học v3.1.0 (iOS).ipa` (IPA chưa ký, Bundle ID `A4.alexd.ios.beta`, dùng chung 100% giao diện & âm thanh `WKWebView` + `AVAudioPlayer`).
+- **Hoàn thiện 479 tệp giọng đọc Hoài My Neural có sắc thái + 14 SFX WAV**:
+  - Bổ sung đủ 80 số mới `21–100` (trọn bộ `0–100`), đọc số khi chạm khối đếm và Bảng 100.
+  - Đọc trọn phép tính thật ở Game Tính nhẩm (cộng, trừ, nhân, chia), khen chuỗi 3 câu đúng, chúc mừng hoàn thành 5/5 sao.
+  - Bổ sung lời dẫn & khen ở Tập viết tay, lời chào theo chủ đề Cáo Nhỏ / Công chúa Tuyết, phòng Vẽ & Tô màu, mở quà Xứ Tuyết / Khu Vườn và giọng nhắc nghỉ mắt dịu dàng ở Góc Phụ huynh.
+
+SHA-256 APK: `ff29bbbadc327a548f815e840e73019d1869263a0874a929eb52ebb02373d8f9`
+
 # Làng Chibi Chữ & Số v3.0.0
 
 - Thiết kế lại toàn bộ nhận diện sang thế giới **Làng Chibi Chữ & Số** phong cách đất sét 3D Chibi ban ngày dịu mắt cho điện thoại & máy tính bảng, kèm **icon ứng dụng 3D Chibi Cáo Nhỏ** mới.

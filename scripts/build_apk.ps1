@@ -80,7 +80,7 @@ public class PackApk {
 
 # 4. Align (16KB page), sign & verify
 & $zipalign -f -P 16 4 "$tmp\unsigned.apk" "$tmp\aligned.apk"
-$finalApk = 'build\lang-chibi-chu-so-v3.0.0.apk'
+$finalApk = 'build\Chibi-Hoc-v3.1.0.apk'
 & $apksigner sign --ks 'build\debug.keystore' --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android --out $finalApk "$tmp\aligned.apk"
 if (Test-Path "$finalApk.idsig") { Remove-Item -Force "$finalApk.idsig" }
 & $apksigner verify --verbose $finalApk
@@ -94,8 +94,8 @@ $zip.Dispose()
 if ($bs -ne 0) { throw "Found $bs backslash entries in APK!" }
 
 # 5. Sync release artifact & print SHA-256
-New-Item -ItemType Directory -Force -Path 'release\parts-v3.0.0' | Out-Null
-Copy-Item -Force $finalApk 'release\parts-v3.0.0\lang-chibi-chu-so-v3.0.0.apk.part-000'
+New-Item -ItemType Directory -Force -Path 'release\parts-v3.1.0' | Out-Null
+Copy-Item -Force $finalApk 'release\parts-v3.1.0\Chibi-Hoc-v3.1.0.apk.part-000'
 $hash = (Get-FileHash $finalApk -Algorithm SHA256).Hash.ToLower()
 $size = (Get-Item $finalApk).Length
 Remove-Item -Recurse -Force $tmp
